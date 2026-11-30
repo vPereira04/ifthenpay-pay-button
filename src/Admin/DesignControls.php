@@ -232,7 +232,7 @@ class DesignControls {
 		<?php endif; ?>
 
 		<div class="iftp-btn-design" data-iftp-when-source="custom"<?php echo $custom ? '' : ' hidden'; ?>>
-			<?php self::open_fold( 'design-start', __( 'Start from a preset', 'ifthenpay-pay-button' ), __( 'One click sets the style, colours and effects. Tweak anything after.', 'ifthenpay-pay-button' ), true ); ?>
+			<?php self::open_fold( 'design-start', __( 'Start from a preset', 'ifthenpay-pay-button' ), __( 'One click sets the style, colours and effects. Tweak anything after.', 'ifthenpay-pay-button' ) ); ?>
 			<div class="iftp-btn-field">
 				<span class="screen-reader-text" id="iftp-btn-presets-label"><?php esc_html_e( 'Start from', 'ifthenpay-pay-button' ); ?></span>
 				<div class="iftp-btn-looks is-folded" role="group" aria-labelledby="iftp-btn-presets-label" data-iftp-more-list>
@@ -281,7 +281,7 @@ class DesignControls {
 			</div>
 			<?php self::close_fold(); ?>
 
-			<?php self::open_fold( 'design-style', __( 'Style and colour', 'ifthenpay-pay-button' ), __( 'Filled, outline, gradient, glass and more, in your colours.', 'ifthenpay-pay-button' ), true ); ?>
+			<?php self::open_fold( 'design-style', __( 'Style and colour', 'ifthenpay-pay-button' ), __( 'Filled, outline, gradient, glass and more, in your colours.', 'ifthenpay-pay-button' ) ); ?>
 			<div class="iftp-btn-design__grid">
 				<?php $this->render_fx_picker( 'variant', __( 'Style', 'ifthenpay-pay-button' ), $variants, $design, '', self::FEATURED_STYLES ); ?>
 
@@ -506,7 +506,7 @@ class DesignControls {
 		$default = '' !== $picked ? Advanced::catalogue()[ $picked ]['colors'] : array();
 		?>
 		<div class="iftp-btn-design" data-iftp-when-source="advanced"<?php echo $shown ? '' : ' hidden'; ?> data-iftp-advanced>
-			<?php self::open_fold( 'design-advanced', __( 'Pick a design', 'ifthenpay-pay-button' ), __( 'Drawn in code, with motion on hover. Pick one, then change its colours.', 'ifthenpay-pay-button' ), true ); ?>
+			<?php self::open_fold( 'design-advanced', __( 'Pick a design', 'ifthenpay-pay-button' ), __( 'Drawn in code, with motion on hover. Pick one, then change its colours.', 'ifthenpay-pay-button' ) ); ?>
 			<div class="iftp-btn-field">
 				<span class="screen-reader-text" id="iftp-btn-advanced-label"><?php esc_html_e( 'Advanced design', 'ifthenpay-pay-button' ); ?></span>
 				<div class="iftp-btn-advpick" role="radiogroup" aria-labelledby="iftp-btn-advanced-label" data-iftp-advanced-grid>
@@ -523,7 +523,7 @@ class DesignControls {
 			</div>
 			<?php self::close_fold(); ?>
 
-			<?php self::open_fold( 'design-advanced-colors', __( 'Colours', 'ifthenpay-pay-button' ), __( 'Every shade in the drawing follows these.', 'ifthenpay-pay-button' ), true ); ?>
+			<?php self::open_fold( 'design-advanced-colors', __( 'Colours', 'ifthenpay-pay-button' ), __( 'Every shade in the drawing follows these.', 'ifthenpay-pay-button' ) ); ?>
 			<div class="iftp-btn-design__grid" data-iftp-advanced-colors>
 				<?php for ( $index = 0; $index < Advanced::MAX_COLORS; $index++ ) : ?>
 					<?php $color = $colors[ $index ] ?? '#888888'; ?>
@@ -539,7 +539,7 @@ class DesignControls {
 			<p><button type="button" class="iftp-btn-btn iftp-btn-btn--secondary" data-iftp-advanced-reset><?php esc_html_e( 'Back to the design\'s own colours', 'ifthenpay-pay-button' ); ?></button></p>
 			<?php self::close_fold(); ?>
 
-			<?php self::open_fold( 'design-advanced-size', __( 'Size', 'ifthenpay-pay-button' ), __( 'Make the button smaller if it feels too big on your page.', 'ifthenpay-pay-button' ), true ); ?>
+			<?php self::open_fold( 'design-advanced-size', __( 'Size', 'ifthenpay-pay-button' ), __( 'Make the button smaller if it feels too big on your page.', 'ifthenpay-pay-button' ) ); ?>
 			<div class="iftp-btn-field">
 				<label class="iftp-btn-field__label" for="iftp-btn-adv-size"><?php esc_html_e( 'Button size', 'ifthenpay-pay-button' ); ?> <output class="iftp-btn-range__value" for="iftp-btn-adv-size" data-iftp-advanced-size-out><?php echo esc_html( (string) $design['advanced_size'] ); ?>%</output></label>
 				<span class="iftp-btn-range">

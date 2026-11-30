@@ -276,11 +276,11 @@ class ButtonEditor {
 	 */
 	private static function open_card( string $id, string $title, string $description ): void {
 		?>
-		<section class="iftp-btn-ecard" aria-labelledby="<?php echo esc_attr( $id ); ?>">
-			<div class="iftp-btn-ecard__intro">
+		<details class="iftp-btn-ecard iftp-btn-ecard--fold" data-iftp-fold="<?php echo esc_attr( $id ); ?>">
+			<summary class="iftp-btn-ecard__intro">
 				<h2 class="iftp-btn-ecard__title" id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $title ); ?></h2>
 				<p class="iftp-btn-ecard__description"><?php echo esc_html( $description ); ?></p>
-			</div>
+			</summary>
 			<div class="iftp-btn-ecard__body">
 		<?php
 	}
@@ -291,7 +291,7 @@ class ButtonEditor {
 	private static function close_card(): void {
 		?>
 			</div>
-		</section>
+		</details>
 		<?php
 	}
 

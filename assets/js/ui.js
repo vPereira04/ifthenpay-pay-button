@@ -671,6 +671,7 @@
 	function enhance( box ) {
 		var slider = document.createElement( 'span' );
 		var last = null;
+		var slidingUntil = 0;
 
 		if ( box.iftpSlider ) {
 			return;
@@ -682,7 +683,8 @@
 		box.insertBefore( slider, box.firstChild );
 		box.classList.add( 'has-slider' );
 
-		function place( animate ) {
+		// follow: the box was resized mid-slide, so the pill keeps sliding to the new spot instead of snapping there.
+		function place( animate, follow ) {
 			var option = picked( box );
 			var from;
 			var to;
@@ -697,7 +699,9 @@
 			to = { left: option.offsetLeft, top: option.offsetTop, width: option.offsetWidth, height: option.offsetHeight };
 			slider.hidden = false;
 
-			if ( ! last || ! animate || reduced ) {
+			if ( follow ) {
+				slider.classList.remove( 'is-still' );
+			} else if ( ! last || ! animate || reduced ) {
 				slider.classList.add( 'is-still' );
 			} else {
 				slider.classList.remove( 'is-still' );
@@ -711,6 +715,7 @@
 			// The pill stretches toward where it is going, anchored at the side it leaves.
 			if ( from && animate && ! reduced && from.left !== to.left && slider.animate ) {
 				forward = to.left > from.left;
+				slidingUntil = Date.now() + 440;
 				slider.style.transformOrigin = forward ? 'left center' : 'right center';
 				slider.animate( [ { transform: 'scale(1, 1)' }, { transform: 'scale(1.14, 1)' }, { transform: 'scale(1, 1)' } ], { duration: 440, easing: 'ease' } );
 			}
@@ -734,7 +739,12 @@
 
 		if ( 'ResizeObserver' in window ) {
 			new ResizeObserver( function () {
-				// A resize, or a hidden box coming on screen, puts the pill straight under the pick.
+				// A resize, or a hidden box coming on screen, puts the pill straight under the pick, unless it is mid-slide.
+				if ( last && Date.now() < slidingUntil ) {
+					place( false, true );
+					return;
+				}
+
 				last = null;
 				place( false );
 			} ).observe( box );

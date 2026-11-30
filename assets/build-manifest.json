@@ -33,7 +33,7 @@
 	"assets/js/buttons/boot.js": "0c01091c6569483b95984480f6d776b42215106a8058785616ec76e0ba839060",
 	"assets/js/buttons/code.js": "f9eea84987c56ca9bc74687a0a35b7e14b24d36afb7e0e1de75a339aa2acfdee",
 	"assets/js/buttons/core.js": "f98e7dfe90a7647f0618c5585cfc247ccbaf99f4da2ca5228cfc03f26adcf5b2",
-	"assets/js/buttons/design.js": "fc3121097fa3851f95d781431cc3fb742dbbbbe0800ff69d274b8c9e0ff4ab58",
+	"assets/js/buttons/design.js": "9e701488f5e0d00654ca3b127c95ebe577c0e602bdcc84e862387b56729ff2aa",
 	"assets/js/buttons/dialogs.js": "b723cd6576a7dc0c5beecd97ab2fab6366a868ec8c088074cc96ea5d7eab6652",
 	"assets/js/buttons/editor.js": "4d68170edf27e34169d7db1522c922ab4109698a625d121d21de66fbd9cfeae9",
 	"assets/js/buttons/form-builder.js": "790de5f145d491dfb21d94c9441bf5eb6b0acfdf8302cbf13efe13b735abed2e",
@@ -58,10 +58,10 @@
 	"assets/js/entries/view.js": "041b63e4eff20b54edfc17a762a9ca92cefebd3345c6d22b64819e56fed296f3",
 	"assets/js/method-logos.js": "2cad7837ff966c66c8f0e7bc18c10d4215c26d51d1719a1898c7c1eeb5f3d8c6",
 	"assets/js/open-fx.js": "6eb9d5db36e2482af242b232b21a4b2be21d2d3f186d5e894a22c15dfa38bf44",
-	"assets/js/payment-email.js": "32a20fcf2d6377714496c05dac9a898fafdb60733e36ae378f9bcc939af2d66f",
+	"assets/js/payment-email.js": "fcec4e52721af60e50a53bad2414153ec27f166a045a3c6aef7a78b121c75544",
 	"assets/js/scheme.js": "cfd63b2937f7d9092416fa026edf2073f20af3ce47dce9f413fe88fae25b38b5",
 	"assets/js/settings.js": "6adec526d9334dfc293630821411d39bfcf2f67edba1c904b4688feb56899d17",
 	"assets/js/tour.js": "4b6e626a6e0f779e624c795ce7e9533b85f06209b8b14bf1ff457b1ad0fd9ae8",
-	"assets/js/ui.js": "21f95643833cd505faba7dd10cb846cca07ca7ab36b774f3ab05ff496180a2b5",
+	"assets/js/ui.js": "732a4b0e2b06d1666b19655f39654a0f709c7ee1f586bd5ca328c820366a5f2e",
 	"assets/js/video-loop.js": "43a3da71fcf61e84ed013fbf846d08fe1c3024cf861ae3ae693d509a834ccbc9"
 }

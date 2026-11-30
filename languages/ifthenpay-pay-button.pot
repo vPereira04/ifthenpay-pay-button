@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T11:50:22+00:00\n"
+"POT-Creation-Date: 2026-11-30T10:33:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ifthenpay-pay-button\n"
@@ -35,7 +35,7 @@ msgstr ""
 #: src/Admin/DashboardWidget.php:79
 #: src/Admin/Entries/SingleEntryView.php:66
 #: src/Buttons/ButtonDesign.php:185
-#: src/Checkout/CheckoutLook.php:167
+#: src/Checkout/CheckoutLook.php:168
 msgid "ifthenpay"
 msgstr ""
 
@@ -44,7 +44,7 @@ msgid "ifthenpay | Pay Button could not load its classes. Run \"composer install
 msgstr ""
 
 #: src/Admin/AiPanel.php:91
-#: src/Admin/ConfigurationForm.php:482
+#: src/Admin/ConfigurationForm.php:479
 msgid "AI assistant"
 msgstr ""
 
@@ -455,7 +455,7 @@ msgstr ""
 #: src/Admin/Buttons/ButtonsPage.php:1327
 #: src/Admin/DesignControls.php:782
 #: src/Admin/Entries/PaymentEmailSettings.php:136
-#: src/Admin/LookControls.php:687
+#: src/Admin/LookControls.php:698
 msgid "Preview"
 msgstr ""
 
@@ -672,7 +672,7 @@ msgid "What the payer sees first, and the address of its pay page."
 msgstr ""
 
 #: src/Admin/Buttons/ButtonEditor.php:309
-#: src/Admin/ConfigurationForm.php:277
+#: src/Admin/ConfigurationForm.php:274
 #: src/Admin/MessagesFields.php:112
 msgid "Title"
 msgstr ""
@@ -928,7 +928,7 @@ msgstr ""
 #: src/Admin/Buttons/ButtonEditor.php:515
 #: src/Admin/DesignControls.php:109
 #: src/Admin/DesignControls.php:208
-#: src/Admin/LookControls.php:323
+#: src/Admin/LookControls.php:334
 msgid "Filled"
 msgstr ""
 
@@ -1775,7 +1775,7 @@ msgid "Layout"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonsPage.php:313
-#: src/Admin/LookControls.php:1080
+#: src/Admin/LookControls.php:1090
 msgid "Grid"
 msgstr ""
 
@@ -1836,10 +1836,10 @@ msgstr ""
 
 #: src/Admin/Buttons/ButtonsPage.php:331
 #: src/Admin/Buttons/ButtonsPage.php:349
-#: src/Admin/ConfigurationForm.php:261
-#: src/Admin/LookControls.php:454
-#: src/Admin/LookControls.php:495
-#: src/Admin/LookControls.php:950
+#: src/Admin/ConfigurationForm.php:258
+#: src/Admin/LookControls.php:465
+#: src/Admin/LookControls.php:506
+#: src/Admin/LookControls.php:961
 #: src/Checkout/CheckoutTexts.php:118
 msgid "Remove"
 msgstr ""
@@ -1892,7 +1892,7 @@ msgstr ""
 
 #: src/Admin/Buttons/ButtonsPage.php:345
 #: src/Admin/Buttons/Tour.php:146
-#: src/Admin/LookControls.php:708
+#: src/Admin/LookControls.php:719
 msgid "Your details"
 msgstr ""
 
@@ -2259,7 +2259,7 @@ msgstr ""
 #: src/Admin/Buttons/ButtonsPage.php:1270
 #: src/Admin/Entries/EntryPresenter.php:71
 #: src/Admin/LookControls.php:169
-#: src/Admin/LookControls.php:668
+#: src/Admin/LookControls.php:679
 #: src/Admin/MessagesFields.php:37
 #: src/Pdf/ReceiptPdf.php:236
 msgid "Paid"
@@ -2579,8 +2579,8 @@ msgid "Custom cards per page"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonsPage.php:1101
-#: src/Admin/LookControls.php:691
-#: src/Admin/LookControls.php:928
+#: src/Admin/LookControls.php:702
+#: src/Admin/LookControls.php:939
 msgid "Show"
 msgstr ""
 
@@ -2911,7 +2911,7 @@ msgstr ""
 
 #: src/Admin/Buttons/Tour.php:99
 #: src/Admin/CheckoutSettingsPage.php:168
-#: src/Admin/LookControls.php:719
+#: src/Admin/LookControls.php:730
 msgid "Consultation"
 msgstr ""
 
@@ -2961,8 +2961,8 @@ msgstr ""
 
 #: src/Admin/Buttons/Tour.php:146
 #: src/Admin/Entries/EntriesPage.php:436
-#: src/Admin/LookControls.php:708
-#: src/Admin/LookControls.php:1032
+#: src/Admin/LookControls.php:719
+#: src/Admin/LookControls.php:1042
 msgid "Confirm"
 msgstr ""
 
@@ -3141,8 +3141,8 @@ msgid "CSS"
 msgstr ""
 
 #: src/Admin/CodeFields.php:96
-#: src/Admin/LookControls.php:625
-#: src/Admin/LookControls.php:629
+#: src/Admin/LookControls.php:636
+#: src/Admin/LookControls.php:640
 msgid "Custom CSS"
 msgstr ""
 
@@ -3166,430 +3166,430 @@ msgstr ""
 msgid "Most sites never need to change these: blank keeps the original, which follows the site's language. Open a group to write any of them in your own words or language. Keep words in {braces}: the payer sees the number, price or name there."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:246
-msgid "Receipt look"
+#: src/Admin/ConfigurationForm.php:243
+msgid "Proof of payment look"
+msgstr ""
+
+#: src/Admin/ConfigurationForm.php:243
+msgid "The PDF the payer keeps as proof of payment. It is not an invoice and not valid for tax purposes. Logo, business details, title, message, colours and barcode. Black and white unless you switch colours on."
 msgstr ""
 
 #: src/Admin/ConfigurationForm.php:246
-msgid "The PDF the payer gets: logo, business details, title, message, colours and barcode. Black and white unless you switch colours on."
-msgstr ""
-
-#: src/Admin/ConfigurationForm.php:249
 msgid "Logo"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:251
+#: src/Admin/ConfigurationForm.php:248
 msgid "No logo"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:252
-#: src/Admin/LookControls.php:931
+#: src/Admin/ConfigurationForm.php:249
+#: src/Admin/LookControls.php:942
 msgid "My site's logo"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:253
-#: src/Admin/LookControls.php:932
+#: src/Admin/ConfigurationForm.php:250
+#: src/Admin/LookControls.php:943
 msgid "An image of mine"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:257
-#: src/Admin/LookControls.php:416
-#: src/Admin/LookControls.php:946
+#: src/Admin/ConfigurationForm.php:254
+#: src/Admin/LookControls.php:427
+#: src/Admin/LookControls.php:957
 msgid "Image"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:260
-#: src/Admin/LookControls.php:494
-#: src/Admin/LookControls.php:949
+#: src/Admin/ConfigurationForm.php:257
+#: src/Admin/LookControls.php:505
+#: src/Admin/LookControls.php:960
 msgid "Choose image"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:264
+#: src/Admin/ConfigurationForm.php:261
 msgid "In grey tones, or in its own colours when colours are on. A wide logo on a white or transparent background works best."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:267
+#: src/Admin/ConfigurationForm.php:264
 msgid "Business name"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:269
+#: src/Admin/ConfigurationForm.php:266
 msgid "Blank uses the site's name. With a logo, the name is only printed when you fill this in."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:272
+#: src/Admin/ConfigurationForm.php:269
 msgid "Business details"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:273
+#: src/Admin/ConfigurationForm.php:270
 msgid "Address, tax number, phone…"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:274
+#: src/Admin/ConfigurationForm.php:271
 msgid "Printed under the name, one line each."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:278
+#: src/Admin/ConfigurationForm.php:275
 #: src/Pdf/ReceiptPdf.php:171
-msgid "Receipt"
+msgid "Proof of payment"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:281
+#: src/Admin/ConfigurationForm.php:278
 #: src/Admin/Entries/PaymentEmailSettings.php:103
 msgid "Message"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:282
+#: src/Admin/ConfigurationForm.php:279
 msgid "See you next time!"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:283
+#: src/Admin/ConfigurationForm.php:280
 msgid "Printed at the bottom, above the thank-you line."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:288
+#: src/Admin/ConfigurationForm.php:285
 #: src/Admin/DesignControls.php:526
 #: src/Admin/DesignControls.php:677
 #: src/Admin/LookControls.php:215
 msgid "Colours"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:289
+#: src/Admin/ConfigurationForm.php:286
 msgid "Off prints in black and white, logo included. On keeps the logo's own colours and uses one colour for the title, the total and the PAID line."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:293
+#: src/Admin/ConfigurationForm.php:290
 #: src/Admin/DesignControls.php:290
 msgid "Colour"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:295
-msgid "Pick the receipt colour"
+#: src/Admin/ConfigurationForm.php:292
+msgid "Pick the proof of payment colour"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:302
+#: src/Admin/ConfigurationForm.php:299
 msgid "Barcode with the reference"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:303
+#: src/Admin/ConfigurationForm.php:300
 msgid "The strip of bars at the bottom, like a shop receipt."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:318
+#: src/Admin/ConfigurationForm.php:315
 msgid "Payment emails"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:319
+#: src/Admin/ConfigurationForm.php:316
 msgid "Sent once ifthenpay confirms a payment, never before."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:325
-msgid "Receipt to the payer"
+#: src/Admin/ConfigurationForm.php:322
+msgid "Proof of payment to the payer"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:326
+#: src/Admin/ConfigurationForm.php:323
 msgid "Only when the button asks for an email."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:332
-msgid "Attach a PDF receipt"
+#: src/Admin/ConfigurationForm.php:329
+msgid "Attach a PDF proof of payment"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:333
-msgid "A copy the payer can keep. Its look is set in Receipt look, below."
+#: src/Admin/ConfigurationForm.php:330
+msgid "A copy the payer can keep. Its look is set in Proof of payment look, below."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:339
+#: src/Admin/ConfigurationForm.php:336
 msgid "Tell me about every payment"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:340
+#: src/Admin/ConfigurationForm.php:337
 msgid "With the amount, the payer and a link to it."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:344
-#: src/Admin/ConfigurationForm.php:402
+#: src/Admin/ConfigurationForm.php:341
+#: src/Admin/ConfigurationForm.php:399
 msgid "Send it to"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:361
+#: src/Admin/ConfigurationForm.php:358
 msgid "Payment reminders"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:362
+#: src/Admin/ConfigurationForm.php:359
 msgid "One email to a payer who started a payment and hasn't paid, shortly before the link runs out, with the link to finish it."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:368
+#: src/Admin/ConfigurationForm.php:365
 msgid "Remind payers who haven't paid"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:369
+#: src/Admin/ConfigurationForm.php:366
 msgid "Only when the button asked for an email. Each payment is reminded once, never after it is paid, failed or expired."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:373
+#: src/Admin/ConfigurationForm.php:370
 msgid "Send it"
 msgstr ""
 
 #. translators: %d: hours
-#: src/Admin/ConfigurationForm.php:379
+#: src/Admin/ConfigurationForm.php:376
 #, php-format
 msgid "%d hour before the link runs out"
 msgid_plural "%d hours before the link runs out"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/ConfigurationForm.php:390
+#: src/Admin/ConfigurationForm.php:387
 msgid "Weekly summary"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:391
+#: src/Admin/ConfigurationForm.php:388
 msgid "Every Monday at 08:00: last week's revenue and its change, the top methods and customers, and the money still waiting."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:397
+#: src/Admin/ConfigurationForm.php:394
 msgid "Send the weekly summary"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:398
+#: src/Admin/ConfigurationForm.php:395
 msgid "An email in the same look as these screens."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:406
+#: src/Admin/ConfigurationForm.php:403
 msgid "Send a test now"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:423
+#: src/Admin/ConfigurationForm.php:420
 #: src/Admin/ConfigurationPage.php:232
 msgid "Pay links"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:424
+#: src/Admin/ConfigurationForm.php:421
 msgid "Every button has its own pay page. Changing the base breaks links you already shared."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:428
+#: src/Admin/ConfigurationForm.php:425
 msgid "Link base"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:432
+#: src/Admin/ConfigurationForm.php:429
 msgid "button"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:435
+#: src/Admin/ConfigurationForm.php:432
 #: src/Admin/DesignControls.php:104
 msgid "Advanced"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:435
+#: src/Admin/ConfigurationForm.php:432
 msgid "The secret behind links that carry an amount."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:436
+#: src/Admin/ConfigurationForm.php:433
 msgid "A pay link that sets the amount carries a signature made with a secret kept on this site, so nobody can change the price in the address. A new secret cancels every signed link you already shared."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:439
+#: src/Admin/ConfigurationForm.php:436
 msgid "Make a new secret now and cancel the signed links so far"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:454
+#: src/Admin/ConfigurationForm.php:451
 msgid "When the plugin is deleted"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:455
+#: src/Admin/ConfigurationForm.php:452
 msgid "Payments, discount codes and reminders are your accounting history, so they stay in the database unless you say otherwise."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:460
+#: src/Admin/ConfigurationForm.php:457
 msgid "Also delete all payments, discount codes and reminders when the plugin is deleted"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:462
+#: src/Admin/ConfigurationForm.php:459
 msgid "Your settings, keys and buttons are always removed. This cannot be undone."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:483
+#: src/Admin/ConfigurationForm.php:480
 msgid "It builds pay buttons, so it opens once your ifthenpay account is connected."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:486
+#: src/Admin/ConfigurationForm.php:483
 msgid "Connect ifthenpay first"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:494
+#: src/Admin/ConfigurationForm.php:491
 msgid "How it works"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:495
+#: src/Admin/ConfigurationForm.php:492
 msgid "Faster or more careful, safer or more surprising. Change these any time; the next message uses them."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:501
+#: src/Admin/ConfigurationForm.php:498
 msgid "Thinking"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:504
+#: src/Admin/ConfigurationForm.php:501
 msgid "Quick"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:504
+#: src/Admin/ConfigurationForm.php:501
 msgid "Answers in seconds."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:505
-#: src/Admin/ConfigurationForm.php:516
+#: src/Admin/ConfigurationForm.php:502
+#: src/Admin/ConfigurationForm.php:513
 msgid "Balanced"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:505
+#: src/Admin/ConfigurationForm.php:502
 msgid "A little slower, more careful."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:506
+#: src/Admin/ConfigurationForm.php:503
 msgid "Deep"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:506
+#: src/Admin/ConfigurationForm.php:503
 msgid "Slowest and dearest, for big forms."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:508
+#: src/Admin/ConfigurationForm.php:505
 msgid "Gemini and ChatGPT's reasoning models only. Claude always answers straight away."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:512
+#: src/Admin/ConfigurationForm.php:509
 msgid "Creativity"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:515
+#: src/Admin/ConfigurationForm.php:512
 msgid "Focused"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:515
+#: src/Admin/ConfigurationForm.php:512
 msgid "Sticks closely to what you ask."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:516
+#: src/Admin/ConfigurationForm.php:513
 msgid "Good ideas, no surprises."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:517
+#: src/Admin/ConfigurationForm.php:514
 msgid "Creative"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:517
+#: src/Admin/ConfigurationForm.php:514
 msgid "Bolder looks and wording."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:519
+#: src/Admin/ConfigurationForm.php:516
 msgid "Not used by ChatGPT's reasoning models, which pick their own."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:525
+#: src/Admin/ConfigurationForm.php:522
 msgid "Try other models when yours is busy"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:526
+#: src/Admin/ConfigurationForm.php:523
 msgid "Up to two more from your key, so a busy moment doesn't stop you. Off, it only ever uses the model you picked."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:532
+#: src/Admin/ConfigurationForm.php:529
 msgid "Let the AI set prices"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:533
+#: src/Admin/ConfigurationForm.php:530
 msgid "The amount, its range and the price of each option. Off, it keeps your prices and you set new ones in the editor."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:539
+#: src/Admin/ConfigurationForm.php:536
 msgid "Limits and advanced"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:539
+#: src/Admin/ConfigurationForm.php:536
 msgid "Message caps, chat memory, answer size and timeouts. The defaults suit most sites; every message is billed to your own key, so these stop a stuck key from running up the bill."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:543
+#: src/Admin/ConfigurationForm.php:540
 msgid "Messages per hour, per admin"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:547
+#: src/Admin/ConfigurationForm.php:544
 msgid "Messages per day, whole site"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:549
+#: src/Admin/ConfigurationForm.php:546
 msgid "0 means no daily limit. Counted from midnight UTC."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:553
+#: src/Admin/ConfigurationForm.php:550
 msgid "Chat memory"
 msgstr ""
 
 #. translators: %d: how many earlier chat messages go along with each new one
-#: src/Admin/ConfigurationForm.php:557
+#: src/Admin/ConfigurationForm.php:554
 #, php-format
 msgid "The last %d message"
 msgid_plural "The last %d messages"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/ConfigurationForm.php:560
+#: src/Admin/ConfigurationForm.php:557
 msgid "How much of the chat goes along with each message. The button itself always goes in full; a shorter memory costs less."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:563
+#: src/Admin/ConfigurationForm.php:560
 msgid "Keep chats for"
 msgstr ""
 
 #. translators: %d: number of days
-#: src/Admin/ConfigurationForm.php:567
+#: src/Admin/ConfigurationForm.php:564
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/ConfigurationForm.php:570
+#: src/Admin/ConfigurationForm.php:567
 msgid "After that, a button's chat starts fresh. Saved buttons are never touched."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:573
+#: src/Admin/ConfigurationForm.php:570
 msgid "Longest answer"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:577
+#: src/Admin/ConfigurationForm.php:574
 msgid "Short (8,192 tokens)"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:578
+#: src/Admin/ConfigurationForm.php:575
 msgid "Long (16,000 tokens)"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:579
+#: src/Admin/ConfigurationForm.php:576
 msgid "Longest (32,000 tokens)"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:586
+#: src/Admin/ConfigurationForm.php:583
 msgid "The most the AI may write in one answer. A button or checkout it draws in code is long, and a cap that is too small cuts it off. You only pay for what it writes. Some models stop at 16,000, so pick Long if one refuses the longest."
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:589
+#: src/Admin/ConfigurationForm.php:586
 msgid "Wait for each model"
 msgstr ""
 
 #. translators: %d: seconds
-#: src/Admin/ConfigurationForm.php:593
+#: src/Admin/ConfigurationForm.php:590
 msgid "Follow Thinking"
 msgstr ""
 
 #. translators: %d: seconds
-#: src/Admin/ConfigurationForm.php:593
+#: src/Admin/ConfigurationForm.php:590
 #, php-format
 msgid "%d seconds"
 msgstr ""
 
-#: src/Admin/ConfigurationForm.php:596
+#: src/Admin/ConfigurationForm.php:593
 msgid "How long one model may take before the next one is tried. Long answers, like a drawn checkout, can need two minutes. Your host has to allow a request to last as long as this and a second try; if a message ends with a timeout page, lower it."
 msgstr ""
 
@@ -3607,7 +3607,7 @@ msgid "Invalid Backoffice Key..."
 msgstr ""
 
 #: src/Admin/ConfigurationPage.php:168
-msgid "Choose the receipt logo"
+msgid "Choose the proof of payment logo"
 msgstr ""
 
 #: src/Admin/ConfigurationPage.php:201
@@ -3753,7 +3753,7 @@ msgstr ""
 
 #: src/Admin/CouponsPage.php:244
 #: src/Admin/CouponsPage.php:348
-#: src/Admin/LookControls.php:1101
+#: src/Admin/LookControls.php:1111
 msgid "Code"
 msgstr ""
 
@@ -3857,7 +3857,7 @@ msgid "times in all. Blank for no limit."
 msgstr ""
 
 #: src/Admin/CouponsPage.php:379
-#: src/Admin/LookControls.php:477
+#: src/Admin/LookControls.php:488
 msgid "From"
 msgstr ""
 
@@ -3930,15 +3930,15 @@ msgid "No styles from us. Your CSS and JavaScript do it."
 msgstr ""
 
 #: src/Admin/DesignControls.php:111
-#: src/Admin/LookControls.php:512
-#: src/Admin/LookControls.php:533
-#: src/Admin/LookControls.php:586
+#: src/Admin/LookControls.php:523
+#: src/Admin/LookControls.php:544
+#: src/Admin/LookControls.php:597
 #: src/Buttons/ButtonDesign.php:227
 msgid "Soft"
 msgstr ""
 
 #: src/Admin/DesignControls.php:112
-#: src/Admin/LookControls.php:534
+#: src/Admin/LookControls.php:545
 msgid "Aurora"
 msgstr ""
 
@@ -3963,13 +3963,13 @@ msgstr ""
 
 #: src/Admin/DesignControls.php:117
 #: src/Buttons/ButtonDesign.php:299
-#: src/Checkout/CheckoutLook.php:292
+#: src/Checkout/CheckoutLook.php:298
 msgid "Neon"
 msgstr ""
 
 #: src/Admin/DesignControls.php:118
 #: src/Buttons/ButtonDesign.php:314
-#: src/Checkout/CheckoutLook.php:382
+#: src/Checkout/CheckoutLook.php:406
 msgid "Brutal"
 msgstr ""
 
@@ -4002,7 +4002,7 @@ msgid "Gloss"
 msgstr ""
 
 #: src/Admin/DesignControls.php:125
-#: src/Admin/LookControls.php:1018
+#: src/Admin/LookControls.php:1029
 msgid "Ring"
 msgstr ""
 
@@ -4031,10 +4031,10 @@ msgid "Marquee"
 msgstr ""
 
 #: src/Admin/DesignControls.php:132
-#: src/Admin/LookControls.php:325
-#: src/Admin/LookControls.php:340
-#: src/Admin/LookControls.php:1025
-#: src/Checkout/CheckoutLook.php:339
+#: src/Admin/LookControls.php:336
+#: src/Admin/LookControls.php:351
+#: src/Admin/LookControls.php:1036
+#: src/Checkout/CheckoutLook.php:355
 msgid "Pixel"
 msgstr ""
 
@@ -4055,8 +4055,7 @@ msgid "Frosting"
 msgstr ""
 
 #: src/Admin/DesignControls.php:137
-#: src/Admin/LookControls.php:1026
-#: src/Admin/LookControls.php:1100
+#: src/Admin/LookControls.php:1110
 msgid "Pizza"
 msgstr ""
 
@@ -4107,9 +4106,9 @@ msgstr ""
 #: src/Admin/DesignControls.php:158
 #: src/Admin/DesignControls.php:169
 #: src/Admin/DesignControls.php:191
-#: src/Admin/LookControls.php:511
-#: src/Admin/LookControls.php:1074
-#: src/Checkout/CheckoutLook.php:734
+#: src/Admin/LookControls.php:522
+#: src/Admin/LookControls.php:1084
+#: src/Checkout/CheckoutLook.php:817
 msgid "None"
 msgstr ""
 
@@ -4126,8 +4125,8 @@ msgid "Shine"
 msgstr ""
 
 #: src/Admin/DesignControls.php:162
-#: src/Admin/LookControls.php:342
-#: src/Admin/LookControls.php:885
+#: src/Admin/LookControls.php:353
+#: src/Admin/LookControls.php:896
 msgid "Glow"
 msgstr ""
 
@@ -4180,7 +4179,7 @@ msgid "Orbit"
 msgstr ""
 
 #: src/Admin/DesignControls.php:180
-#: src/Admin/LookControls.php:587
+#: src/Admin/LookControls.php:598
 msgid "Solid"
 msgstr ""
 
@@ -4189,7 +4188,7 @@ msgid "Dashed"
 msgstr ""
 
 #: src/Admin/DesignControls.php:182
-#: src/Admin/LookControls.php:881
+#: src/Admin/LookControls.php:892
 msgid "Dotted"
 msgstr ""
 
@@ -4206,7 +4205,7 @@ msgid "Card"
 msgstr ""
 
 #: src/Admin/DesignControls.php:194
-#: src/Checkout/CheckoutLook.php:609
+#: src/Checkout/CheckoutLook.php:652
 msgid "Arrow"
 msgstr ""
 
@@ -4307,14 +4306,15 @@ msgstr ""
 #: src/Admin/DesignControls.php:757
 #: src/Admin/LookControls.php:228
 #: src/Admin/LookControls.php:294
-#: src/Admin/LookControls.php:426
-#: src/Admin/LookControls.php:542
-#: src/Admin/LookControls.php:816
+#: src/Admin/LookControls.php:305
+#: src/Admin/LookControls.php:437
+#: src/Admin/LookControls.php:553
+#: src/Admin/LookControls.php:827
 msgid "Pick the colour"
 msgstr ""
 
 #: src/Admin/DesignControls.php:298
-#: src/Admin/LookControls.php:540
+#: src/Admin/LookControls.php:551
 #: src/Buttons/Advanced.php:247
 msgid "Second colour"
 msgstr ""
@@ -4354,8 +4354,8 @@ msgstr ""
 
 #: src/Admin/DesignControls.php:338
 #: src/Admin/DesignControls.php:542
-#: src/Admin/LookControls.php:555
-#: src/Admin/LookControls.php:955
+#: src/Admin/LookControls.php:566
+#: src/Admin/LookControls.php:966
 msgid "Size"
 msgstr ""
 
@@ -4392,7 +4392,7 @@ msgid "A glow in the button's colour that lifts a little on hover."
 msgstr ""
 
 #: src/Admin/DesignControls.php:398
-#: src/Admin/LookControls.php:561
+#: src/Admin/LookControls.php:572
 msgid "Pause the animation"
 msgstr ""
 
@@ -4453,7 +4453,7 @@ msgid "Icon"
 msgstr ""
 
 #: src/Admin/DesignControls.php:465
-#: src/Admin/LookControls.php:350
+#: src/Admin/LookControls.php:361
 msgid "Width"
 msgstr ""
 
@@ -4545,7 +4545,7 @@ msgid "Spread"
 msgstr ""
 
 #: src/Admin/DesignControls.php:752
-#: src/Admin/LookControls.php:379
+#: src/Admin/LookControls.php:390
 msgid "Blur"
 msgstr ""
 
@@ -4642,7 +4642,7 @@ msgid "You are not allowed to do this."
 msgstr ""
 
 #: src/Admin/Entries/EntriesController.php:391
-msgid "Only a paid payment has a receipt."
+msgid "Only a paid payment has a proof of payment."
 msgstr ""
 
 #: src/Admin/Entries/EntriesController.php:513
@@ -4858,47 +4858,47 @@ msgid "Could not send the payment email. Please try again."
 msgstr ""
 
 #: src/Admin/Entries/EntriesPage.php:359
-msgid "Resend the receipt?"
+msgid "Resend the proof of payment?"
 msgstr ""
 
 #. translators: %s: customer email address
 #: src/Admin/Entries/EntriesPage.php:361
 #, php-format
-msgid "The payer will get their receipt again at %s."
+msgid "The payer will get their proof of payment again at %s."
 msgstr ""
 
 #: src/Admin/Entries/EntriesPage.php:362
-msgid "Receipt sent."
+msgid "Proof of payment sent."
 msgstr ""
 
 #: src/Admin/Entries/EntriesPage.php:363
-msgid "Could not send the receipt. Check that this site can send mail."
+msgid "Could not send the proof of payment. Check that this site can send mail."
 msgstr ""
 
 #: src/Admin/Entries/EntriesPage.php:364
-msgid "Resend receipts?"
+msgid "Resend proofs of payment?"
 msgstr ""
 
 #. translators: %s: number of selected entries
 #: src/Admin/Entries/EntriesPage.php:366
 #, php-format
-msgid "The payers of the %s selected paid payments will each get their receipt again. The notice to you is not sent again."
+msgid "The payers of the %s selected paid payments will each get their proof of payment again. The notice to you is not sent again."
 msgstr ""
 
 #: src/Admin/Entries/EntriesPage.php:367
-msgid "Resend receipts"
+msgid "Resend proofs of payment"
 msgstr ""
 
 #. translators: 1: entries handled so far, 2: entries in total
 #: src/Admin/Entries/EntriesPage.php:369
 #, php-format
-msgid "Sending receipts… %1$s of %2$s"
+msgid "Sending proofs of payment… %1$s of %2$s"
 msgstr ""
 
 #. translators: %s: number of receipts sent
 #: src/Admin/Entries/EntriesPage.php:371
 #, php-format
-msgid "Receipts sent: %s."
+msgid "Proofs of payment sent: %s."
 msgstr ""
 
 #. translators: %s: number of entries skipped
@@ -5078,7 +5078,7 @@ msgstr ""
 
 #: src/Admin/Entries/EntriesPage.php:686
 #: src/Admin/Entries/SingleEntryView.php:296
-msgid "Resend receipt"
+msgid "Resend proof of payment"
 msgstr ""
 
 #: src/Admin/Entries/EntriesPage.php:687
@@ -5388,13 +5388,13 @@ msgstr ""
 
 #: src/Admin/Entries/EntryPresenter.php:70
 #: src/Admin/LookControls.php:170
-#: src/Admin/LookControls.php:669
+#: src/Admin/LookControls.php:680
 #: src/Admin/MessagesFields.php:38
 msgid "Pending"
 msgstr ""
 
 #: src/Admin/Entries/EntryPresenter.php:72
-#: src/Admin/LookControls.php:670
+#: src/Admin/LookControls.php:681
 #: src/Admin/MessagesFields.php:39
 msgid "Failed"
 msgstr ""
@@ -5673,13 +5673,13 @@ msgid "Sends the payment button to %s"
 msgstr ""
 
 #: src/Admin/Entries/SingleEntryView.php:289
-msgid "Download receipt (PDF)"
+msgid "Download proof of payment (PDF)"
 msgstr ""
 
 #. translators: %s: customer email address
 #: src/Admin/Entries/SingleEntryView.php:301
 #, php-format
-msgid "Sends the receipt again to %s"
+msgid "Sends the proof of payment again to %s"
 msgstr ""
 
 #: src/Admin/Entries/SingleEntryView.php:313
@@ -5712,7 +5712,7 @@ msgid "Last month"
 msgstr ""
 
 #: src/Admin/LookControls.php:164
-#: src/Admin/LookControls.php:410
+#: src/Admin/LookControls.php:421
 msgid "Background"
 msgstr ""
 
@@ -5799,923 +5799,927 @@ msgid "Same as the light one"
 msgstr ""
 
 #: src/Admin/LookControls.php:303
-msgid "The lighter shades, the lines and the pay page's background are mixed from these, as in the light look."
-msgstr ""
-
-#: src/Admin/LookControls.php:309
-msgid "Shape and type"
+msgid "Dark page"
 msgstr ""
 
 #: src/Admin/LookControls.php:310
-msgid "Long forms scroll inside the checkout, so it never grows past the screen."
+msgid "Deepened from the light page"
 msgstr ""
 
 #: src/Admin/LookControls.php:314
+msgid "The lighter shades and the lines are mixed from these, as in the light look. The pay page keeps the light page's colour, just deeper, unless you pick one."
+msgstr ""
+
+#: src/Admin/LookControls.php:320
+msgid "Shape and type"
+msgstr ""
+
+#: src/Admin/LookControls.php:321
+msgid "Long forms scroll inside the checkout, so it never grows past the screen."
+msgstr ""
+
+#: src/Admin/LookControls.php:325
 msgid "Checkout corners"
 msgstr ""
 
-#: src/Admin/LookControls.php:315
+#: src/Admin/LookControls.php:326
 msgid "Field corners"
 msgstr ""
 
-#: src/Admin/LookControls.php:319
+#: src/Admin/LookControls.php:330
 msgid "Fields"
 msgstr ""
 
-#: src/Admin/LookControls.php:322
+#: src/Admin/LookControls.php:333
 msgid "Outlined"
 msgstr ""
 
-#: src/Admin/LookControls.php:324
+#: src/Admin/LookControls.php:335
 msgid "Underlined"
 msgstr ""
 
-#: src/Admin/LookControls.php:326
+#: src/Admin/LookControls.php:337
 msgid "Well"
 msgstr ""
 
-#: src/Admin/LookControls.php:327
+#: src/Admin/LookControls.php:338
 msgid "Stamp"
 msgstr ""
 
-#: src/Admin/LookControls.php:328
+#: src/Admin/LookControls.php:339
 msgid "Marker"
 msgstr ""
 
-#: src/Admin/LookControls.php:329
+#: src/Admin/LookControls.php:340
 msgid "Doily"
 msgstr ""
 
-#: src/Admin/LookControls.php:334
+#: src/Admin/LookControls.php:345
 msgid "Card edge"
 msgstr ""
 
-#: src/Admin/LookControls.php:337
-#: src/Admin/LookControls.php:415
-#: src/Admin/LookControls.php:880
+#: src/Admin/LookControls.php:348
+#: src/Admin/LookControls.php:426
+#: src/Admin/LookControls.php:891
 msgid "Plain"
 msgstr ""
 
-#: src/Admin/LookControls.php:338
+#: src/Admin/LookControls.php:349
 msgid "Hairline"
 msgstr ""
 
-#: src/Admin/LookControls.php:339
+#: src/Admin/LookControls.php:350
 msgid "Gilded"
 msgstr ""
 
-#: src/Admin/LookControls.php:341
+#: src/Admin/LookControls.php:352
 msgid "Matte"
 msgstr ""
 
-#: src/Admin/LookControls.php:343
+#: src/Admin/LookControls.php:354
 msgid "Long shadow"
 msgstr ""
 
-#: src/Admin/LookControls.php:344
+#: src/Admin/LookControls.php:355
 msgid "Awning"
 msgstr ""
 
-#: src/Admin/LookControls.php:353
+#: src/Admin/LookControls.php:364
 msgid "Compact"
 msgstr ""
 
-#: src/Admin/LookControls.php:354
+#: src/Admin/LookControls.php:365
 msgid "Regular"
 msgstr ""
 
-#: src/Admin/LookControls.php:355
+#: src/Admin/LookControls.php:366
 msgid "Wide"
 msgstr ""
 
-#: src/Admin/LookControls.php:358
+#: src/Admin/LookControls.php:369
 msgid "Font"
 msgstr ""
 
-#: src/Admin/LookControls.php:361
+#: src/Admin/LookControls.php:372
 msgid "Opening animation"
 msgstr ""
 
-#: src/Admin/LookControls.php:368
+#: src/Admin/LookControls.php:379
 msgid "Play"
 msgstr ""
 
-#: src/Admin/LookControls.php:370
+#: src/Admin/LookControls.php:381
 msgid "How the checkout opens and closes when someone clicks the button. Payers whose device asks for less motion get none."
 msgstr ""
 
-#: src/Admin/LookControls.php:376
+#: src/Admin/LookControls.php:387
 msgid "Behind the checkout"
 msgstr ""
 
-#: src/Admin/LookControls.php:380
+#: src/Admin/LookControls.php:391
 msgid "Dim"
 msgstr ""
 
-#: src/Admin/LookControls.php:381
-#: src/Admin/LookControls.php:513
+#: src/Admin/LookControls.php:392
+#: src/Admin/LookControls.php:524
 msgid "Frosted"
 msgstr ""
 
-#: src/Admin/LookControls.php:392
-#: src/Admin/LookControls.php:1039
+#: src/Admin/LookControls.php:403
+#: src/Admin/LookControls.php:1049
 msgid "Page progress"
 msgstr ""
 
-#: src/Admin/LookControls.php:393
+#: src/Admin/LookControls.php:404
 msgid "When a form has pages: how payers see how many there are, and how much of this one they've answered."
 msgstr ""
 
-#: src/Admin/LookControls.php:402
-#: src/Admin/LookControls.php:667
+#: src/Admin/LookControls.php:413
+#: src/Admin/LookControls.php:678
 msgid "Pay page"
 msgstr ""
 
-#: src/Admin/LookControls.php:403
+#: src/Admin/LookControls.php:414
 msgid "The page every pay link opens: what sits behind the checkout card, and around it."
 msgstr ""
 
-#: src/Admin/LookControls.php:407
+#: src/Admin/LookControls.php:418
 msgid "Open the checkout on this background"
 msgstr ""
 
-#: src/Admin/LookControls.php:407
+#: src/Admin/LookControls.php:418
 msgid "A click on the pay button opens the checkout, and the popups after paying, over this background instead of the dimmed page."
 msgstr ""
 
-#: src/Admin/LookControls.php:413
+#: src/Admin/LookControls.php:424
 msgid "Soft glow"
 msgstr ""
 
-#: src/Admin/LookControls.php:414
+#: src/Admin/LookControls.php:425
 msgid "Gradient"
 msgstr ""
 
-#: src/Admin/LookControls.php:417
+#: src/Admin/LookControls.php:428
 msgid "Video"
 msgstr ""
 
-#: src/Admin/LookControls.php:418
+#: src/Admin/LookControls.php:429
 msgid "None (your website, blurred and darkened)"
 msgstr ""
 
-#: src/Admin/LookControls.php:424
+#: src/Admin/LookControls.php:435
 msgid "Background colour"
 msgstr ""
 
-#: src/Admin/LookControls.php:431
+#: src/Admin/LookControls.php:442
 msgid "Match the checkout"
 msgstr ""
 
-#: src/Admin/LookControls.php:439
+#: src/Admin/LookControls.php:450
 msgid "Video from"
 msgstr ""
 
-#: src/Admin/LookControls.php:442
+#: src/Admin/LookControls.php:453
 msgid "Media Library"
 msgstr ""
 
-#: src/Admin/LookControls.php:443
+#: src/Admin/LookControls.php:454
 msgid "YouTube or Vimeo"
 msgstr ""
 
-#: src/Admin/LookControls.php:449
+#: src/Admin/LookControls.php:460
 msgid "Video file"
 msgstr ""
 
-#: src/Admin/LookControls.php:452
+#: src/Admin/LookControls.php:463
 msgid "No video yet"
 msgstr ""
 
-#: src/Admin/LookControls.php:453
+#: src/Admin/LookControls.php:464
 msgid "Choose video"
 msgstr ""
 
-#: src/Admin/LookControls.php:457
+#: src/Admin/LookControls.php:468
 msgid "An MP4 or WebM. Keep it short and light, a few MB: it loops, muted, behind the card."
 msgstr ""
 
-#: src/Admin/LookControls.php:460
+#: src/Admin/LookControls.php:471
 msgid "Video link"
 msgstr ""
 
-#: src/Admin/LookControls.php:462
+#: src/Admin/LookControls.php:473
 msgid "Plays muted, with no controls. It loads from YouTube or Vimeo, under their terms, and they see the payer's visit."
 msgstr ""
 
-#: src/Admin/LookControls.php:467
+#: src/Admin/LookControls.php:478
 msgid "Loop"
 msgstr ""
 
-#: src/Admin/LookControls.php:470
+#: src/Admin/LookControls.php:481
 msgid "The whole video"
 msgstr ""
 
-#: src/Admin/LookControls.php:471
+#: src/Admin/LookControls.php:482
 msgid "Part of it"
 msgstr ""
 
-#: src/Admin/LookControls.php:481
+#: src/Admin/LookControls.php:492
 msgid "To"
 msgstr ""
 
-#: src/Admin/LookControls.php:482
+#: src/Admin/LookControls.php:493
 msgid "The end"
 msgstr ""
 
-#: src/Admin/LookControls.php:484
+#: src/Admin/LookControls.php:495
 msgid "Minutes and seconds, like 0:12 to 0:45. Leave To empty to play on to the end, then start again at From."
 msgstr ""
 
-#: src/Admin/LookControls.php:486
+#: src/Admin/LookControls.php:497
 msgid "Blur the video"
 msgstr ""
 
-#: src/Admin/LookControls.php:490
+#: src/Admin/LookControls.php:501
 msgid "Background image"
 msgstr ""
 
-#: src/Admin/LookControls.php:498
+#: src/Admin/LookControls.php:509
 msgid "Optional. Shows while the video loads, and to payers who turned motion off on their device."
 msgstr ""
 
-#: src/Admin/LookControls.php:501
+#: src/Admin/LookControls.php:512
 msgid "Darken it"
 msgstr ""
 
-#: src/Admin/LookControls.php:508
+#: src/Admin/LookControls.php:519
 msgid "Blur the image"
 msgstr ""
 
-#: src/Admin/LookControls.php:514
+#: src/Admin/LookControls.php:525
 msgid "Tilt-shift"
 msgstr ""
 
-#: src/Admin/LookControls.php:515
+#: src/Admin/LookControls.php:526
 msgid "Vignette"
 msgstr ""
 
-#: src/Admin/LookControls.php:521
+#: src/Admin/LookControls.php:532
 msgid "Blur amount"
 msgstr ""
 
-#: src/Admin/LookControls.php:522
+#: src/Admin/LookControls.php:533
 msgid "Frosted also lifts the colours. Tilt-shift keeps the middle sharp; Vignette keeps the centre sharp."
 msgstr ""
 
-#: src/Admin/LookControls.php:530
+#: src/Admin/LookControls.php:541
 msgid "Gradient style"
 msgstr ""
 
-#: src/Admin/LookControls.php:535
+#: src/Admin/LookControls.php:546
 msgid "Diagonal"
 msgstr ""
 
-#: src/Admin/LookControls.php:547
+#: src/Admin/LookControls.php:558
 msgid "Same as the accent"
 msgstr ""
 
-#: src/Admin/LookControls.php:558
+#: src/Admin/LookControls.php:569
 msgid "Strength"
 msgstr ""
 
-#: src/Admin/LookControls.php:561
+#: src/Admin/LookControls.php:572
 msgid "Every effect can move. Moving backgrounds are heavier on older phones, so this starts on; turn it off to bring the effect to life. Payers whose device asks for less motion always get it still."
 msgstr ""
 
-#: src/Admin/LookControls.php:563
+#: src/Admin/LookControls.php:574
 msgid "This effect takes the accent and the second colour from Gradient."
 msgstr ""
 
-#: src/Admin/LookControls.php:566
+#: src/Admin/LookControls.php:577
 msgid "A logo or picture with the card"
 msgstr ""
 
-#: src/Admin/LookControls.php:566
+#: src/Admin/LookControls.php:577
 msgid "Your site's logo, or any image from your media library. Choose where it goes and how big it is."
 msgstr ""
 
-#: src/Admin/LookControls.php:568
+#: src/Admin/LookControls.php:579
 msgid "A link back to your site under the card"
 msgstr ""
 
-#: src/Admin/LookControls.php:568
+#: src/Admin/LookControls.php:579
 msgid "For payers who opened the link and want to look around."
 msgstr ""
 
-#: src/Admin/LookControls.php:575
+#: src/Admin/LookControls.php:586
 msgid "Popups and footer"
 msgstr ""
 
-#: src/Admin/LookControls.php:576
+#: src/Admin/LookControls.php:587
 msgid "The paid, pending, failed and cancelled popups use the colours above. Their words are in Default Design › Messages, and a button can set its own under Configuration."
 msgstr ""
 
-#: src/Admin/LookControls.php:583
+#: src/Admin/LookControls.php:594
 msgid "Popup icon"
 msgstr ""
 
-#: src/Admin/LookControls.php:592
+#: src/Admin/LookControls.php:603
 msgid "Popup text"
 msgstr ""
 
-#: src/Admin/LookControls.php:595
+#: src/Admin/LookControls.php:606
 msgid "Centred"
 msgstr ""
 
-#: src/Admin/LookControls.php:596
+#: src/Admin/LookControls.php:607
 msgid "Left"
 msgstr ""
 
-#: src/Admin/LookControls.php:602
+#: src/Admin/LookControls.php:613
 msgid "Payment logos at the bottom of the checkout"
 msgstr ""
 
-#: src/Admin/LookControls.php:602
+#: src/Admin/LookControls.php:613
 msgid "The methods the button offers."
 msgstr ""
 
-#: src/Admin/LookControls.php:603
+#: src/Admin/LookControls.php:614
 msgid "\"Secure payment by ifthenpay\""
 msgstr ""
 
-#: src/Admin/LookControls.php:603
+#: src/Admin/LookControls.php:614
 msgid "A small line that tells payers who handles the money."
 msgstr ""
 
-#: src/Admin/LookControls.php:626
+#: src/Admin/LookControls.php:637
 msgid "Loaded after everything above, on every page with a button. The preview shows it once you save."
 msgstr ""
 
-#: src/Admin/LookControls.php:631
+#: src/Admin/LookControls.php:642
 msgid "Classes you can style"
 msgstr ""
 
-#: src/Admin/LookControls.php:636
+#: src/Admin/LookControls.php:647
 msgid "The checkout popup"
 msgstr ""
 
-#: src/Admin/LookControls.php:637
+#: src/Admin/LookControls.php:648
 msgid "The checkout form, in the popup or on a pay page"
 msgstr ""
 
-#: src/Admin/LookControls.php:638
+#: src/Admin/LookControls.php:649
 msgid "The step bar"
 msgstr ""
 
-#: src/Admin/LookControls.php:639
+#: src/Admin/LookControls.php:650
 msgid "Every text box and dropdown"
 msgstr ""
 
-#: src/Admin/LookControls.php:640
+#: src/Admin/LookControls.php:651
 msgid "Each option of a choice"
 msgstr ""
 
-#: src/Admin/LookControls.php:641
+#: src/Admin/LookControls.php:652
 msgid "The pay and Next button"
 msgstr ""
 
-#: src/Admin/LookControls.php:642
+#: src/Admin/LookControls.php:653
 msgid "The outcome popups; add --paid, --pending, --failed or --cancelled"
 msgstr ""
 
-#: src/Admin/LookControls.php:643
+#: src/Admin/LookControls.php:654
 msgid "The pay page"
 msgstr ""
 
-#: src/Admin/LookControls.php:671
+#: src/Admin/LookControls.php:682
 #: src/Admin/MessagesFields.php:40
 msgid "Cancelled"
 msgstr ""
 
-#: src/Admin/LookControls.php:690
+#: src/Admin/LookControls.php:701
 msgid "Dark mode is off, so payers on a dark device see the light look. Turn it on under Dark mode."
 msgstr ""
 
-#: src/Admin/LookControls.php:720
+#: src/Admin/LookControls.php:731
 msgid "First visit, 60 minutes"
 msgstr ""
 
-#: src/Admin/LookControls.php:732
+#: src/Admin/LookControls.php:743
 msgid "Session"
 msgstr ""
 
-#: src/Admin/LookControls.php:734
+#: src/Admin/LookControls.php:745
 msgid "In person"
 msgstr ""
 
-#: src/Admin/LookControls.php:735
+#: src/Admin/LookControls.php:746
 msgid "Online"
 msgstr ""
 
-#: src/Admin/LookControls.php:738
+#: src/Admin/LookControls.php:749
 msgid "I agree to the terms"
 msgstr ""
 
-#: src/Admin/LookControls.php:880
+#: src/Admin/LookControls.php:891
 msgid "Just the card colour"
 msgstr ""
 
-#: src/Admin/LookControls.php:881
+#: src/Admin/LookControls.php:892
 msgid "Fine dots, like a notebook page"
 msgstr ""
 
-#: src/Admin/LookControls.php:882
+#: src/Admin/LookControls.php:893
 msgid "Notebook"
 msgstr ""
 
-#: src/Admin/LookControls.php:882
+#: src/Admin/LookControls.php:893
 msgid "Ruled lines and a red margin"
 msgstr ""
 
-#: src/Admin/LookControls.php:883
+#: src/Admin/LookControls.php:894
 msgid "Graph paper"
 msgstr ""
 
-#: src/Admin/LookControls.php:883
+#: src/Admin/LookControls.php:894
 msgid "A fine grid in the accent"
 msgstr ""
 
-#: src/Admin/LookControls.php:884
+#: src/Admin/LookControls.php:895
 msgid "Polka"
 msgstr ""
 
-#: src/Admin/LookControls.php:884
+#: src/Admin/LookControls.php:895
 msgid "Big soft dots in the accent"
 msgstr ""
 
-#: src/Admin/LookControls.php:885
+#: src/Admin/LookControls.php:896
 msgid "A soft light from the corner"
 msgstr ""
 
-#: src/Admin/LookControls.php:886
+#: src/Admin/LookControls.php:897
 msgid "Pizzeria"
 msgstr ""
 
-#: src/Admin/LookControls.php:886
+#: src/Admin/LookControls.php:897
 msgid "A red band over a cardboard weave"
 msgstr ""
 
-#: src/Admin/LookControls.php:892
+#: src/Admin/LookControls.php:903
 msgid "Card design"
 msgstr ""
 
-#: src/Admin/LookControls.php:910
+#: src/Admin/LookControls.php:921
 msgid "Design strength"
 msgstr ""
 
-#: src/Admin/LookControls.php:937
+#: src/Admin/LookControls.php:948
 msgid "Placed"
 msgstr ""
 
-#: src/Admin/LookControls.php:940
+#: src/Admin/LookControls.php:951
 msgid "Above the card"
 msgstr ""
 
-#: src/Admin/LookControls.php:941
+#: src/Admin/LookControls.php:952
 msgid "Inside the card"
 msgstr ""
 
-#: src/Admin/LookControls.php:968
+#: src/Admin/LookControls.php:979
 msgid "Clean system font"
 msgstr ""
 
-#: src/Admin/LookControls.php:969
+#: src/Admin/LookControls.php:980
 msgid "My theme's font"
 msgstr ""
 
-#: src/Admin/LookControls.php:970
+#: src/Admin/LookControls.php:981
 msgid "Inter"
 msgstr ""
 
-#: src/Admin/LookControls.php:971
+#: src/Admin/LookControls.php:982
 msgid "Outfit"
 msgstr ""
 
-#: src/Admin/LookControls.php:972
+#: src/Admin/LookControls.php:983
 msgid "Space Grotesk"
 msgstr ""
 
-#: src/Admin/LookControls.php:973
+#: src/Admin/LookControls.php:984
 msgid "Playfair Display (serif)"
 msgstr ""
 
-#: src/Admin/LookControls.php:974
+#: src/Admin/LookControls.php:985
 msgid "Space Mono (typewriter)"
 msgstr ""
 
-#: src/Admin/LookControls.php:975
+#: src/Admin/LookControls.php:986
 msgid "Pixelify Sans (pixel)"
 msgstr ""
 
-#: src/Admin/LookControls.php:976
+#: src/Admin/LookControls.php:987
 msgid "Silkscreen (pixel)"
 msgstr ""
 
-#: src/Admin/LookControls.php:977
+#: src/Admin/LookControls.php:988
 msgid "VT323 (terminal pixel)"
 msgstr ""
 
-#: src/Admin/LookControls.php:978
+#: src/Admin/LookControls.php:989
 msgid "Press Start 2P (arcade pixel)"
 msgstr ""
 
-#: src/Admin/LookControls.php:979
+#: src/Admin/LookControls.php:990
 msgid "Fredoka (soft rounded)"
 msgstr ""
 
-#: src/Admin/LookControls.php:980
+#: src/Admin/LookControls.php:991
 msgid "Pacifico (bakery script)"
 msgstr ""
 
-#: src/Admin/LookControls.php:981
+#: src/Admin/LookControls.php:992
 msgid "Chewy (cartoon)"
 msgstr ""
 
-#: src/Admin/LookControls.php:1013
+#: src/Admin/LookControls.php:1024
 msgid "Bars"
 msgstr ""
 
-#: src/Admin/LookControls.php:1013
+#: src/Admin/LookControls.php:1024
 msgid "A bar per page"
 msgstr ""
 
-#: src/Admin/LookControls.php:1014
+#: src/Admin/LookControls.php:1025
 msgid "Named bars"
 msgstr ""
 
-#: src/Admin/LookControls.php:1014
+#: src/Admin/LookControls.php:1025
 msgid "Each page's title under it"
 msgstr ""
 
-#: src/Admin/LookControls.php:1015
+#: src/Admin/LookControls.php:1026
 msgid "One line"
 msgstr ""
 
-#: src/Admin/LookControls.php:1015
+#: src/Admin/LookControls.php:1026
 msgid "The whole form, with a %"
 msgstr ""
 
-#: src/Admin/LookControls.php:1016
+#: src/Admin/LookControls.php:1027
 msgid "Numbers"
 msgstr ""
 
-#: src/Admin/LookControls.php:1016
+#: src/Admin/LookControls.php:1027
 msgid "Numbered circles that tick off"
 msgstr ""
 
-#: src/Admin/LookControls.php:1017
-#: src/Admin/LookControls.php:1079
+#: src/Admin/LookControls.php:1028
+#: src/Admin/LookControls.php:1089
 msgid "Dots"
 msgstr ""
 
-#: src/Admin/LookControls.php:1017
+#: src/Admin/LookControls.php:1028
 msgid "This page stretches and fills"
 msgstr ""
 
-#: src/Admin/LookControls.php:1018
+#: src/Admin/LookControls.php:1029
 msgid "A round meter, a slice a page"
 msgstr ""
 
-#: src/Admin/LookControls.php:1019
+#: src/Admin/LookControls.php:1030
 msgid "Just words"
 msgstr ""
 
-#: src/Admin/LookControls.php:1019
+#: src/Admin/LookControls.php:1030
 msgid "The title and the step, no bar"
 msgstr ""
 
-#: src/Admin/LookControls.php:1020
-#: src/Admin/LookControls.php:1095
+#: src/Admin/LookControls.php:1031
+#: src/Admin/LookControls.php:1105
 msgid "Chevrons"
 msgstr ""
 
-#: src/Admin/LookControls.php:1020
+#: src/Admin/LookControls.php:1031
 msgid "Arrow blocks, like a breadcrumb"
 msgstr ""
 
-#: src/Admin/LookControls.php:1021
+#: src/Admin/LookControls.php:1032
 msgid "Stairs"
 msgstr ""
 
-#: src/Admin/LookControls.php:1021
+#: src/Admin/LookControls.php:1032
 msgid "Bars that climb a step per page"
 msgstr ""
 
-#: src/Admin/LookControls.php:1022
+#: src/Admin/LookControls.php:1033
 msgid "Pills"
 msgstr ""
 
-#: src/Admin/LookControls.php:1022
+#: src/Admin/LookControls.php:1033
 msgid "Chips; this page opens up with its title"
 msgstr ""
 
-#: src/Admin/LookControls.php:1023
+#: src/Admin/LookControls.php:1034
 msgid "Counter"
 msgstr ""
 
-#: src/Admin/LookControls.php:1023
+#: src/Admin/LookControls.php:1034
 msgid "A big % over a hairline"
 msgstr ""
 
-#: src/Admin/LookControls.php:1024
+#: src/Admin/LookControls.php:1035
 msgid "Gauge"
 msgstr ""
 
-#: src/Admin/LookControls.php:1024
+#: src/Admin/LookControls.php:1035
 msgid "A half dial, a slice a page"
 msgstr ""
 
-#: src/Admin/LookControls.php:1025
+#: src/Admin/LookControls.php:1036
 msgid "Chunky 8-bit health bar blocks"
 msgstr ""
 
-#: src/Admin/LookControls.php:1026
-msgid "A wedge a page, six to a pizza; whole on the last page"
+#: src/Admin/LookControls.php:1037
+msgid "Pie"
 msgstr ""
 
-#: src/Admin/LookControls.php:1027
-msgid "Donuts"
+#: src/Admin/LookControls.php:1037
+msgid "A round chart, a slice a page; whole on the last page"
 msgstr ""
 
-#: src/Admin/LookControls.php:1027
-msgid "A glazed donut per page, sprinkles when done"
-msgstr ""
-
-#: src/Admin/LookControls.php:1030
+#: src/Admin/LookControls.php:1040
 msgid "Plan"
 msgstr ""
 
-#: src/Admin/LookControls.php:1031
+#: src/Admin/LookControls.php:1041
 #: src/Pdf/ReceiptPdf.php:200
 msgid "Details"
 msgstr ""
 
-#: src/Admin/LookControls.php:1074
+#: src/Admin/LookControls.php:1084
 msgid "Just the background"
 msgstr ""
 
-#: src/Admin/LookControls.php:1075
+#: src/Admin/LookControls.php:1085
 msgid "Crystals"
 msgstr ""
 
-#: src/Admin/LookControls.php:1075
+#: src/Admin/LookControls.php:1085
 msgid "Low-poly facets of light"
 msgstr ""
 
-#: src/Admin/LookControls.php:1076
+#: src/Admin/LookControls.php:1086
 msgid "Waves"
 msgstr ""
 
-#: src/Admin/LookControls.php:1076
+#: src/Admin/LookControls.php:1086
 msgid "Flowing bands, like silk"
 msgstr ""
 
-#: src/Admin/LookControls.php:1077
+#: src/Admin/LookControls.php:1087
 msgid "Bokeh"
 msgstr ""
 
-#: src/Admin/LookControls.php:1077
+#: src/Admin/LookControls.php:1087
 msgid "Soft out-of-focus lights"
 msgstr ""
 
-#: src/Admin/LookControls.php:1078
+#: src/Admin/LookControls.php:1088
 msgid "Grain"
 msgstr ""
 
-#: src/Admin/LookControls.php:1078
+#: src/Admin/LookControls.php:1088
 msgid "Fine film noise"
 msgstr ""
 
-#: src/Admin/LookControls.php:1079
+#: src/Admin/LookControls.php:1089
 msgid "A halftone dot grid"
 msgstr ""
 
-#: src/Admin/LookControls.php:1080
+#: src/Admin/LookControls.php:1090
 msgid "Blueprint lines"
 msgstr ""
 
-#: src/Admin/LookControls.php:1081
+#: src/Admin/LookControls.php:1091
 msgid "Stripes"
 msgstr ""
 
-#: src/Admin/LookControls.php:1081
+#: src/Admin/LookControls.php:1091
 msgid "Fine diagonal pinstripes"
 msgstr ""
 
-#: src/Admin/LookControls.php:1082
+#: src/Admin/LookControls.php:1092
 msgid "Rings"
 msgstr ""
 
-#: src/Admin/LookControls.php:1082
+#: src/Admin/LookControls.php:1092
 msgid "Ripples that spread from the card"
 msgstr ""
 
-#: src/Admin/LookControls.php:1083
+#: src/Admin/LookControls.php:1093
 msgid "Liquid"
 msgstr ""
 
-#: src/Admin/LookControls.php:1083
+#: src/Admin/LookControls.php:1093
 msgid "Glossy blobs that flow and merge"
 msgstr ""
 
-#: src/Admin/LookControls.php:1084
+#: src/Admin/LookControls.php:1094
 msgid "Mesh"
 msgstr ""
 
-#: src/Admin/LookControls.php:1084
+#: src/Admin/LookControls.php:1094
 msgid "Soft colour clouds that drift and blend"
 msgstr ""
 
-#: src/Admin/LookControls.php:1085
+#: src/Admin/LookControls.php:1095
 msgid "Tide"
 msgstr ""
 
-#: src/Admin/LookControls.php:1085
+#: src/Admin/LookControls.php:1095
 msgid "Layered waves rolling past"
 msgstr ""
 
-#: src/Admin/LookControls.php:1086
+#: src/Admin/LookControls.php:1096
 msgid "Gilt"
 msgstr ""
 
-#: src/Admin/LookControls.php:1086
+#: src/Admin/LookControls.php:1096
 msgid "Fine gold crosshatch with a slow sheen"
 msgstr ""
 
-#: src/Admin/LookControls.php:1087
+#: src/Admin/LookControls.php:1097
 msgid "Rays"
 msgstr ""
 
-#: src/Admin/LookControls.php:1087
+#: src/Admin/LookControls.php:1097
 msgid "Beams of light fanning from the top"
 msgstr ""
 
-#: src/Admin/LookControls.php:1088
+#: src/Admin/LookControls.php:1098
 msgid "Spotlight"
 msgstr ""
 
-#: src/Admin/LookControls.php:1088
+#: src/Admin/LookControls.php:1098
 msgid "A soft light lifting the card out"
 msgstr ""
 
-#: src/Admin/LookControls.php:1089
+#: src/Admin/LookControls.php:1099
 msgid "Starlight"
 msgstr ""
 
-#: src/Admin/LookControls.php:1089
+#: src/Admin/LookControls.php:1099
 msgid "Tiny stars that twinkle"
 msgstr ""
 
-#: src/Admin/LookControls.php:1090
+#: src/Admin/LookControls.php:1100
 msgid "Satin"
 msgstr ""
 
-#: src/Admin/LookControls.php:1090
+#: src/Admin/LookControls.php:1100
 msgid "A silky sheen sliding across"
 msgstr ""
 
-#: src/Admin/LookControls.php:1091
+#: src/Admin/LookControls.php:1101
 msgid "Confetti"
 msgstr ""
 
-#: src/Admin/LookControls.php:1091
+#: src/Admin/LookControls.php:1101
 msgid "Colourful flecks drifting down"
 msgstr ""
 
-#: src/Admin/LookControls.php:1092
+#: src/Admin/LookControls.php:1102
 msgid "Hexagons"
 msgstr ""
 
-#: src/Admin/LookControls.php:1092
+#: src/Admin/LookControls.php:1102
 msgid "A honeycomb that drifts slowly"
 msgstr ""
 
-#: src/Admin/LookControls.php:1093
+#: src/Admin/LookControls.php:1103
 msgid "Diamonds"
 msgstr ""
 
-#: src/Admin/LookControls.php:1093
+#: src/Admin/LookControls.php:1103
 msgid "A harlequin check on the diagonal"
 msgstr ""
 
-#: src/Admin/LookControls.php:1094
+#: src/Admin/LookControls.php:1104
 msgid "Scales"
 msgstr ""
 
-#: src/Admin/LookControls.php:1094
+#: src/Admin/LookControls.php:1104
 msgid "Overlapping fish scales"
 msgstr ""
 
-#: src/Admin/LookControls.php:1095
+#: src/Admin/LookControls.php:1105
 msgid "Rows of arrowheads rising up"
 msgstr ""
 
-#: src/Admin/LookControls.php:1096
+#: src/Admin/LookControls.php:1106
 msgid "Bubbles"
 msgstr ""
 
-#: src/Admin/LookControls.php:1096
+#: src/Admin/LookControls.php:1106
 msgid "Clear rings that float up"
 msgstr ""
 
-#: src/Admin/LookControls.php:1097
+#: src/Admin/LookControls.php:1107
 msgid "Fireflies"
 msgstr ""
 
-#: src/Admin/LookControls.php:1097
+#: src/Admin/LookControls.php:1107
 msgid "Warm lights that drift and glow"
 msgstr ""
 
-#: src/Admin/LookControls.php:1098
+#: src/Admin/LookControls.php:1108
 msgid "Pixels"
 msgstr ""
 
-#: src/Admin/LookControls.php:1098
+#: src/Admin/LookControls.php:1108
 msgid "A chunky 8-bit checkerboard of blocks"
 msgstr ""
 
-#: src/Admin/LookControls.php:1099
+#: src/Admin/LookControls.php:1109
 msgid "Sprinkles"
 msgstr ""
 
-#: src/Admin/LookControls.php:1099
+#: src/Admin/LookControls.php:1109
 msgid "Candy rods and dots drifting past in layers"
 msgstr ""
 
-#: src/Admin/LookControls.php:1100
+#: src/Admin/LookControls.php:1110
 msgid "Pepperoni, mushrooms, olives and basil drifting past"
 msgstr ""
 
-#: src/Admin/LookControls.php:1101
+#: src/Admin/LookControls.php:1111
 msgid "A dark editor with coloured code scrolling up"
 msgstr ""
 
-#: src/Admin/LookControls.php:1102
+#: src/Admin/LookControls.php:1112
 msgid "Diner"
 msgstr ""
 
-#: src/Admin/LookControls.php:1102
+#: src/Admin/LookControls.php:1112
 msgid "A black-and-cream checkered floor"
 msgstr ""
 
-#: src/Admin/LookControls.php:1103
+#: src/Admin/LookControls.php:1113
 msgid "ECG"
 msgstr ""
 
-#: src/Admin/LookControls.php:1103
+#: src/Admin/LookControls.php:1113
 msgid "A heart monitor: grid and a heartbeat trace"
 msgstr ""
 
-#: src/Admin/LookControls.php:1104
+#: src/Admin/LookControls.php:1114
 msgid "Waveform"
 msgstr ""
 
-#: src/Admin/LookControls.php:1104
+#: src/Admin/LookControls.php:1114
 msgid "Pink and cyan audio bars over violet"
 msgstr ""
 
-#: src/Admin/LookControls.php:1105
+#: src/Admin/LookControls.php:1115
 msgid "Sky"
 msgstr ""
 
-#: src/Admin/LookControls.php:1105
+#: src/Admin/LookControls.php:1115
 msgid "Blue sky with clouds drifting past"
 msgstr ""
 
-#: src/Admin/LookControls.php:1106
+#: src/Admin/LookControls.php:1116
 msgid "Court"
 msgstr ""
 
-#: src/Admin/LookControls.php:1106
+#: src/Admin/LookControls.php:1116
 msgid "A whole basketball court: hardwood, keys, arcs and hoops"
 msgstr ""
 
-#: src/Admin/LookControls.php:1107
+#: src/Admin/LookControls.php:1117
 msgid "Track"
 msgstr ""
 
-#: src/Admin/LookControls.php:1107
+#: src/Admin/LookControls.php:1117
 msgid "An athletics track: lanes round the infield, with the finish line"
 msgstr ""
 
-#: src/Admin/LookControls.php:1108
+#: src/Admin/LookControls.php:1118
 msgid "Pitch"
 msgstr ""
 
-#: src/Admin/LookControls.php:1108
+#: src/Admin/LookControls.php:1118
 msgid "A whole football pitch: stripes, lines, boxes and goals"
 msgstr ""
 
-#: src/Admin/LookControls.php:1109
+#: src/Admin/LookControls.php:1119
 msgid "Gingham"
 msgstr ""
 
-#: src/Admin/LookControls.php:1109
+#: src/Admin/LookControls.php:1119
 msgid "A picnic-cloth check in the accent"
 msgstr ""
 
-#: src/Admin/LookControls.php:1124
+#: src/Admin/LookControls.php:1134
 msgid "Effect"
 msgstr ""
 
@@ -7297,7 +7301,7 @@ msgid "Sixth colour"
 msgstr ""
 
 #: src/Buttons/ButtonDesign.php:199
-#: src/Checkout/CheckoutLook.php:177
+#: src/Checkout/CheckoutLook.php:178
 msgid "Midnight"
 msgstr ""
 
@@ -7306,7 +7310,7 @@ msgid "Ruby"
 msgstr ""
 
 #: src/Buttons/ButtonDesign.php:256
-#: src/Checkout/CheckoutLook.php:242
+#: src/Checkout/CheckoutLook.php:248
 msgid "Sunset"
 msgstr ""
 
@@ -7315,7 +7319,7 @@ msgid "Candy"
 msgstr ""
 
 #: src/Buttons/ButtonDesign.php:358
-#: src/Checkout/CheckoutLook.php:441
+#: src/Checkout/CheckoutLook.php:465
 msgid "Premium"
 msgstr ""
 
@@ -7340,7 +7344,7 @@ msgid "Tape"
 msgstr ""
 
 #: src/Buttons/ButtonDesign.php:485
-#: src/Checkout/CheckoutLook.php:361
+#: src/Checkout/CheckoutLook.php:381
 msgid "Terminal"
 msgstr ""
 
@@ -7425,147 +7429,147 @@ msgstr ""
 msgid "One ticket for the event."
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:195
+#: src/Checkout/CheckoutLook.php:201
 msgid "Paper"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:209
+#: src/Checkout/CheckoutLook.php:215
 msgid "Meadow"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:224
+#: src/Checkout/CheckoutLook.php:230
 msgid "Ocean"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:257
+#: src/Checkout/CheckoutLook.php:263
 msgid "Prism"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:276
+#: src/Checkout/CheckoutLook.php:282
 msgid "Blossom"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:310
+#: src/Checkout/CheckoutLook.php:321
 msgid "Noir"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:324
+#: src/Checkout/CheckoutLook.php:340
 msgid "Latte"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:403
+#: src/Checkout/CheckoutLook.php:427
 msgid "Editorial"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:422
+#: src/Checkout/CheckoutLook.php:446
 msgid "Typewriter"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:462
+#: src/Checkout/CheckoutLook.php:490
 msgid "Emerald"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:482
+#: src/Checkout/CheckoutLook.php:515
 msgid "Rosé"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:500
+#: src/Checkout/CheckoutLook.php:533
 msgid "Slate"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:517
+#: src/Checkout/CheckoutLook.php:555
 msgid "Sunrise"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:535
+#: src/Checkout/CheckoutLook.php:573
 msgid "Lavender"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:554
+#: src/Checkout/CheckoutLook.php:592
 msgid "Honeycomb"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:573
+#: src/Checkout/CheckoutLook.php:611
 msgid "Harlequin"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:590
+#: src/Checkout/CheckoutLook.php:628
 msgid "Koi"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:628
+#: src/Checkout/CheckoutLook.php:671
 msgid "Soda"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:647
+#: src/Checkout/CheckoutLook.php:690
 msgid "Twilight"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:667
+#: src/Checkout/CheckoutLook.php:714
 msgid "Lava"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:718
+#: src/Checkout/CheckoutLook.php:801
 msgid "Grow from the button"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:719
+#: src/Checkout/CheckoutLook.php:802
 msgid "Fade and rise"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:720
+#: src/Checkout/CheckoutLook.php:803
 msgid "Slide up"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:721
+#: src/Checkout/CheckoutLook.php:804
 msgid "Zoom"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:722
+#: src/Checkout/CheckoutLook.php:805
 msgid "Blur focus"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:723
+#: src/Checkout/CheckoutLook.php:806
 msgid "Side drawer"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:724
+#: src/Checkout/CheckoutLook.php:807
 msgid "Voxel (breaking blocks)"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:725
+#: src/Checkout/CheckoutLook.php:808
 msgid "Waves from the sides"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:726
+#: src/Checkout/CheckoutLook.php:809
 msgid "Shutter (flipping blinds)"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:727
+#: src/Checkout/CheckoutLook.php:810
 msgid "Curtain (parts from the middle)"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:728
+#: src/Checkout/CheckoutLook.php:811
 msgid "Iris (a circle opens)"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:729
+#: src/Checkout/CheckoutLook.php:812
 msgid "Ripple (rings spread out)"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:730
+#: src/Checkout/CheckoutLook.php:813
 msgid "Pixel dissolve"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:731
+#: src/Checkout/CheckoutLook.php:814
 msgid "Shatter (glass shards fall)"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:732
+#: src/Checkout/CheckoutLook.php:815
 msgid "Stripes (bars sweep across)"
 msgstr ""
 
-#: src/Checkout/CheckoutLook.php:733
+#: src/Checkout/CheckoutLook.php:816
 msgid "Confetti burst"
 msgstr ""
 
@@ -8316,13 +8320,17 @@ msgid "Money waiting"
 msgstr ""
 
 #: src/Pdf/ReceiptPdf.php:181
-msgid "Receipt no."
+msgid "Payment ref."
+msgstr ""
+
+#: src/Pdf/ReceiptPdf.php:266
+msgid "Proof of payment only. Not an invoice and not valid for tax purposes."
 msgstr ""
 
 #. translators: %s: the payment's reference
-#: src/Pdf/ReceiptPdf.php:263
+#: src/Pdf/ReceiptPdf.php:271
 #, php-format
-msgid "Receipt %s"
+msgid "Proof of payment %s"
 msgstr ""
 
 #: src/Plugin.php:172

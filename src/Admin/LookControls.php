@@ -210,7 +210,7 @@ class LookControls {
 					</div>
 				</section>
 
-				<details class="iftp-btn-ecard iftp-btn-ecard--fold" data-iftp-fold="look-colors" open>
+				<details class="iftp-btn-ecard iftp-btn-ecard--fold" data-iftp-fold="look-colors">
 					<summary class="iftp-btn-ecard__intro">
 						<h2 class="iftp-btn-ecard__title" id="iftp-btn-look-colors"><?php esc_html_e( 'Colours', 'ifthenpay-pay-button' ); ?></h2>
 						<p class="iftp-btn-ecard__description"><?php esc_html_e( 'A dark background with light text works too; every shade follows.', 'ifthenpay-pay-button' ); ?></p>

@@ -31,7 +31,7 @@
 		const tabs = Array.prototype.slice.call( list.querySelectorAll( '[data-iftp-tab]' ) );
 		const input = form.querySelector( '[data-iftp-tab-input]' );
 
-		const select = function ( name, focus ) {
+		const select = function ( name, focus, first ) {
 			const tab = tabs.filter( function ( one ) {
 				return one.dataset.iftpTab === name;
 			} )[ 0 ] || tabs[ 0 ];
@@ -41,11 +41,24 @@
 
 				one.setAttribute( 'aria-selected', on ? 'true' : 'false' );
 				one.tabIndex = on ? 0 : -1;
-				form.querySelector( '[data-iftp-panel="' + one.dataset.iftpTab + '"]' ).hidden = ! on;
 			} );
 
 			input.value = tab.dataset.iftpTab;
-			form.dataset.tab = tab.dataset.iftpTab;
+
+			// The tab's own colour fade starts on this frame; the panel swap and the layout it causes wait for the next, so they don't stall that fade midway.
+			const swap = function () {
+				tabs.forEach( function ( one ) {
+					form.querySelector( '[data-iftp-panel="' + one.dataset.iftpTab + '"]' ).hidden = one !== tab;
+				} );
+
+				form.dataset.tab = tab.dataset.iftpTab;
+			};
+
+			if ( first ) {
+				swap();
+			} else {
+				window.requestAnimationFrame( swap );
+			}
 
 			if ( focus ) {
 				tab.focus();
@@ -88,13 +101,13 @@
 				const panel = event.target.closest( '[data-iftp-panel]' );
 
 				if ( panel && panel.hidden ) {
-					select( panel.dataset.iftpPanel, false );
+					select( panel.dataset.iftpPanel, false, true );
 				}
 			},
 			true
 		);
 
-		select( window.location.hash.replace( '#', '' ), false );
+		select( window.location.hash.replace( '#', '' ), false, true );
 	}
 
 	/* ---------------------------------------------------------------- Button design */

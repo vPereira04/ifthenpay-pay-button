@@ -190,13 +190,22 @@
 
 		if ( tab ) {
 			tab.addEventListener( 'click', function () {
+				// The panel shows on the frame after the click; I measure once it has.
+				window.requestAnimationFrame( function () {
+					window.requestAnimationFrame( function () {
+						// Closed, it has nothing to measure or preview yet; opening it starts both.
+						if ( panel.open ) {
+							editor.refresh();
+						}
+					} );
+				} );
+
+				// The preview request and its iframe reload wait for the tab's transition to end, or they stall it midway.
 				window.setTimeout( function () {
-					// Closed, it has nothing to measure or preview yet; opening it starts both.
 					if ( panel.open ) {
-						editor.refresh();
 						refreshPreview();
 					}
-				}, 0 );
+				}, 300 );
 			} );
 		}
 	}

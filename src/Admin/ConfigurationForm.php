@@ -208,11 +208,8 @@ class ConfigurationForm {
 		?>
 		<p class="iftp-btn-texts__intro"><?php esc_html_e( 'Most sites never need to change these: blank keeps the original, which follows the site\'s language. Open a group to write any of them in your own words or language. Keep words in {braces}: the payer sees the number, price or name there.', 'ifthenpay-pay-button' ); ?></p>
 		<?php
-		$first = true;
-
 		foreach ( CheckoutTexts::groups() as $group => $info ) :
-			self::open_card( 'texts-' . $group, 'iftp-btn-texts-' . $group, $info['title'], $info['description'], $first, ' data-iftp-text-view="' . esc_attr( $info['view'] ) . '"' );
-			$first = false;
+			self::open_card( 'texts-' . $group, 'iftp-btn-texts-' . $group, $info['title'], $info['description'], false, ' data-iftp-text-view="' . esc_attr( $info['view'] ) . '"' );
 			?>
 				<div class="iftp-btn-texts">
 					<?php

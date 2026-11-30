@@ -18,9 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class IfthenpayEmailHelper {
 
-	public const SUPPORT_EMAIL = 'v.pereira.contacto@gmail.com';
-	// phpcs:ignore Squiz.PHP.CommentedOutCode.Found, Squiz.Commenting.InlineComment.InvalidEndChar -- the release inbox, kept here until the team switches to it.
-	// public const SUPPORT_EMAIL = 'suporte@ifthenpay.com';
+	public const SUPPORT_EMAIL = 'suporte@ifthenpay.com';
 
 	/**
 	 * Static-only helper.
