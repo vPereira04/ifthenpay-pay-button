@@ -100,7 +100,7 @@ class ButtonEditor {
 		$button  = $draft ?? $button ?? new Button( 0, '', '', true, Button::defaults() );
 		$config  = $button->config;
 		$title   = null === $saved ? __( 'New pay button', 'ifthenpay-pay-button' ) : $saved->title;
-		$actions = '<a class="iftp-btn-btn iftp-btn-btn--ai" href="' . esc_url( AiStudioPage::url( $saved ) ) . '">' . AiPanel::sparkle() . ( $is_new ? esc_html__( 'Build with AI', 'ifthenpay-pay-button' ) : esc_html__( 'Edit with AI', 'ifthenpay-pay-button' ) ) . '</a>';
+		$actions = ButtonsPage::back_link( ButtonsPage::list_url(), __( 'All buttons', 'ifthenpay-pay-button' ) ) . '<a class="iftp-btn-btn iftp-btn-btn--ai" href="' . esc_url( AiStudioPage::url( $saved ) ) . '">' . AiPanel::sparkle() . ( $is_new ? esc_html__( 'Build with AI', 'ifthenpay-pay-button' ) : esc_html__( 'Edit with AI', 'ifthenpay-pay-button' ) ) . '</a>';
 		// Preview opens the demo page with what's in the form right now; editor.js posts it, so nothing has to be saved first.
 		$actions .= '<button type="button" class="iftp-btn-btn iftp-btn-btn--secondary" data-iftp-demo-open aria-label="' . esc_attr__( 'Preview (opens in a new tab)', 'ifthenpay-pay-button' ) . '">' . ButtonsPage::icon( 'eye' ) . esc_html__( 'Preview', 'ifthenpay-pay-button' ) . '</button>';
 		$tabs     = array(
@@ -115,13 +115,6 @@ class ButtonEditor {
 		<div class="wrap iftp-btn-buttons iftp-btn-editor-wrap">
 			<?php ButtonsPage::print_header( $title, $actions ); ?>
 			<?php ButtonsPage::print_notice(); ?>
-
-			<p class="iftp-btn-editor__back">
-				<a href="<?php echo esc_url( ButtonsPage::list_url() ); ?>">
-					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-					<?php esc_html_e( 'All buttons', 'ifthenpay-pay-button' ); ?>
-				</a>
-			</p>
 
 			<?php
 			if ( null !== $draft ) {
@@ -1065,7 +1058,9 @@ class ButtonEditor {
 				<button type="button" class="iftp-btn-btn iftp-btn-btn--secondary iftp-btn-btn--icon" data-iftp-demo-open aria-label="<?php esc_attr_e( 'Open the preview in a new tab', 'ifthenpay-pay-button' ); ?>" title="<?php esc_attr_e( 'Open in a new tab', 'ifthenpay-pay-button' ); ?>"><?php echo ButtonsPage::icon( 'external' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?></button>
 			</div>
 			<p class="iftp-btn-preview__note"><?php esc_html_e( 'Click the button to try the checkout too. A payment made here is a test, marked TEST- in your entries.', 'ifthenpay-pay-button' ); ?></p>
-			<iframe class="iftp-btn-demoframe__frame" name="iftp-btn-demo-frame" title="<?php esc_attr_e( 'Demo page with the pay button', 'ifthenpay-pay-button' ); ?>" data-iftp-demo-frame></iframe>
+			<div class="iftp-btn-demoframe__fit">
+				<iframe class="iftp-btn-demoframe__frame" name="iftp-btn-demo-frame" title="<?php esc_attr_e( 'Demo page with the pay button', 'ifthenpay-pay-button' ); ?>" data-iftp-demo-frame></iframe>
+			</div>
 		</section>
 		<?php
 	}

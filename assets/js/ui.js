@@ -81,10 +81,24 @@
 		function build() {
 			list.textContent = '';
 
+			var group = null;
+
 			Array.prototype.forEach.call( select.options, function ( option ) {
 				if ( option.hidden ) {
 					return;
 				}
+
+				// An <optgroup> is a heading over its options, like the native list.
+				if ( option.parentNode !== group && 'OPTGROUP' === option.parentNode.tagName ) {
+					var heading = document.createElement( 'li' );
+
+					heading.className = 'iftp-btn-dropdown__group';
+					heading.setAttribute( 'role', 'presentation' );
+					heading.textContent = option.parentNode.label;
+					list.appendChild( heading );
+				}
+
+				group = option.parentNode;
 
 				var item = document.createElement( 'li' );
 				var text = document.createElement( 'span' );
@@ -113,7 +127,7 @@
 		}
 
 		function usable( item ) {
-			return item && 'true' !== item.getAttribute( 'aria-disabled' );
+			return item && 'presentation' !== item.getAttribute( 'role' ) && 'true' !== item.getAttribute( 'aria-disabled' );
 		}
 
 		function setActive( index ) {

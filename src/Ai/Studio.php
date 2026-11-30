@@ -381,7 +381,7 @@ class Studio {
 			$said['note'] = sprintf(
 				/* translators: 1: the model that answered, 2: the model that was picked */
 				__( 'Answered by %1$s, because %2$s didn\'t.', 'ifthenpay-pay-button' ),
-				$stored['models'][ $result['model'] ] ?? $result['model'],
+				$result['name'],
 				$stored['models'][ $stored['model'] ] ?? $stored['model']
 			);
 		}
@@ -451,21 +451,52 @@ class Studio {
 	 * @param bool                              $patch    Whether the answer may hold only what changes.
 	 * @param bool                              $design   Whether the look is in play.
 	 * @param bool                              $site     Whether it is the site's Default Design, which needs a smaller schema.
-	 * @return array{answer: array<string, mixed>|WP_Error, model: string}
+	 * @return array{answer: array<string, mixed>|WP_Error, model: string, name: string}
 	 */
 	private function ask( Provider $provider, array $stored, string $system, array $chat, string $job, bool $patch, bool $design, bool $site = false ): array {
 		$started = time();
-		$others  = $this->settings['fallback'] ? array_slice( $provider->fallbacks( $stored['models'], $stored['model'] ), 0, self::FALLBACKS ) : array();
-		$tries   = array_merge( array( $stored['model'] ), $others );
+		$style   = AiSettings::temperature( $this->settings['creativity'] );
+		$entries = array();
+
+		// The picked model first, then the other models of its key.
+		foreach ( array_merge( array( $stored['model'] ), $this->settings['fallback'] ? array_slice( $provider->fallbacks( $stored['models'], $stored['model'] ), 0, self::FALLBACKS ) : array() ) as $id ) {
+			$entries[] = array(
+				'provider' => $provider,
+				'stored'   => $stored,
+				'model'    => $id,
+			);
+		}
+
+		// Then, if the merchant allows it, the model picked on each of their other keys. A provider that answers in a different shape is left out.
+		foreach ( $this->settings['fallback'] ? $this->connection->others() : array() as $other ) {
+			if ( $other['provider']->patches() === $provider->patches() ) {
+				$other['provider']->set_answer_size( $this->settings['answer'] );
+				$entries[] = array(
+					'provider' => $other['provider'],
+					'stored'   => $other['stored'],
+					'model'    => $other['stored']['model'],
+				);
+			}
+		}
+
+		// A model that was overloaded a moment ago goes last: asking it again only costs the wait.
+		$cool    = array_filter( $entries, static fn( array $entry ): bool => false !== get_transient( 'iftp_btn_ai_cool_' . md5( $entry['model'] ) ) );
+		$entries = array_values( array_merge( array_diff_key( $entries, $cool ), $cool ) );
 		$cap     = $this->wait();
 		$answer  = new WP_Error( 'iftp_btn_ai_off', __( 'Connect an AI first.', 'ifthenpay-pay-button' ) );
 		$model   = $stored['model'];
+		$name    = $stored['models'][ $model ] ?? $model;
 		$first   = '';
 		$code    = '';
 		$calls   = 0;
+		$trail   = array();
 
-		foreach ( $tries as $index => $model ) {
-			// The picked model gets a second go only when waiting a moment can help.
+		foreach ( $entries as $index => $entry ) {
+			$using = $entry['provider'];
+			$model = $entry['model'];
+			$name  = ( $using->id() !== $provider->id() ? $using->label() . ' · ' : '' ) . ( $entry['stored']['models'][ $model ] ?? $model );
+
+			// The first one gets a second go only when waiting a moment can help.
 			for ( $round = 0; $round < ( 0 === $index ? 2 : 1 ); $round++ ) {
 				$left = $this->budget() - ( time() - $started );
 
@@ -474,7 +505,7 @@ class Studio {
 				}
 
 				if ( 1 === $round ) {
-					$wait = $this->pause( $provider, $code );
+					$wait = $this->pause( $using, $code );
 
 					if ( 0 === $wait ) {
 						break;
@@ -490,17 +521,24 @@ class Studio {
 						array(
 							'state' => 'working',
 							'stage' => $round > 0 ? 'retry' : 'fallback',
-							'model' => $stored['models'][ $model ] ?? $model,
+							'model' => $name,
 						)
 					);
-					$provider->set_style( 'quick', AiSettings::temperature( $this->settings['creativity'] ) );
+					$using->set_style( 'quick', $style );
 				}
 
-				$provider->set_timeout( min( $this->budget() - ( time() - $started ), $cap ) );
-				$answer = $provider->complete( $stored['key'], $model, $system, $chat, ButtonSchema::schema( $patch, $design, $site ) );
+				$using->set_timeout( min( $this->budget() - ( time() - $started ), $cap ) );
+				$sent   = time();
+				$answer = $using->complete( $entry['stored']['key'], $model, $system, $chat, ButtonSchema::schema( $patch, $design, $site ) );
 				$code   = is_wp_error( $answer ) ? (string) $answer->get_error_code() : '';
-				$first  = 0 === $calls ? $code : $first;
+				// What each try ended in, so a failure says which model failed how, and how fast.
+				$trail[] = $model . ': ' . ( '' === $code ? 'ok' : str_replace( 'iftp_btn_ai_', '', $code ) ) . ' ' . ( time() - $sent ) . 's';
+				$first   = 0 === $calls ? $code : $first;
 				++$calls;
+
+				if ( 'iftp_btn_ai_busy' === $code ) {
+					set_transient( 'iftp_btn_ai_cool_' . md5( $model ), 1, 5 * MINUTE_IN_SECONDS );
+				}
 
 				if ( '' === $code || ! in_array( $code, self::RETRYABLE, true ) ) {
 					break 2;
@@ -509,13 +547,14 @@ class Studio {
 		}
 
 		// A model the key lost is no use as the default; the one that answered takes its place.
-		if ( ! is_wp_error( $answer ) && $model !== $stored['model'] && 'iftp_btn_ai_gone' === $first ) {
+		if ( ! is_wp_error( $answer ) && $model !== $stored['model'] && 'iftp_btn_ai_gone' === $first && isset( $stored['models'][ $model ] ) ) {
 			$this->connection->set_model( $model );
 		}
 
 		return array(
-			'answer' => is_wp_error( $answer ) ? self::worn_out( $answer, $calls ) : $answer,
+			'answer' => is_wp_error( $answer ) ? self::worn_out( $answer, $calls, $trail ) : $answer,
 			'model'  => $model,
+			'name'   => $name,
 		);
 	}
 
@@ -542,8 +581,9 @@ class Studio {
 	 *
 	 * @param WP_Error $error The last failure.
 	 * @param int      $calls How many calls were made.
+	 * @param string[] $trail How each call ended, model by model.
 	 */
-	private static function worn_out( WP_Error $error, int $calls ): WP_Error {
+	private static function worn_out( WP_Error $error, int $calls, array $trail = array() ): WP_Error {
 		$code = (string) $error->get_error_code();
 
 		if ( $calls < 2 || ! in_array( $code, array( 'iftp_btn_ai_busy', 'iftp_btn_ai_timeout', 'iftp_btn_ai_quota', 'iftp_btn_ai_cut_off' ), true ) ) {
@@ -555,7 +595,7 @@ class Studio {
 			'iftp_btn_ai_quota' === $code
 				? __( 'This key is over its limit on every model I tried. Free keys allow only a few messages a minute: wait a minute and try again.', 'ifthenpay-pay-button' )
 				/* translators: %d: how many tries were made */
-				: sprintf( _n( 'The AI was too busy or too slow to answer (%d try). Your message is safe: try again in a minute.', 'The AI was too busy or too slow to answer (%d tries, on different models). Your message is safe: try again in a minute.', $calls, 'ifthenpay-pay-button' ), $calls )
+				: sprintf( _n( 'The AI was too busy or too slow to answer (%d try). Your message is safe: try again in a minute.', 'The AI was too busy or too slow to answer (%d tries, on different models). Your message is safe: try again in a minute.', $calls, 'ifthenpay-pay-button' ), $calls ) . ( array() !== $trail ? ' [' . implode( '; ', $trail ) . ']' : '' )
 		);
 	}
 

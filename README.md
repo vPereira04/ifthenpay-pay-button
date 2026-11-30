@@ -79,15 +79,15 @@ No other plugin is needed.
 
 Each button picks its own Gateway Key and methods, so this is done in the button's editor (create one in Step 5, then come back here).
 
-1. Open the **Configuration** tab and choose your **Gateway Key** (only needed if you have more than one).
-2. Switch on the **payment methods** to offer and star the **default** one the ifthenpay page opens on. For a method that isn't active on your contract yet, click **Request Activation**.
+1. Open the **Configuration** tab, then open **Gateway Key** and choose your key (only needed if you have more than one).
+2. Open **Payment methods** and switch on the **payment methods** to offer and star the **default** one the ifthenpay page opens on. For a method that isn't active on your contract yet, click **Request Activation**.
 3. Click **Save button**.
 
 (screenshot 2)
 
 #### Step 3 — Set the ifthenpay page description and how long a pay link stays open
 
-Still in the button's **Configuration** tab, under **Hosted payment page**:
+Still in the button's **Configuration** tab, open **Hosted payment page**:
 
 1. **Description**: what the payer reads on the ifthenpay page. Click a **tag** to fill in each payment's details, e.g. `{button}`.
 2. **Expiry days**: how long an unpaid payment link stays open before it's marked Expired.
@@ -106,7 +106,7 @@ These two settings belong to the button. **Configuration** in the plugin menu ho
 
 (screenshot 4)
 
-Gemini, Claude and ChatGPT are supported. The key is only used to build buttons, and only by administrators.
+Gemini, Claude and ChatGPT are supported. You can connect more than one with **Connect another AI**, and **Disconnect** deletes a key from your site at any time. With the fallback on, if the model you picked fails, the AI tries other models, on your other keys too. The keys are only used to build buttons, and only by administrators.
 
 #### Step 5 — Create a pay button
 
@@ -166,7 +166,7 @@ The shortcode also takes `label` (the button text) and `align` (`left`, `center`
 
 #### Step 11 — Give the button's checkout its own look
 
-1. Open the **Checkout design** tab.
+1. Open the **Design** tab and pick **Checkout & pay page**.
 2. Keep **The site's look** (Default Design › Checkout & pay page) or give this button **Its own look**.
 3. **Start from a look**, then change the colours, the card's opacity and glass blur, dark mode, corners and fields.
 4. The **preview** follows every change: checkout, pay page and each popup, in light and dark.
@@ -179,31 +179,29 @@ The shortcode also takes `label` (the button text) and `align` (`left`, `center`
 2. **Pay page**: what sits behind the checkout card. **Soft glow**, **Gradient**, **Plain**, an **Image** or a **Video** (file, YouTube or Vimeo).
 3. Gradients come **soft**, **aurora** or **diagonal**. Below, add an **effect**: crystals, waves, bokeh or grain.
 
-(screenshot 12)
 
 Further down, **Popups and footer** styles the popups after paying and the payment logos under the checkout.
 
 #### Step 13 — Design the button and save it
 
-1. Open the **Button design** tab.
+1. Open the **Design** tab and pick **The button**.
 2. Write the **Button text**.
 3. **Default design** (the one set in **Default Design › Button**, shared by every button that uses it), **Match my theme**, or **Custom**: start from a preset, then pick the style (filled, outline, soft, gradient, glass, 3D, neon, brutal or ghost), colours, corners, border, size, a hover effect, an attention effect and an icon. Like a custom one? **Save and make it the default**.
 4. Click **Save button**.
 
-(screenshot 13)
+(screenshot 12)
 
 #### Step 14 — Choose what happens after payment
 
 1. **After payment**: show the Default Design › Messages setting, or a popup, a page or a URL just for this button.
 
-(screenshot 14)
+(screenshot 13)
 
 #### Step 15 — Optional: send paid payments to your invoicing app, or connect a form or booking plugin
 
 1. Open the **Connect** tab. **Send to your invoicing app**: each paid payment goes to the address you give, in InvoiceXpress, Moloni, Vendus, TOConline or any app with an API.
 2. **Connect another plugin**: its form sends the payer here, and you choose the merge tags and the redirect link.
 
-(screenshot 15)
 
 The invoicing request only goes out for paid payments; if the app is down, it's tried again after 5 minutes, 30 minutes and 3 hours. The app's **address**, method, format, headers (e.g. your API key) and **body** are built from tags. In the other plugin, tick the values it sends and swap each `{tag}` for its own merge tag, then copy the **Redirect link** into its "redirect after submit" setting. **Webhook** (optional): we POST a signed JSON event when a payment is paid, fails or is cancelled (Zapier, Make, n8n…); **Send a test** checks it.
 
@@ -216,7 +214,7 @@ With **Go straight to ifthenpay** on, a link that already fills in everything re
 3. The **preview** is the real pay page, redrawn after every answer. It never takes payments.
 4. See it on **Desktop** or **Phone**, or open it at **Full page**.
 
-(screenshot 16)
+(screenshot 14)
 
 A button the AI builds starts switched off, so check its prices, then turn on Take payments.
 
@@ -228,7 +226,7 @@ A button the AI builds starts switched off, so check its prices, then turn on Ta
 4. The **preview** follows every change: checkout, pay page and each popup.
 5. Click **Save Settings**.
 
-(screenshot 17)
+(screenshot 15)
 
 The **Button** tab sets the default button design: every button set to **Default design** wears it, so many buttons across a site look the same and change together.
 
@@ -240,14 +238,13 @@ A button set to **The site's look** in its **Checkout design** tab uses this one
 2. **When paid**: show a **popup message**, send the payer to a **WordPress page** or to a **custom URL**.
 3. Write the **title** and **message** for each outcome (Paid, Pending, Failed, Cancelled), with tags like `{name}` or `{payment_id}`.
 
-(screenshot 18)
 
 #### Optional — Rewrite the payer's texts, in any language
 
 1. Open the **Texts** tab.
 2. Open a group (**Checkout form** is open already) and rewrite any text: buttons, labels, spots, the popup and the error messages. Blank keeps the original. Keep the words in `{braces}`.
 
-(screenshot 19)
+(screenshot 16)
 
 #### Optional — Payment emails, the receipt and the weekly summary
 
@@ -256,7 +253,7 @@ A button set to **The site's look** in its **Checkout design** tab uses this one
 3. **Receipt look**: open it to dress the PDF receipt (next step).
 4. **Payment request email**: open it to write the email your customers get from Send payment email, with tags and a live preview. Its own **Save payment email** button keeps just that email; **Save Settings** keeps it too.
 
-(screenshot 20)
+(screenshot 17)
 
 Further down the same tab, **Send the weekly summary** sends an email every Monday with the week's payments. Click **Save Settings** to keep it.
 
@@ -272,7 +269,7 @@ Further down the same tab, **Send the weekly summary** sends an email every Mond
 8. The **barcode** with the payment reference, like a shop receipt.
 9. Click **Save Settings**.
 
-(screenshot 21)
+(screenshot 18)
 
 The start of every pay link, e.g. `/pay/your-button/`, is the **Link base** under **Configuration › Pay links**. Under **Advanced** there, **Make a new secret now** cancels the signed links you already shared.
 
@@ -284,7 +281,7 @@ The start of every pay link, e.g. `/pay/your-button/`, is the **Link base** unde
 4. Search, **Filters**, **Columns** and **Export** to CSV.
 5. **New payment**: create a payment link for a customer, or record one you took another way.
 
-(screenshot 22)
+(screenshot 19)
 
 Click **View** on a payment to open its details:
 
@@ -292,13 +289,13 @@ Click **View** on a payment to open its details:
 2. **Transaction**: reference, ifthenpay request and transaction IDs, the button, and the page it was paid from. **Submitted data** below lists everything the payer filled in.
 3. **Actions**: change the status by hand. A pending payment also gets **Copy payment link** and **Send payment email**.
 
-(screenshot 23)
+(screenshot 20)
 
 #### How a payment works
 
-The payer clicks a pay button on your page (screenshot 24), or opens its pay page, and fills in the checkout (screenshot 25). **Continue to payment** takes them to ifthenpay's secure page, where they choose a method and pay (screenshot 26). Back on your site, they see the Paid popup, or your page or URL, once ifthenpay confirms the payment (screenshot 27).
+The payer clicks a pay button on your page (screenshot 21), or opens its pay page, and fills in the checkout (screenshot 22). **Continue to payment** takes them to ifthenpay's secure page, where they choose a method and pay (screenshot 23). Back on your site, they see the Paid popup, or your page or URL, once ifthenpay confirms the payment (screenshot 24).
 
-Screenshots 27 to 38 show some of the designs you can make with **Checkout design**: a gradient with waves, a video background, dark mode, crystals, and looks for a donut shop, a pizzeria, a football club, a clinic, a music release, a book shop with picture cards and more.
+The same checkout works on a phone (screenshot 25). Screenshots 26 to 37 show twelve very different looks you can make with **Checkout design**: a football pitch, a basketball court, sprinkles, a pizzeria, soft bubbles, picture cards, a pixel game pass, gold on black, a bright gradient, a city photo, a video and a running track.
 
 ### Frequently Asked Questions
 
@@ -428,7 +425,7 @@ Below are screenshots demonstrating key features and interfaces of the plugin:
 1. **(Admin Only) Step 1: connect your ifthenpay account with the Backoffice Key**
    ![Connect](.wordpress-org/screenshot-1.png)
 2. **(Admin Only) Step 2: in the button's Configuration tab, choose the Gateway Key and the payment methods**
-   ![Gateway Key and payment methods, in the button's Configuration tab](.wordpress-org/screenshot-2.png)
+   ![Gateway Key and payment methods](.wordpress-org/screenshot-2.png)
 3. **(Admin Only) Step 3: set the ifthenpay page description and how long a pay link stays open**
    ![Hosted payment page: description and expiry days](.wordpress-org/screenshot-3.png)
 4. **(Admin Only) Step 4: optional — connect your own AI to build buttons from a chat**
@@ -444,63 +441,61 @@ Below are screenshots demonstrating key features and interfaces of the plugin:
 9. **(Admin Only) Step 9: optional — limit the spots, in total or per option**
    ![Spots](.wordpress-org/screenshot-9.png)
 10. **(Admin Only) Step 10: place the button on a page or share its pay link**
-    ![Place it: shortcode and pay link](.wordpress-org/screenshot-10.png)
+   ![Place it: shortcode and pay link](.wordpress-org/screenshot-10.png)
 11. **(Admin Only) Step 11: give the button's checkout its own look**
-    ![Checkout design](.wordpress-org/screenshot-11.png)
-12. **(Admin Only) Step 12: page progress style and the pay page background**
-    ![Page progress and pay page](.wordpress-org/screenshot-12.png)
-13. **(Admin Only) Step 13: design the button and save it**
-    ![Button design](.wordpress-org/screenshot-13.png)
-14. **(Admin Only) Step 14: what happens after payment**
-    ![After payment and invoicing](.wordpress-org/screenshot-14.png)
-15. **(Admin Only) Step 15: optional — send paid payments to your invoicing app, or connect a form or booking plugin**
-    ![Connect another plugin](.wordpress-org/screenshot-15.png)
-16. **(Admin Only) Optional: build or edit a button with AI**
-    ![Build with AI](.wordpress-org/screenshot-16.png)
-17. **(Admin Only) Default Design › Checkout & pay page: the look of every checkout, pay page and popup**
-    ![Default Design, Checkout tab](.wordpress-org/screenshot-17.png)
-18. **(Admin Only) Default Design › Messages: what the payer sees after paying**
-    ![Default Design: messages after paying](.wordpress-org/screenshot-18.png)
-19. **(Admin Only) Configuration › Texts: every word the payer reads, in your own words or language**
-    ![Checkout texts](.wordpress-org/screenshot-19.png)
-20. **(Admin Only) Configuration › Emails: the payer's receipt, its look and the payment request email**
-    ![Payment emails and the payment request email](.wordpress-org/screenshot-20.png)
-21. **(Admin Only) Configuration › Emails › Receipt look: the logo, business details, message, colours and barcode of the PDF receipt**
-    ![Receipt settings](.wordpress-org/screenshot-21.png)
-22. **(Admin Only) Payments: every payment, its status and the totals**
-    ![Payments](.wordpress-org/screenshot-22.png)
-23. **(Admin Only) A payment's details**
-    ![Payment details](.wordpress-org/screenshot-23.png)
-24. **(Customers Experience) Pay buttons on a page**
-    ![Pay buttons on a page](.wordpress-org/screenshot-24.png)
-25. **(Customers Experience) The checkout, here on the button's own pay page**
-    ![Checkout](.wordpress-org/screenshot-25.png)
-26. **(Customers Experience) ifthenpay's secure payment page**
-    ![ifthenpay payment page](.wordpress-org/screenshot-26.png)
-27. **(Customers Experience) The Paid popup back on your site**
-    ![Paid popup](.wordpress-org/screenshot-27.png)
-28. **(Design Example) Aurora gradient with waves, ring progress and priced options**
-    ![Aurora gradient with waves](.wordpress-org/screenshot-28.png)
-29. **(Design Example) A YouTube video behind the checkout**
-    ![Video background](.wordpress-org/screenshot-29.png)
-30. **(Design Example) Dark mode, following the payer's device**
-    ![Dark mode](.wordpress-org/screenshot-30.png)
-31. **(Design Example) Bubblegum pink and sprinkles: a donut shop**
-    ![Donut shop](.wordpress-org/screenshot-31.png)
-32. **(Design Example) Tomatoes, basil and olives with a step badge: a pizzeria**
-    ![Pizzeria](.wordpress-org/screenshot-32.png)
-33. **(Design Example) A football pitch behind the checkout, with suggested amounts**
-    ![Football club](.wordpress-org/screenshot-33.png)
-34. **(Design Example) A heartbeat line behind a booking form with a date and a time: a clinic**
-    ![Clinic](.wordpress-org/screenshot-34.png)
-35. **(Design Example) A dark card with a dedication field and picture options: a music release**
-    ![Music release](.wordpress-org/screenshot-35.png)
-36. **(Design Example) Picture cards in a sideways row: pick a book cover**
-    ![Picture cards in a row](.wordpress-org/screenshot-36.png)
-37. **(Design Example) Bubbles and quick amounts: a light-hearted donation page**
-    ![Donation page with bubbles](.wordpress-org/screenshot-37.png)
-38. **(Design Example) Gold on black with a soft progress: a cause to support**
-    ![Gold on black](.wordpress-org/screenshot-38.png)
+   ![Checkout design](.wordpress-org/screenshot-11.png)
+12. **(Admin Only) Step 13: design the button and save it**
+   ![Button design](.wordpress-org/screenshot-12.png)
+13. **(Admin Only) Step 14: what happens after payment**
+   ![After payment](.wordpress-org/screenshot-13.png)
+14. **(Admin Only) Optional: build or edit a button with AI**
+   ![Build with AI](.wordpress-org/screenshot-14.png)
+15. **(Admin Only) Default Design › Checkout & pay page: the look of every checkout, pay page and popup**
+   ![Default Design](.wordpress-org/screenshot-15.png)
+16. **(Admin Only) Configuration › Texts: every word the payer reads, in your own words or language**
+   ![Checkout texts](.wordpress-org/screenshot-16.png)
+17. **(Admin Only) Configuration › Emails: the payer's receipt, its look and the payment request email**
+   ![Payment emails](.wordpress-org/screenshot-17.png)
+18. **(Admin Only) Configuration › Emails › Receipt look: the logo, business details, message, colours and barcode of the PDF receipt**
+   ![Receipt settings](.wordpress-org/screenshot-18.png)
+19. **(Admin Only) Payments: every payment, its status and the totals**
+   ![Payments](.wordpress-org/screenshot-19.png)
+20. **(Admin Only) A payment's details**
+   ![Payment details](.wordpress-org/screenshot-20.png)
+21. **(Customers Experience) Pay buttons on a page, each with its own design**
+   ![Pay buttons on a page](.wordpress-org/screenshot-21.png)
+22. **(Customers Experience) The checkout, here on the button's own pay page**
+   ![Checkout](.wordpress-org/screenshot-22.png)
+23. **(Customers Experience) ifthenpay's secure payment page**
+   ![ifthenpay payment page](.wordpress-org/screenshot-23.png)
+24. **(Customers Experience) The Paid popup back on your site**
+   ![Paid popup](.wordpress-org/screenshot-24.png)
+25. **(Customers Experience) The same checkout on a phone**
+   ![Checkout on a phone](.wordpress-org/screenshot-25.png)
+26. **(Design Example) A football pitch behind the checkout, with suggested amounts**
+   ![Football pitch](.wordpress-org/screenshot-26.png)
+27. **(Design Example) A basketball court behind the checkout: a sports team**
+   ![Basketball court](.wordpress-org/screenshot-27.png)
+28. **(Design Example) Sprinkles on bubblegum pink: a cake shop**
+   ![Sprinkles cake shop](.wordpress-org/screenshot-28.png)
+29. **(Design Example) Tomatoes, basil and olives with a step badge and priced options: a pizzeria**
+   ![Pizzeria](.wordpress-org/screenshot-29.png)
+30. **(Design Example) Soft bubbles and quick amounts: a light-hearted donation page**
+   ![Bubbles donation page](.wordpress-org/screenshot-30.png)
+31. **(Design Example) Picture cards in a sideways row: pick a book cover**
+   ![Picture cards in a row](.wordpress-org/screenshot-31.png)
+32. **(Design Example) A pixel look with a dark panel: a Minecraft server pass**
+   ![Pixel game server pass](.wordpress-org/screenshot-32.png)
+33. **(Design Example) Gold on black with a soft progress: a cause to support**
+   ![Gold on black](.wordpress-org/screenshot-33.png)
+34. **(Design Example) Bright gradient with dots and a hero to pick: a fan club pass**
+   ![Bright gradient fan club](.wordpress-org/screenshot-34.png)
+35. **(Design Example) A city photo behind a single card: a conference**
+   ![City photo conference](.wordpress-org/screenshot-35.png)
+36. **(Design Example) A video behind the checkout**
+   ![Video background](.wordpress-org/screenshot-36.png)
+37. **(Design Example) A running track behind a sign-up form with a t-shirt size: a running team**
+   ![Running track](.wordpress-org/screenshot-37.png)
 
 ### Support
 

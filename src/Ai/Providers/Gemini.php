@@ -131,7 +131,24 @@ class Gemini extends Provider {
 			static fn( array $a, array $b ): int => $a <=> $b
 		);
 
-		return array_keys( $scored );
+		$order = array_keys( $scored );
+
+		// The newest models are overloaded together, so the closest versions fail together too: an old stable flash goes second.
+		$steady = array_filter(
+			$order,
+			static fn( string $id ): bool => 1 === preg_match( '/^gemini-\d+(?:\.\d+)?-flash$/', $id )
+		);
+
+		if ( array() !== $steady ) {
+			$oldest = array_reduce(
+				$steady,
+				static fn( ?string $carry, string $id ): string => null === $carry || (float) substr( $id, 7 ) < (float) substr( $carry, 7 ) ? $id : $carry
+			);
+
+			$order = array_merge( array( $oldest ), array_diff( $order, array( $oldest ) ) );
+		}
+
+		return $order;
 	}
 
 	/**

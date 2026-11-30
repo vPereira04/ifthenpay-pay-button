@@ -157,23 +157,30 @@
 
 	function bindStatus() {
 		const model = document.querySelector( '[data-iftp-ai-model]' );
-		const opener = document.querySelector( '[data-iftp-ai-disconnect-open]' );
+		const openers = document.querySelectorAll( '[data-iftp-ai-disconnect-open]' );
 		const dialog = document.querySelector( '[data-iftp-ai-disconnect-dialog]' );
+		let provider = '';
 
 		if ( model ) {
+			// Every connected AI's models are in one list; the value is "provider|model".
 			model.addEventListener( 'change', function () {
-				post( 'iftp_btn_ai_model', { model: model.value } ).then( function ( response ) {
+				const parts = model.value.split( '|' );
+
+				post( 'iftp_btn_ai_model', { provider: parts[ 0 ], model: parts.slice( 1 ).join( '|' ) } ).then( function ( response ) {
 					toast( response && response.success ? i18n.modelSaved : errorOf( response ), ! ( response && response.success ) );
 				} );
 			} );
 		}
 
-		if ( ! opener || ! dialog ) {
+		if ( ! openers.length || ! dialog ) {
 			return;
 		}
 
-		opener.addEventListener( 'click', function () {
-			dialog.showModal();
+		openers.forEach( function ( opener ) {
+			opener.addEventListener( 'click', function () {
+				provider = opener.dataset.iftpAiProviderId || '';
+				dialog.showModal();
+			} );
 		} );
 
 		dialog.addEventListener( 'click', function ( event ) {
@@ -186,7 +193,7 @@
 			}
 
 			event.target.disabled = true;
-			post( 'iftp_btn_ai_disconnect', {} ).then( function ( response ) {
+			post( 'iftp_btn_ai_disconnect', { provider: provider } ).then( function ( response ) {
 				if ( response && response.success ) {
 					window.location.reload();
 					return;

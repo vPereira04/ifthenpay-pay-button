@@ -156,7 +156,7 @@
 .iftp-btn-pay .iftp-btn-pay__button--aurora,
 .iftp-btn-pay .iftp-btn-pay__button--aurora:is(:hover, .is-hover):not(:disabled),
 .iftp-btn-pay .iftp-btn-pay__button--aurora:focus:not(:disabled) {
-	background: linear-gradient(115deg, var(--iftp-pb-color), var(--iftp-pb-color2, var(--iftp-pb-color)), var(--iftp-pb-color), var(--iftp-pb-color2, var(--iftp-pb-color))) 0 50% / 300% 100%;
+	background: linear-gradient(115deg, var(--iftp-pb-color), var(--iftp-pb-color2, var(--iftp-pb-color)), var(--iftp-pb-color), var(--iftp-pb-color2, var(--iftp-pb-color))) 0 50% / 300% 100% border-box;
 	border-color: transparent;
 	animation: iftp-btn-drift 7s ease-in-out infinite alternate;
 }
@@ -328,7 +328,7 @@
 .iftp-btn-pay .iftp-btn-pay__button--clay:is(:hover, .is-hover):not(:disabled),
 .iftp-btn-pay .iftp-btn-pay__button--clay:focus:not(:disabled) {
 	--iftp-pb-sh: inset 4px 5px 8px rgb(255 255 255 / 55%), inset -5px -7px 12px color-mix(in srgb, var(--iftp-pb-color) 62%, #000 38%), 0 14px 24px -10px var(--iftp-pb-glow);
-	background: linear-gradient(160deg, color-mix(in srgb, var(--iftp-pb-color) 82%, #fff), var(--iftp-pb-color));
+	background: linear-gradient(160deg, color-mix(in srgb, var(--iftp-pb-color) 82%, #fff), var(--iftp-pb-color)) border-box;
 	border-color: transparent;
 	font-weight: 700;
 }
@@ -1645,7 +1645,7 @@
 	color: #fff;
 	border: 0;
 	border-radius: max(var(--iftp-pb-radius), 0.5em);
-	background: linear-gradient(110deg, var(--iftp-pb-color), color-mix(in srgb, var(--iftp-pb-color) 45%, #7a2cff));
+	background: linear-gradient(110deg, var(--iftp-pb-color), color-mix(in srgb, var(--iftp-pb-color) 45%, #7a2cff)) border-box;
 	font-weight: 800;
 	text-shadow: 0 1px 2px rgb(0 0 0 / 40%);
 }

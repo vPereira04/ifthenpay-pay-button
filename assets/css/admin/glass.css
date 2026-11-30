@@ -685,3 +685,18 @@ body.iftp-btn-screen .has-slider [aria-pressed="false"]:hover,
 body.iftp-btn-screen .has-slider [aria-selected="false"]:hover {
 	background: rgb(255 255 255 / 45%);
 }
+
+/* The side columns scroll on their own, which clips whatever hangs outside them: a soft shadow there would be cut into a hard
+   edge. A tighter shadow fits inside the room they keep, and the end of the scroll fades out instead of being sliced. */
+body.iftp-btn-screen .wrap :is(.iftp-btn-editor__sticky, .iftp-btn-lookpage__sticky) > *,
+body.iftp-btn-screen .wrap :is(.iftp-btn-editor__sticky, .iftp-btn-lookpage__sticky) :is(.iftp-btn-preview, .iftp-btn-placeit) {
+	box-shadow: 0 4px 14px rgb(30 60 120 / 10%), inset 0 1px 0 rgb(255 255 255 / 85%);
+}
+
+@media (width > 1100px) {
+
+	body.iftp-btn-screen .wrap :is(.iftp-btn-editor__sticky, .iftp-btn-lookpage__sticky) {
+		-webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+		mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+	}
+}

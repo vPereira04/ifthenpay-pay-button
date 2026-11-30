@@ -613,6 +613,16 @@ class ButtonsPage {
 	}
 
 	/**
+	 * The way back, as a button for the header's actions, so a page doesn't give it a row of its own.
+	 *
+	 * @param string $url   Where it goes.
+	 * @param string $label What it says.
+	 */
+	public static function back_link( string $url, string $label ): string {
+		return '<a class="iftp-btn-btn iftp-btn-btn--secondary iftp-btn-masthead__back" href="' . esc_url( $url ) . '"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>' . esc_html( $label ) . '</a>';
+	}
+
+	/**
 	 * What a save says about custom code that was refused.
 	 *
 	 * @return list<string>

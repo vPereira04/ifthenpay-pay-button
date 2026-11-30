@@ -99,52 +99,93 @@ class AiPanel {
 	}
 
 	/**
-	 * The connect popup, or the disconnect confirmation once connected.
+	 * The connect popup while a provider is left to connect, and the disconnect confirmation once any is connected.
 	 */
 	public function render_dialogs(): void {
-		if ( null === $this->connection->summary() ) {
+		if ( array() !== $this->unconnected() ) {
 			$this->render_dialog();
-		} else {
+		}
+
+		if ( null !== $this->connection->summary() ) {
 			$this->render_disconnect_dialog();
 		}
 	}
 
 	/**
-	 * Connected or not, the model picker, and the matching action.
+	 * The providers with no key yet, in the order the connect dialog shows them.
+	 *
+	 * @return array<string, \Ifthenpay\PayButton\Ai\Providers\Provider>
+	 */
+	private function unconnected(): array {
+		$summary = $this->connection->summary();
+		$have    = null !== $summary ? array_column( $summary['connections'], 'provider' ) : array();
+
+		return array_diff_key( Connection::providers(), array_flip( $have ) );
+	}
+
+	/**
+	 * The connected AIs, one model picker across all of them, and the matching actions.
 	 *
 	 * @param array<string, mixed>|null $summary What Connection::summary() gave.
 	 */
 	public function render_status( ?array $summary ): void {
+		$left = $this->unconnected();
 		?>
 		<div class="iftp-btn-ai-status">
-			<p class="iftp-btn-connection__status iftp-btn-connection__status--<?php echo null !== $summary ? 'connected' : 'disconnected'; ?>">
-				<span class="iftp-btn-connection__dot" aria-hidden="true"></span>
-				<?php
-				if ( null !== $summary ) {
-					/* translators: 1: the AI provider, e.g. Gemini, 2: the key's last characters, e.g. ••••1a2B */
-					echo esc_html( sprintf( __( 'Connected to %1$s · key %2$s', 'ifthenpay-pay-button' ), $summary['label'], $summary['hint'] ) );
-				} elseif ( $this->connection->is_broken() ) {
-					esc_html_e( 'Connect again: this site\'s secret keys changed, so the saved key can\'t be opened.', 'ifthenpay-pay-button' );
-				} else {
-					esc_html_e( 'Not connected', 'ifthenpay-pay-button' );
-				}
-				?>
-			</p>
-			<?php if ( null !== $summary ) : ?>
+			<?php if ( null === $summary ) : ?>
+				<p class="iftp-btn-connection__status iftp-btn-connection__status--disconnected">
+					<span class="iftp-btn-connection__dot" aria-hidden="true"></span>
+					<?php $this->connection->is_broken() ? esc_html_e( 'Connect again: this site\'s secret keys changed, so the saved key can\'t be opened.', 'ifthenpay-pay-button' ) : esc_html_e( 'Not connected', 'ifthenpay-pay-button' ); ?>
+				</p>
+				<button type="button" class="iftp-btn-btn iftp-btn-btn--primary iftp-btn-connection__action" data-iftp-ai-connect-open aria-haspopup="dialog"><?php esc_html_e( 'Connect an AI', 'ifthenpay-pay-button' ); ?></button>
+			<?php else : ?>
+				<?php foreach ( $summary['connections'] as $connection ) : ?>
+					<p class="iftp-btn-connection__status iftp-btn-connection__status--connected">
+						<span class="iftp-btn-connection__dot" aria-hidden="true"></span>
+						<?php
+						/* translators: 1: the AI provider, e.g. Gemini, 2: the key's last characters, e.g. ••••1a2B */
+						echo esc_html( sprintf( __( 'Connected to %1$s · key %2$s', 'ifthenpay-pay-button' ), $connection['label'], $connection['hint'] ) );
+						?>
+						<button type="button" class="iftp-btn-btn iftp-btn-btn--secondary iftp-btn-connection__action" data-iftp-ai-disconnect-open data-iftp-ai-provider-id="<?php echo esc_attr( $connection['provider'] ); ?>" data-iftp-ai-provider-label="<?php echo esc_attr( $connection['label'] ); ?>" aria-haspopup="dialog">
+							<?php
+							/* translators: %s: the AI provider, e.g. Gemini */
+							echo esc_html( sprintf( __( 'Disconnect %s', 'ifthenpay-pay-button' ), $connection['label'] ) );
+							?>
+						</button>
+					</p>
+				<?php endforeach; ?>
 				<div class="iftp-btn-field iftp-btn-ai-status__model">
 					<label class="iftp-btn-field__label" for="iftp-btn-ai-model"><?php esc_html_e( 'Model', 'ifthenpay-pay-button' ); ?></label>
-					<select class="iftp-btn-field__control" id="iftp-btn-ai-model" aria-describedby="iftp-btn-ai-model-help" data-iftp-ai-model>
-						<?php foreach ( $summary['models'] as $id => $name ) : ?>
-							<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $summary['model'], $id ); ?>><?php echo esc_html( $name ); ?></option>
-						<?php endforeach; ?>
-					</select>
-					<p class="iftp-btn-field__help" id="iftp-btn-ai-model-help"><?php esc_html_e( 'The first one is quick and good at this. Bigger models think longer and cost more.', 'ifthenpay-pay-button' ); ?></p>
+					<?php self::render_model_select( $summary, 'iftp-btn-ai-model', 'iftp-btn-field__control', 'iftp-btn-ai-model-help' ); ?>
+					<p class="iftp-btn-field__help" id="iftp-btn-ai-model-help"><?php esc_html_e( 'The first of each group is quick and good at this. Bigger models think longer and cost more. If the one you pick fails, the AI tries other models, on your other keys too, when the fallback is on.', 'ifthenpay-pay-button' ); ?></p>
 				</div>
-				<button type="button" class="iftp-btn-btn iftp-btn-btn--secondary iftp-btn-connection__action" data-iftp-ai-disconnect-open aria-haspopup="dialog"><?php esc_html_e( 'Disconnect', 'ifthenpay-pay-button' ); ?></button>
-			<?php else : ?>
-				<button type="button" class="iftp-btn-btn iftp-btn-btn--primary iftp-btn-connection__action" data-iftp-ai-connect-open aria-haspopup="dialog"><?php esc_html_e( 'Connect an AI', 'ifthenpay-pay-button' ); ?></button>
+				<?php if ( array() !== $left ) : ?>
+					<button type="button" class="iftp-btn-btn iftp-btn-btn--primary iftp-btn-connection__action" data-iftp-ai-connect-open aria-haspopup="dialog"><?php esc_html_e( 'Connect another AI', 'ifthenpay-pay-button' ); ?></button>
+				<?php endif; ?>
 			<?php endif; ?>
 		</div>
+		<?php
+	}
+
+	/**
+	 * The model picker: every connected AI's models in one list, grouped by AI. The value is "provider|model"; ai.js saves a change.
+	 *
+	 * @param array<string, mixed> $summary What Connection::summary() gave.
+	 * @param string               $id      The select's id.
+	 * @param string               $css      Its class.
+	 * @param string               $help    The id of the text that describes it, if any.
+	 */
+	public static function render_model_select( array $summary, string $id, string $css, string $help = '' ): void {
+		?>
+		<select class="<?php echo esc_attr( $css ); ?>" id="<?php echo esc_attr( $id ); ?>"<?php echo '' !== $help ? ' aria-describedby="' . esc_attr( $help ) . '"' : ''; ?> data-iftp-ai-model>
+			<?php foreach ( $summary['connections'] as $connection ) : ?>
+				<optgroup label="<?php echo esc_attr( $connection['label'] ); ?>">
+					<?php foreach ( $connection['models'] as $model_id => $name ) : ?>
+						<option value="<?php echo esc_attr( $connection['provider'] . '|' . $model_id ); ?>" <?php selected( $summary['provider'] . '|' . $summary['model'], $connection['provider'] . '|' . $model_id ); ?>><?php echo esc_html( $name ); ?></option>
+					<?php endforeach; ?>
+				</optgroup>
+			<?php endforeach; ?>
+		</select>
 		<?php
 	}
 
@@ -154,8 +195,12 @@ class AiPanel {
 	 * @param bool $inline Whether it sits in the page rather than a popup.
 	 */
 	public function render_form( bool $inline ): void {
-		$providers = Connection::providers();
+		$providers = $this->unconnected();
 		$first     = (string) array_key_first( $providers );
+
+		if ( array() === $providers ) {
+			return;
+		}
 		?>
 		<form class="iftp-btn-dialog__form iftp-btn-ai-connect<?php echo $inline ? ' iftp-btn-ai-connect--inline' : ''; ?>" data-iftp-ai-connect-form novalidate>
 			<?php if ( $inline ) : ?>
@@ -227,8 +272,8 @@ class AiPanel {
 	private function render_disconnect_dialog(): void {
 		?>
 		<dialog class="iftp-btn-dialog" role="alertdialog" aria-labelledby="iftp-btn-ai-disconnect-title" aria-describedby="iftp-btn-ai-disconnect-desc" data-iftp-ai-disconnect-dialog>
-			<h2 id="iftp-btn-ai-disconnect-title" class="iftp-btn-dialog__title"><?php esc_html_e( 'Disconnect the AI?', 'ifthenpay-pay-button' ); ?></h2>
-			<p id="iftp-btn-ai-disconnect-desc" class="iftp-btn-dialog__text"><?php esc_html_e( 'The key is deleted from this site. Your buttons stay as they are, and you can connect again at any time.', 'ifthenpay-pay-button' ); ?></p>
+			<h2 id="iftp-btn-ai-disconnect-title" class="iftp-btn-dialog__title"><?php esc_html_e( 'Disconnect this AI?', 'ifthenpay-pay-button' ); ?></h2>
+			<p id="iftp-btn-ai-disconnect-desc" class="iftp-btn-dialog__text"><?php esc_html_e( 'Its key is deleted from this site. Your buttons stay as they are, other connected AIs keep working, and you can connect again at any time.', 'ifthenpay-pay-button' ); ?></p>
 			<div class="iftp-btn-dialog__actions">
 				<button type="button" class="iftp-btn-btn iftp-btn-btn--secondary" data-iftp-dialog-close autofocus><?php esc_html_e( 'Cancel', 'ifthenpay-pay-button' ); ?></button>
 				<button type="button" class="iftp-btn-btn iftp-btn-btn--danger" data-iftp-ai-disconnect-confirm><?php esc_html_e( 'Disconnect', 'ifthenpay-pay-button' ); ?></button>

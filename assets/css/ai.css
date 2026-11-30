@@ -347,11 +347,19 @@ body.iftp-btn-screen .iftp-btn-studio__input {
 	resize: none;
 }
 
-body.iftp-btn-screen .iftp-btn-studio__composer textarea.iftp-btn-studio__input:is(:hover, :focus, :focus-visible) {
+/* Clean in every state, whatever the admin gives a textarea; it scrolls when it must, with no bar showing. */
+body.iftp-btn-screen .wrap .iftp-btn-studio__composer textarea.iftp-btn-studio__input,
+body.iftp-btn-screen .wrap .iftp-btn-studio__composer textarea.iftp-btn-studio__input:is(:hover, :focus, :focus-visible) {
 	border: 0;
 	outline: none;
 	background: transparent;
 	box-shadow: none;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+body.iftp-btn-screen .wrap .iftp-btn-studio__composer textarea.iftp-btn-studio__input::-webkit-scrollbar {
+	display: none;
 }
 
 .iftp-btn-studio__send {
@@ -391,9 +399,33 @@ body.iftp-btn-screen .iftp-btn-studio__composer textarea.iftp-btn-studio__input:
 	line-height: 1.4;
 }
 
-.iftp-btn-studio__fine [data-iftp-studio-model] {
+/* The picker is a plain select, sized to the model it shows and small, like the line it sits on. */
+body.iftp-btn-screen .iftp-btn-studio__fine select.iftp-btn-studio__model {
+	width: auto;
+	max-width: 100%;
+	min-height: 0;
+	height: 22px;
+	margin: 0;
+	padding: 0 20px 0 8px;
+	border: 1px solid var(--iftp-line-strong);
+	border-radius: 6px;
+	background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236b7690' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 6px center;
+	box-shadow: none;
 	color: var(--iftp-muted);
+	font-size: 10.5px;
 	font-weight: 600;
+	line-height: 1;
+	field-sizing: content;
+	appearance: none;
+	cursor: pointer;
+}
+
+body.iftp-btn-screen .iftp-btn-studio__fine select.iftp-btn-studio__model:hover {
+	color: var(--iftp-ink-2);
+}
+
+.iftp-btn-studio__hint {
+	margin: 6px 0 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -767,7 +799,7 @@ span.iftp-btn-studio__chat-open {
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	padding: 12px 14px;
+	padding: 8px 12px;
 	border-bottom: 1px solid var(--iftp-line);
 }
 
@@ -837,7 +869,7 @@ span.iftp-btn-studio__chat-open {
 	flex: 1;
 	place-items: center;
 	min-height: 0;
-	margin: 12px;
+	margin: 8px;
 	overflow: hidden;
 	border-radius: var(--iftp-r-md);
 	background:
@@ -1511,6 +1543,45 @@ span.iftp-btn-studio__chat-open {
 
 	50% {
 		transform: translateY(-5px);
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Use the whole window: the studio is as tall as the screen under the admin bar, with the header on one row,
+   the WordPress footer out of the way, and the chat and the preview taking every pixel that is left.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1101px) and (min-height: 700px) {
+
+	body:has(.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone)) #wpbody-content {
+		padding-bottom: 0;
+	}
+
+	body:has(.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone)) #wpfooter {
+		display: none;
+	}
+
+	.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone) {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		height: calc(100dvh - var(--wp-admin--admin-bar--height, 32px) - 32px);
+		min-height: 640px;
+		margin-bottom: 0;
+	}
+
+	.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone) .iftp-btn-masthead {
+		flex: none;
+		padding: 8px 16px;
+	}
+
+	.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone) .wp-header-end {
+		display: none;
+	}
+
+	.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone) .iftp-btn-studio__grid {
+		flex: 1;
+		height: auto;
+		min-height: 0;
 	}
 }
 

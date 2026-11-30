@@ -600,14 +600,35 @@ body.iftp-btn-screen .iftp-btn-qr .iftp-btn-dialog__actions {
 	box-shadow: var(--iftp-shadow-2);
 }
 
-/* The demo page in the editor's side column: a made-up site with the button on it, and the checkout one click away. */
-.iftp-btn-demoframe__frame {
-	display: block;
+/* The demo page in the editor's side column: a made-up site with the button on it, and the checkout one click away. The frame sits in a
+   box that clips it; editor.js widens the frame and scales it down when the page is wider than the column, so nothing is cut, and sets
+   the box's height, which opens up for the checkout and closes again. */
+.iftp-btn-demoframe__fit {
+	position: relative;
 	width: 100%;
-	height: clamp(340px, 52vh, 560px);
+	height: clamp(380px, 60vh, 660px);
+	overflow: hidden;
 	border: 1px solid var(--iftp-line);
 	border-radius: var(--iftp-r-lg);
 	background: var(--iftp-raised-solid, #fff);
+	transition: height var(--iftp-mid, 240ms) var(--iftp-ease, ease);
+}
+
+.iftp-btn-demoframe__frame {
+	position: absolute;
+	inset: 0 auto auto 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	transform-origin: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.iftp-btn-demoframe__fit {
+		transition: none;
+	}
 }
 
 body.iftp-btn-screen .iftp-btn-preview__title {

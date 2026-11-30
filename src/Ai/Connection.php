@@ -20,8 +20,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Which provider, which key and which model, all sealed together in one Vault entry: the database only ever
- * holds a row with a meaningless name and an encrypted value. The key never leaves the server except in the
+ * Which providers, which keys and which models, all sealed together in one Vault entry: the database only ever
+ * holds a row with a meaningless name and an encrypted value. One key per provider; one of them is the one in use. The key never leaves the server except in the
  * header of a call to its own provider; screens get its last four characters at most.
  *
  * @phpstan-type Stored array{provider: string, key: string, model: string, models: array<string, string>, since: int}
@@ -38,6 +38,14 @@ class Connection {
 	 * @phpstan-var Stored|false|null
 	 */
 	private static $cache = null;
+
+	/**
+	 * Every connection, by provider id, read with the one in use.
+	 *
+	 * @var array<string, array<string, mixed>>|null
+	 * @phpstan-var array<string, Stored>|null
+	 */
+	private static ?array $items = null;
 
 	/**
 	 * Every provider, in the order the connect dialog shows them.
@@ -61,6 +69,28 @@ class Connection {
 		}
 
 		return false === self::$cache ? null : self::$cache;
+	}
+
+	/**
+	 * Every connected provider's connection, by provider id. The one in use comes first.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 * @phpstan-return array<string, Stored>
+	 */
+	public function all(): array {
+		$active = $this->get();
+
+		if ( null === $active ) {
+			return array();
+		}
+
+		$list = array( $active['provider'] => $active );
+
+		foreach ( $this->items() as $id => $item ) {
+			$list[ $id ] ??= $item;
+		}
+
+		return $list;
 	}
 
 	/**
@@ -111,49 +141,77 @@ class Connection {
 			return $models;
 		}
 
-		$this->write(
-			array(
-				'provider' => $provider->id(),
-				'key'      => $key,
-				'model'    => $provider->default_model( $models ),
-				'models'   => $models,
-				'since'    => time(),
-			)
+		$items                    = $this->items();
+		$items[ $provider->id() ] = array(
+			'provider' => $provider->id(),
+			'key'      => $key,
+			'model'    => $provider->default_model( $models ),
+			'models'   => $models,
+			'since'    => time(),
 		);
+
+		// The one just connected is the one used from now on.
+		$this->write( $provider->id(), $items );
 
 		return true;
 	}
 
 	/**
-	 * Switches the model, if the key has it.
+	 * Switches the model of the provider in use, if the key has it.
 	 *
 	 * @param string $model A model id.
 	 */
 	public function set_model( string $model ): bool {
 		$stored = $this->get();
 
-		if ( null === $stored || ! isset( $stored['models'][ $model ] ) ) {
+		return null !== $stored && $this->select( $stored['provider'], $model );
+	}
+
+	/**
+	 * Uses a provider and one of its models from now on.
+	 *
+	 * @param string $provider_id A connected provider.
+	 * @param string $model       One of its models.
+	 */
+	public function select( string $provider_id, string $model ): bool {
+		$items = $this->items();
+
+		if ( ! isset( $items[ $provider_id ]['models'][ $model ] ) ) {
 			return false;
 		}
 
-		$stored['model'] = $model;
-		$this->write( $stored );
+		$items[ $provider_id ]['model'] = $model;
+		$this->write( $provider_id, $items );
 
 		return true;
 	}
 
 	/**
-	 * Forgets the connection.
+	 * Forgets a connection, or all of them. Another connected provider takes over as the one in use.
+	 *
+	 * @param string $provider_id The provider to forget, or '' for every one.
 	 */
-	public function disconnect(): void {
-		delete_option( Vault::name( 'connection' ) );
-		self::$cache = false;
+	public function disconnect( string $provider_id = '' ): void {
+		$items = $this->items();
+		unset( $items[ $provider_id ] );
+
+		if ( '' === $provider_id || array() === $items ) {
+			delete_option( Vault::name( 'connection' ) );
+			self::$cache = false;
+			self::$items = null;
+
+			return;
+		}
+
+		$active = $this->get();
+		$this->write( null !== $active && isset( $items[ $active['provider'] ] ) ? $active['provider'] : (string) array_key_first( $items ), $items );
 	}
 
 	/**
-	 * What the screens may show: never the key, only its last four characters.
+	 * What the screens may show: never the key, only its last four characters. The top level is the provider in use;
+	 * "connections" has every connected provider.
 	 *
-	 * @return array{provider: string, label: string, model: string, models: array<string, string>, hint: string}|null
+	 * @return array{provider: string, label: string, model: string, models: array<string, string>, hint: string, connections: array<int, array{provider: string, label: string, model: string, models: array<string, string>, hint: string}>}|null
 	 */
 	public function summary(): ?array {
 		$stored   = $this->get();
@@ -163,48 +221,130 @@ class Connection {
 			return null;
 		}
 
+		$connections = array();
+
+		foreach ( $this->all() as $id => $item ) {
+			$connections[] = array(
+				'provider' => $id,
+				'label'    => self::providers()[ $id ]->label(),
+				'model'    => $item['model'],
+				'models'   => $item['models'],
+				'hint'     => '••••' . substr( $item['key'], -4 ),
+			);
+		}
+
 		return array(
-			'provider' => $provider->id(),
-			'label'    => $provider->label(),
-			'model'    => $stored['model'],
-			'models'   => $stored['models'],
-			'hint'     => '••••' . substr( $stored['key'], -4 ),
+			'provider'    => $provider->id(),
+			'label'       => $provider->label(),
+			'model'       => $stored['model'],
+			'models'      => $stored['models'],
+			'hint'        => '••••' . substr( $stored['key'], -4 ),
+			'connections' => $connections,
 		);
 	}
 
 	/**
-	 * Reads and opens the stored connection.
+	 * The connected providers other than the one in use, for when it fails: each with its own picked model.
 	 *
-	 * @return Stored|false
+	 * @return array<int, array{provider: Provider, stored: array<string, mixed>}>
+	 * @phpstan-return array<int, array{provider: Provider, stored: Stored}>
+	 */
+	public function others(): array {
+		$active = $this->get();
+		$out    = array();
+
+		foreach ( $this->all() as $id => $item ) {
+			if ( null !== $active && $id === $active['provider'] ) {
+				continue;
+			}
+
+			$out[] = array(
+				'provider' => self::providers()[ $id ],
+				'stored'   => $item,
+			);
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Every stored connection by provider id, in the order they were made.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 * @phpstan-return array<string, Stored>
+	 */
+	private function items(): array {
+		$this->get();
+
+		return self::$items ?? array();
+	}
+
+	/**
+	 * Reads and opens the stored connections, and sets the one in use.
+	 *
+	 * @return Stored|false The one in use.
 	 */
 	private function read() {
 		$sealed = get_option( Vault::name( 'connection' ), '' );
 		$plain  = is_string( $sealed ) && '' !== $sealed ? Vault::open( $sealed ) : null;
 		$stored = null !== $plain ? json_decode( $plain, true ) : null;
 
-		if ( ! is_array( $stored ) || ! is_string( $stored['provider'] ?? null ) || ! is_string( $stored['key'] ?? null ) || ! isset( self::providers()[ $stored['provider'] ] ) ) {
+		if ( ! is_array( $stored ) ) {
 			return false;
 		}
 
-		$models = is_array( $stored['models'] ?? null ) ? array_map( 'strval', $stored['models'] ) : array();
+		// One connection, as it was stored before there could be several.
+		$raw   = is_array( $stored['items'] ?? null ) ? $stored['items'] : array( (string) ( $stored['provider'] ?? '' ) => $stored );
+		$items = array();
 
-		return array(
-			'provider' => $stored['provider'],
-			'key'      => $stored['key'],
-			'model'    => is_string( $stored['model'] ?? null ) ? $stored['model'] : (string) array_key_first( $models ),
-			'models'   => $models,
-			'since'    => (int) ( $stored['since'] ?? 0 ),
-		);
+		foreach ( $raw as $id => $item ) {
+			if ( ! is_array( $item ) || ! is_string( $item['key'] ?? null ) || ! isset( self::providers()[ (string) $id ] ) ) {
+				continue;
+			}
+
+			$models = is_array( $item['models'] ?? null ) ? array_map( 'strval', $item['models'] ) : array();
+
+			$items[ (string) $id ] = array(
+				'provider' => (string) $id,
+				'key'      => $item['key'],
+				'model'    => is_string( $item['model'] ?? null ) ? $item['model'] : (string) array_key_first( $models ),
+				'models'   => $models,
+				'since'    => (int) ( $item['since'] ?? 0 ),
+			);
+		}
+
+		if ( array() === $items ) {
+			return false;
+		}
+
+		$active      = is_string( $stored['active'] ?? null ) && isset( $items[ $stored['active'] ] ) ? $stored['active'] : (string) array_key_first( $items );
+		self::$items = $items;
+
+		return $items[ $active ];
 	}
 
 	/**
-	 * Seals and stores the connection. Not autoloaded, so it's only read when the chat or its settings need it.
+	 * Seals and stores the connections. Not autoloaded, so it's only read when the chat or its settings need it.
 	 *
-	 * @param array<string, mixed> $stored The connection.
-	 * @phpstan-param Stored $stored
+	 * @param string               $active The provider in use.
+	 * @param array<string, mixed> $items  Every connection, by provider id.
+	 * @phpstan-param array<string, Stored> $items
 	 */
-	private function write( array $stored ): void {
-		update_option( Vault::name( 'connection' ), Vault::seal( (string) wp_json_encode( $stored ) ), false );
-		self::$cache = $stored;
+	private function write( string $active, array $items ): void {
+		update_option(
+			Vault::name( 'connection' ),
+			Vault::seal(
+				(string) wp_json_encode(
+					array(
+						'active' => $active,
+						'items'  => $items,
+					)
+				)
+			),
+			false
+		);
+
+		self::$items = $items;
+		self::$cache = $items[ $active ];
 	}
 }

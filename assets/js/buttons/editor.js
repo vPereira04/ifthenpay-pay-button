@@ -349,8 +349,90 @@
 			sender.submit();
 		};
 
+		// The column is narrow, and a wide button (a drawn one, a long label) would be cut and scroll sideways. So the frame is made as wide as
+		// the page needs and scaled down to fit the column, never up: a page that fits is left at full size. The page keeps one layout
+		// whatever happens in it, and the box around it only changes height: as tall as the page, or tall enough for the checkout.
+		const box = frame ? frame.parentNode : null;
+		let demoScale = 1;
+
+		const fitDemoWidth = function () {
+			try {
+				const doc = frame.contentDocument;
+				const root = doc && doc.documentElement;
+				const have = box.clientWidth;
+
+				if ( ! root || ! doc.body || have <= 0 ) {
+					return;
+				}
+
+				frame.style.width = '';
+				frame.style.transform = '';
+
+				const need = Math.max( root.scrollWidth, doc.body.scrollWidth );
+
+				demoScale = need > have + 1 ? Math.max( 0.55, have / need ) : 1;
+
+				if ( demoScale < 1 ) {
+					frame.style.width = Math.ceil( have / demoScale ) + 'px';
+					frame.style.transform = 'scale(' + demoScale + ')';
+				}
+			} catch ( e ) {}
+		};
+
+		const fitDemoHeight = function () {
+			try {
+				const doc = frame.contentDocument;
+
+				if ( ! doc || ! doc.body ) {
+					return;
+				}
+
+				const cap = Math.round( Math.min( 660, Math.max( 380, window.innerHeight * 0.6 ) ) );
+				let visual = cap;
+
+				// The checkout gets the whole box; the page alone gets what it needs, so no empty background shows under it.
+				if ( ! doc.querySelector( 'dialog[open]' ) ) {
+					let bottom = 0;
+
+					Array.prototype.forEach.call( doc.body.children, function ( node ) {
+						if ( 'SCRIPT' !== node.tagName && 'STYLE' !== node.tagName && 'DIALOG' !== node.tagName ) {
+							bottom = Math.max( bottom, node.getBoundingClientRect().bottom + ( doc.defaultView.scrollY || 0 ) );
+						}
+					} );
+
+					visual = bottom > 0 ? Math.min( cap, Math.max( 300, Math.ceil( ( bottom + 24 ) * demoScale ) ) ) : cap;
+				}
+
+				box.style.height = visual + 'px';
+				frame.style.height = Math.ceil( visual / demoScale ) + 'px';
+			} catch ( e ) {}
+		};
+
+		const fitDemo = function () {
+			fitDemoWidth();
+			fitDemoHeight();
+		};
+
 		if ( demo && frame ) {
 			document.body.appendChild( sender );
+
+			// Once it has loaded, and again when its fonts and images have settled.
+			frame.addEventListener( 'load', function () {
+				fitDemo();
+				window.setTimeout( fitDemo, 500 );
+
+				// The checkout opening or closing changes only the box's height.
+				try {
+					new MutationObserver( function () {
+						window.setTimeout( fitDemoHeight, 0 );
+					} ).observe( frame.contentDocument.documentElement, {
+						subtree: true,
+						attributes: true,
+						attributeFilter: [ 'open' ],
+					} );
+				} catch ( e ) {}
+			} );
+			window.addEventListener( 'resize', fitDemo );
 
 			const refreshDemo = function ( wait ) {
 				window.clearTimeout( demoTimer );

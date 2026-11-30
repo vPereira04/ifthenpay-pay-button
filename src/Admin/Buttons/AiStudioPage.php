@@ -179,22 +179,17 @@ class AiStudioPage {
 				? sprintf( __( 'Edit “%s” with AI', 'ifthenpay-pay-button' ), $button->title )
 				: __( 'Build a button with AI', 'ifthenpay-pay-button' ) );
 		$back      = $site ? CheckoutSettingsPage::url() : ( null !== $button ? ButtonsPage::edit_url( $button->id ) : ButtonsPage::list_url() );
-		$actions   = '';
 		$connected = null !== $summary;
+		$label     = $site ? __( 'Back to Default Design', 'ifthenpay-pay-button' ) : ( null !== $button ? __( 'Back to the editor', 'ifthenpay-pay-button' ) : __( 'All buttons', 'ifthenpay-pay-button' ) );
+		// The way back sits in the header, so it doesn't take a row of the page of its own.
+		$actions = ButtonsPage::back_link( $back, $label );
 
 		if ( $connected ) {
-			$actions = '<button type="button" class="iftp-btn-btn iftp-btn-btn--secondary" data-iftp-studio-reset hidden>' . esc_html__( 'Start over', 'ifthenpay-pay-button' ) . '</button>';
+			$actions .= '<button type="button" class="iftp-btn-btn iftp-btn-btn--secondary" data-iftp-studio-reset hidden>' . esc_html__( 'Start over', 'ifthenpay-pay-button' ) . '</button>';
 		}
 		?>
 		<div class="wrap iftp-btn-buttons iftp-btn-studio<?php echo $connected ? '' : ' iftp-btn-studio--connect'; ?>" data-iftp-studio>
 			<?php ButtonsPage::print_header( $title, $actions ); ?>
-
-			<p class="iftp-btn-editor__back">
-				<a href="<?php echo esc_url( $back ); ?>">
-					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-					<?php echo $site ? esc_html__( 'Back to Default Design', 'ifthenpay-pay-button' ) : ( null !== $button ? esc_html__( 'Back to the editor', 'ifthenpay-pay-button' ) : esc_html__( 'All buttons', 'ifthenpay-pay-button' ) ); ?>
-				</a>
-			</p>
 
 			<?php if ( ! $connected ) : ?>
 				<section class="iftp-btn-studio__connect" aria-labelledby="iftp-btn-ai-connect-title">
@@ -240,10 +235,11 @@ class AiStudioPage {
 									<span class="screen-reader-text"><?php esc_html_e( 'Send', 'ifthenpay-pay-button' ); ?></span>
 								</button>
 							</form>
-							<p class="iftp-btn-studio__fine">
-								<span data-iftp-studio-model><?php echo esc_html( $summary['label'] . ' · ' . ( $summary['models'][ $summary['model'] ] ?? $summary['model'] ) ); ?></span>
-								<?php esc_html_e( 'uses your own key. Enter sends, Shift+Enter starts a new line.', 'ifthenpay-pay-button' ); ?>
-							</p>
+							<div class="iftp-btn-studio__fine">
+								<label class="screen-reader-text" for="iftp-btn-studio-model"><?php esc_html_e( 'Model', 'ifthenpay-pay-button' ); ?></label>
+								<?php AiPanel::render_model_select( $summary, 'iftp-btn-studio-model', 'iftp-btn-studio__model' ); ?>
+								<p class="iftp-btn-studio__hint"><?php esc_html_e( 'Uses your own key. Enter sends, Shift+Enter starts a new line.', 'ifthenpay-pay-button' ); ?></p>
+							</div>
 						</div>
 					</section>
 

@@ -319,6 +319,22 @@ body.iftp-btn-screen .iftp-btn-dropdown--open .iftp-btn-dropdown__button:not(.if
 	min-width: 100%;
 }
 
+.iftp-btn-dropdown__group {
+	margin: 0;
+	padding: 8px 12px 4px;
+	color: var(--iftp-muted);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	pointer-events: none;
+}
+
+.iftp-btn-dropdown__group:not(:first-child) {
+	margin-top: 4px;
+	border-top: 1px solid var(--iftp-line);
+}
+
 .iftp-btn-dropdown__option {
 	display: flex;
 	align-items: center;

@@ -56,9 +56,9 @@ All settings are made in Pay Button in your WordPress admin and in your ifthenpa
 1. **Install:** Upload the plugin zip via `Plugins → Add New → Upload`, or install from WordPress.org and Activate.
 2. **Credentials:** Ensure your ifthenpay account has an active Pay Button Gateway Key with the desired payment methods enabled.
 3. **Step 1 — Connect:** Open Pay Button › Configuration and click Connect under "ifthenpay account" [1], paste your Backoffice Key [2] and click Connect [3] (screenshot 1).
-4. **Step 2 — Gateway Key and methods:** Each button picks its own, in its editor (create one in Step 5 first). Open the Configuration tab and choose your Gateway Key, only needed if you have more than one [1]. Switch on the payment methods to offer and star the default one the ifthenpay page opens on; for a method that isn't active on your contract yet, click Request Activation [2]. Click Save button [3] (screenshot 2).
-5. **Step 3 — ifthenpay page:** Still in the button's Configuration tab, under Hosted payment page: the Description is what the payer reads on the ifthenpay page; click a tag to fill in each payment's details, e.g. {button} [1]. Expiry days is how long an unpaid payment link stays open before it's marked Expired [2]. Click Save button (screenshot 3). These two settings belong to the button; Configuration in the plugin menu holds what applies to every button.
-6. **Step 4 — Your own AI (optional):** In AI assistant, in Configuration › AI, click Connect an AI [1]. Pick Gemini, Claude or ChatGPT [2], paste your own API key, which is encrypted before it's saved and never shown again [3], then click Connect and choose the model [4] (screenshot 4).
+4. **Step 2 — Gateway Key and methods:** Each button picks its own, in its editor (create one in Step 5 first). Open the Configuration tab, open Gateway Key and choose your key, only needed if you have more than one [1]. Switch on the payment methods to offer and star the default one the ifthenpay page opens on; for a method that isn't active on your contract yet, click Request Activation [2]. Click Save button [3] (screenshot 2).
+5. **Step 3 — ifthenpay page:** Still in the button's Configuration tab, open Hosted payment page: the Description is what the payer reads on the ifthenpay page; click a tag to fill in each payment's details, e.g. {button} [1]. Expiry days is how long an unpaid payment link stays open before it's marked Expired [2]. Click Save button (screenshot 3). These two settings belong to the button; Configuration in the plugin menu holds what applies to every button.
+6. **Step 4 — Your own AI (optional):** In AI assistant, in Configuration › AI, click Connect an AI [1]. Pick Gemini, Claude or ChatGPT [2], paste your own API key, which is encrypted before it's saved and never shown again [3], then click Connect and choose the model [4] (screenshot 4). Connect another AI to add more keys; if the chosen model fails, the AI can try other models on your other keys, and Disconnect deletes a key from your site.
 7. **Step 5 — Create a button:** Open Pay Button › Buttons [1] and click New button, or Build with AI to describe it in a sentence [2]. The tiles show all-time Collected, Conversion, Abandoned checkouts and Average payment, with the last 30 days' trend [3]. Search, filter by type or status, sort, and switch between cards and a list [4]. Each card shows the button, what it collected and its spots, and its switch turns it on or off [5]. Its tools edit it, copy the shortcode or the pay link, open the pay page, duplicate or delete it [6] (screenshot 5).
 8. **Step 6 — Title, pay link and amount:** On the Basics tab, set the Title and Description the payer sees at the top of the checkout [1]. The Pay link is the address of the button's own pay page [2]. Switch on Take payments [3]. Choose the Amount: Fixed, Payer chooses (donations, tips, with suggested amounts) or From the link (another plugin sends the total) [4] (screenshot 6).
 9. **Step 7 — Payer details and checkout form:** Set Name, Email, Phone, Tax number (NIF) and a Note to Off, Optional or Required; with an email, the payer gets a receipt [1]. The Checkout form holds your own questions in the order the payer sees them: move them up or down, delete them, or Add more below [2]. A page break splits a long form into steps, each with its own title [3] (screenshot 7).
@@ -66,24 +66,24 @@ All settings are made in Pay Button in your WordPress admin and in your ifthenpa
 11. **Step 9 — Spots (optional):** Choose No limit, Limited spots, or Spots per option, where each option of one choice field gets its own spots and price [1]. Split by picks the Dropdown, Single choice or Multiple choice field whose options have spots [2]; each option gets its own spots and price [3]. Total spots is an optional cap across every option [4] (screenshot 9). "Payer picks how many" lets the payer choose a quantity, and "Say when few are left" shows "Only X left". An unpaid payment keeps its spot until its ifthenpay link expires.
 12. **Step 10 — Place it:** Copy the shortcode and paste it on any page or post [1], or share the pay link, the button's own pay page, for emails, social posts or a QR code [2]. In the block editor, add the "ifthenpay Pay Button" block and pick the button [3] (screenshot 10). The shortcode also takes `label` and `align` (left, center or right).
 13. **Step 11 — Checkout design:** Open the Design tab and pick Checkout & pay page [1]. Keep the site's look (Default Design › Checkout & pay page) or give this button its own look [2]. Start from a look, then change the colours, the card's opacity and glass blur, dark mode, corners and fields [3]. The preview follows every change: checkout, pay page and each popup, in light and dark [4] (screenshot 11).
-14. **Step 12 — Page progress and pay page:** Page progress shows the steps of a long form in seven ways: bars, named bars, one line, numbers, dots, ring or just words [1]. Pay page sets what sits behind the checkout card: soft glow, gradient, plain, an image or a video (file, YouTube or Vimeo) [2]. Gradients come soft, aurora or diagonal, and an effect adds crystals, waves, bokeh or grain [3] (screenshot 12).
-15. **Step 13 — Button design:** Open the Design tab and pick The button [1] and write the Button text [2]. Choose Default design (the one in Default Design › Button, shared by every button that uses it), Match my theme, or Custom: start from a preset, then pick the style (filled, outline, soft, gradient, glass, 3D, neon, brutal or ghost), colours, corners, border, size, hover and attention effects, and icon [3]. Click Save button [4] (screenshot 13).
-16. **Step 14 — After payment:** Open the After payment tab and use When paid [1]: show the Default Design › Messages setting, or a popup, a page or a URL just for this button (screenshot 14).
+14. **Step 12 — Page progress and pay page:** Page progress shows the steps of a long form in seven ways: bars, named bars, one line, numbers, dots, ring or just words [1]. Pay page sets what sits behind the checkout card: soft glow, gradient, plain, an image or a video (file, YouTube or Vimeo) [2]. Gradients come soft, aurora or diagonal, and an effect adds crystals, waves, bokeh or grain [3].
+15. **Step 13 — Button design:** Open the Design tab and pick The button [1] and write the Button text [2]. Choose Default design (the one in Default Design › Button, shared by every button that uses it), Match my theme, or Custom: start from a preset, then pick the style (filled, outline, soft, gradient, glass, 3D, neon, brutal or ghost), colours, corners, border, size, hover and attention effects, and icon [3]. Click Save button [4] (screenshot 12).
+16. **Step 14 — After payment:** Open the After payment tab and use When paid [1]: show the Default Design › Messages setting, or a popup, a page or a URL just for this button (screenshot 13).
 
 Optional extras:
 
-* **Send to your invoicing app:** In the button's Connect tab, switch on Send each paid payment [1]. Each paid payment goes straight to InvoiceXpress, Moloni, Vendus, TOConline or any app with an API: set the app's address, method, format, headers (e.g. your API key) and a body built from tags (screenshot 15). If the app is down, it's tried again after 5 minutes, 30 minutes and 3 hours.
+* **Send to your invoicing app:** In the button's Connect tab, switch on Send each paid payment [1]. Each paid payment goes straight to InvoiceXpress, Moloni, Vendus, TOConline or any app with an API: set the app's address, method, format, headers (e.g. your API key) and a body built from tags. If the app is down, it's tried again after 5 minutes, 30 minutes and 3 hours.
 
-* **Connect another plugin:** In the same Connect tab, under Connect another plugin [2], tick the values the other plugin sends and swap each {tag} for that plugin's own merge tag, then copy the Redirect link into its "redirect after submit" setting [2]. Add a Webhook URL to get a signed JSON event when a payment is paid, fails or is cancelled (Zapier, Make, n8n…); Send a test checks it (screenshot 15).
-* **Build or edit with AI:** Describe the button, or what to change, in your own words and send; Build with AI on the Buttons screen starts a new one, and Edit with AI in the editor changes this one. Each message is billed to your own AI account [1]. Or start from an idea [2]. The preview is the real pay page, redrawn after every answer, and never takes payments [3]. See it on Desktop or Phone, or at Full page [4] (screenshot 16). A button the AI builds starts switched off, so check its prices, then turn on Take payments.
-* **Default design:** Open Pay Button › Default Design [1]. Start from a look (each one sets the pay page background too), then tweak the colours, shape, fonts, pay page background and Custom CSS [2]. Or click Edit with AI and describe the look in a chat: the AI's version opens here as a draft to check and save [3]. The preview follows every change: checkout, pay page and each popup [4]. Click Save Settings [5] (screenshot 17). The Button tab sets the default button design that every button set to Default design wears.
-* **Messages after paying:** In Default Design, open the Messages tab (a button can set its own in its Configuration tab) [1], choose what happens when paid: a popup message, a WordPress page or a custom URL [2]. Write the title and message for each outcome (Paid, Pending, Failed, Cancelled), with tags like {name} or {payment_id} [3] (screenshot 18).
-* **Texts:** In the Texts tab [1], open a group and rewrite any text the payer reads: buttons, labels, spots, the popup and the error messages, in any language. Blank keeps the original; keep the words in {braces} [1] (screenshot 19).
-* **Links & emails:** In Configuration › Pay links, the Link base is the start of every pay link, e.g. /pay/your-button/; under Advanced there, Make a new secret now cancels the signed links you already shared. In Configuration › Emails, switch on the Receipt to the payer and Tell me about every payment [1], open Receipt look to dress the PDF receipt: its logo, your site's or an image of yours, the business name and details, a title, a message, an optional colour and the barcode [2], and open Payment request email to write the email your customers get from Send payment email, with tags and a live preview [3] (screenshots 20 and 21). Send the weekly summary emails the week's payments every Monday. Click Save Settings to keep them.
+* **Connect another plugin:** In the same Connect tab, under Connect another plugin [2], tick the values the other plugin sends and swap each {tag} for that plugin's own merge tag, then copy the Redirect link into its "redirect after submit" setting [2]. Add a Webhook URL to get a signed JSON event when a payment is paid, fails or is cancelled (Zapier, Make, n8n…); Send a test checks it.
+* **Build or edit with AI:** Describe the button, or what to change, in your own words and send; Build with AI on the Buttons screen starts a new one, and Edit with AI in the editor changes this one. Each message is billed to your own AI account [1]. Or start from an idea [2]. The preview is the real pay page, redrawn after every answer, and never takes payments [3]. See it on Desktop or Phone, or at Full page [4] (screenshot 14). A button the AI builds starts switched off, so check its prices, then turn on Take payments.
+* **Default design:** Open Pay Button › Default Design [1]. Start from a look (each one sets the pay page background too), then tweak the colours, shape, fonts, pay page background and Custom CSS [2]. Or click Edit with AI and describe the look in a chat: the AI's version opens here as a draft to check and save [3]. The preview follows every change: checkout, pay page and each popup [4]. Click Save Settings [5] (screenshot 15). The Button tab sets the default button design that every button set to Default design wears.
+* **Messages after paying:** In Default Design, open the Messages tab (a button can set its own in its Configuration tab) [1], choose what happens when paid: a popup message, a WordPress page or a custom URL [2]. Write the title and message for each outcome (Paid, Pending, Failed, Cancelled), with tags like {name} or {payment_id} [3].
+* **Texts:** In the Texts tab [1], open a group and rewrite any text the payer reads: buttons, labels, spots, the popup and the error messages, in any language. Blank keeps the original; keep the words in {braces} [1] (screenshot 16).
+* **Links & emails:** In Configuration › Pay links, the Link base is the start of every pay link, e.g. /pay/your-button/; under Advanced there, Make a new secret now cancels the signed links you already shared. In Configuration › Emails, switch on the Receipt to the payer and Tell me about every payment [1], open Receipt look to dress the PDF receipt: its logo, your site's or an image of yours, the business name and details, a title, a message, an optional colour and the barcode [2], and open Payment request email to write the email your customers get from Send payment email, with tags and a live preview [3] (screenshots 17 and 18). Send the weekly summary emails the week's payments every Monday. Click Save Settings to keep them.
 
-Following your payments: Pay Button › Payments [1] shows Performance over 7 days, 30 days or 12 months and Revenue by method [2], totals by status [3], search, filters, columns and CSV export [4], and New payment to create a payment link for a customer or record one you took another way [5] (screenshot 22). View opens a payment: its amount and status [1], the transaction and the submitted data [2], and actions to change the status, copy the payment link or send the payment email [3] (screenshot 23).
+Following your payments: Pay Button › Payments [1] shows Performance over 7 days, 30 days or 12 months and Revenue by method [2], totals by status [3], search, filters, columns and CSV export [4], and New payment to create a payment link for a customer or record one you took another way [5] (screenshot 19). View opens a payment: its amount and status [1], the transaction and the submitted data [2], and actions to change the status, copy the payment link or send the payment email [3] (screenshot 20).
 
-How a payment works: the payer clicks a pay button on your page (screenshot 24), or opens its pay page, and fills in the checkout (screenshot 25). Continue to payment takes them to ifthenpay's secure page, where they choose a method and pay (screenshot 26). Back on your site, they see the Paid popup, or your page or URL, once ifthenpay confirms the payment (screenshot 27). Screenshots 27 to 38 show some of the designs Checkout design can make.
+How a payment works: the payer clicks a pay button on your page (screenshot 21), or opens its pay page, and fills in the checkout (screenshot 22). Continue to payment takes them to ifthenpay's secure page, where they choose a method and pay (screenshot 23). Back on your site, they see the Paid popup, or your page or URL, once ifthenpay confirms the payment (screenshot 24). Screenshot 25 shows it on a phone, and screenshots 26 to 37 show twelve very different looks Checkout design can make.
 
 == Frequently Asked Questions ==
 
@@ -214,33 +214,33 @@ All network requests are performed server-side over HTTPS, except the logo image
 9. (Admin Only) Step 9: optional — limit the spots, in total or per option
 10. (Admin Only) Step 10: place the button on a page or share its pay link
 11. (Admin Only) Step 11: give the button's checkout its own look
-12. (Admin Only) Step 12: page progress style and the pay page background
-13. (Admin Only) Step 13: design the button and save it
-14. (Admin Only) Step 14: what happens after payment
-15. (Admin Only) Step 15: optional — send paid payments to your invoicing app, or connect a form or booking plugin
-16. (Admin Only) Optional: build or edit a button with AI
-17. (Admin Only) Default Design › Checkout & pay page: the look of every checkout, pay page and popup
-18. (Admin Only) Default Design › Messages: what the payer sees after paying
-19. (Admin Only) Configuration › Texts: every word the payer reads, in your own words or language
-20. (Admin Only) Configuration › Emails: the payer's receipt, its look and the payment request email
-21. (Admin Only) Configuration › Emails › Receipt look: the logo, business details, message, colours and barcode of the PDF receipt
-22. (Admin Only) Payments: every payment, its status and the totals
-23. (Admin Only) A payment's details
-24. (Customers Experience) Pay buttons on a page
-25. (Customers Experience) The checkout, here on the button's own pay page
-26. (Customers Experience) ifthenpay's secure payment page
-27. (Customers Experience) The Paid popup back on your site
-28. (Design Example) Aurora gradient with waves, ring progress and priced options
-29. (Design Example) A YouTube video behind the checkout
-30. (Design Example) Dark mode, following the payer's device
-31. (Design Example) Bubblegum pink and sprinkles: a donut shop
-32. (Design Example) Tomatoes, basil and olives with a step badge: a pizzeria
-33. (Design Example) A football pitch behind the checkout, with suggested amounts
-34. (Design Example) A heartbeat line behind a booking form with a date and a time: a clinic
-35. (Design Example) A dark card with a dedication field and picture options: a music release
-36. (Design Example) Picture cards in a sideways row: pick a book cover
-37. (Design Example) Bubbles and quick amounts: a light-hearted donation page
-38. (Design Example) Gold on black with a soft progress: a cause to support
+12. (Admin Only) Step 13: design the button and save it
+13. (Admin Only) Step 14: what happens after payment
+14. (Admin Only) Optional: build or edit a button with AI
+15. (Admin Only) Default Design › Checkout & pay page: the look of every checkout, pay page and popup
+16. (Admin Only) Configuration › Texts: every word the payer reads, in your own words or language
+17. (Admin Only) Configuration › Emails: the payer's receipt, its look and the payment request email
+18. (Admin Only) Configuration › Emails › Receipt look: the logo, business details, message, colours and barcode of the PDF receipt
+19. (Admin Only) Payments: every payment, its status and the totals
+20. (Admin Only) A payment's details
+21. (Customers Experience) Pay buttons on a page, each with its own design
+22. (Customers Experience) The checkout, here on the button's own pay page
+23. (Customers Experience) ifthenpay's secure payment page
+24. (Customers Experience) The Paid popup back on your site
+25. (Customers Experience) The same checkout on a phone
+26. (Design Example) A football pitch behind the checkout, with suggested amounts
+27. (Design Example) A basketball court behind the checkout: a sports team
+28. (Design Example) Sprinkles on bubblegum pink: a cake shop
+29. (Design Example) Tomatoes, basil and olives with a step badge and priced options: a pizzeria
+30. (Design Example) Soft bubbles and quick amounts: a light-hearted donation page
+31. (Design Example) Picture cards in a sideways row: pick a book cover
+32. (Design Example) A pixel look with a dark panel: a Minecraft server pass
+33. (Design Example) Gold on black with a soft progress: a cause to support
+34. (Design Example) Bright gradient with dots and a hero to pick: a fan club pass
+35. (Design Example) A city photo behind a single card: a conference
+36. (Design Example) A video behind the checkout
+37. (Design Example) A running track behind a sign-up form with a t-shirt size: a running team
+
 
 == Changelog ==
 

@@ -114,11 +114,11 @@ class AiController {
 	}
 
 	/**
-	 * Forgets the key.
+	 * Forgets a key: the provider's if one is named, every one otherwise.
 	 */
 	public function disconnect(): void {
 		$this->guard();
-		$this->connection->disconnect();
+		$this->connection->disconnect( $this->text( 'provider' ) );
 
 		wp_send_json_success();
 	}
@@ -129,7 +129,10 @@ class AiController {
 	public function model(): void {
 		$this->guard();
 
-		if ( ! $this->connection->set_model( $this->text( 'model' ) ) ) {
+		$provider = $this->text( 'provider' );
+		$done     = '' !== $provider ? $this->connection->select( $provider, $this->text( 'model' ) ) : $this->connection->set_model( $this->text( 'model' ) );
+
+		if ( ! $done ) {
 			wp_send_json_error( array( 'message' => __( 'That model isn\'t available for this key.', 'ifthenpay-pay-button' ) ), 400 );
 		}
 

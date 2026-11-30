@@ -279,23 +279,6 @@ body.iftp-btn-screen .iftp-btn-copy__button {
 /* --------------------------------------------------------------------------
    Editor
    -------------------------------------------------------------------------- */
-.iftp-btn-editor__back {
-	margin: 16px 0;
-}
-
-.iftp-btn-editor__back a {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	color: var(--iftp-muted);
-	font-weight: 600;
-	text-decoration: none;
-}
-
-.iftp-btn-editor__back a:hover {
-	color: var(--iftp-brand);
-}
-
 .iftp-btn-editor {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 420px;
@@ -322,8 +305,8 @@ body.iftp-btn-screen .iftp-btn-copy__button {
 	display: grid;
 	gap: 16px;
 	max-height: calc(100vh - 62px);
-	margin: -4px;
-	padding: 4px;
+	margin: -6px -16px -24px;
+	padding: 6px 16px 24px;
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	scrollbar-width: thin;

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T10:33:17+00:00\n"
+"POT-Creation-Date: 2026-11-30T12:25:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ifthenpay-pay-button\n"
@@ -52,71 +52,74 @@ msgstr ""
 msgid "Connect your own Gemini, Claude or ChatGPT key, then describe a button in a chat and watch it being built. Each message is billed to your own account with that provider."
 msgstr ""
 
-#. translators: 1: the AI provider, e.g. Gemini, 2: the key's last characters, e.g. ••••1a2B
-#: src/Admin/AiPanel.php:125
-#, php-format
-msgid "Connected to %1$s · key %2$s"
-msgstr ""
-
-#: src/Admin/AiPanel.php:127
+#: src/Admin/AiPanel.php:138
 msgid "Connect again: this site's secret keys changed, so the saved key can't be opened."
 msgstr ""
 
-#: src/Admin/AiPanel.php:129
+#: src/Admin/AiPanel.php:138
 #: src/Admin/ConfigurationPage.php:316
 msgid "Not connected"
 msgstr ""
 
-#: src/Admin/AiPanel.php:135
-msgid "Model"
-msgstr ""
-
-#: src/Admin/AiPanel.php:141
-msgid "The first one is quick and good at this. Bigger models think longer and cost more."
-msgstr ""
-
-#: src/Admin/AiPanel.php:143
-#: src/Admin/AiPanel.php:234
-#: src/Admin/ConfigurationPage.php:166
-#: src/Admin/ConfigurationPage.php:320
-#: src/Admin/ConfigurationPage.php:384
-msgid "Disconnect"
-msgstr ""
-
-#: src/Admin/AiPanel.php:145
-#: src/Admin/AiPanel.php:164
+#: src/Admin/AiPanel.php:140
+#: src/Admin/AiPanel.php:209
 msgid "Connect an AI"
 msgstr ""
 
-#: src/Admin/AiPanel.php:165
+#. translators: 1: the AI provider, e.g. Gemini, 2: the key's last characters, e.g. ••••1a2B
+#: src/Admin/AiPanel.php:147
+#, php-format
+msgid "Connected to %1$s · key %2$s"
+msgstr ""
+
+#. translators: %s: the AI provider, e.g. Gemini
+#: src/Admin/AiPanel.php:152
+#, php-format
+msgid "Disconnect %s"
+msgstr ""
+
+#: src/Admin/AiPanel.php:158
+#: src/Admin/Buttons/AiStudioPage.php:239
+msgid "Model"
+msgstr ""
+
+#: src/Admin/AiPanel.php:160
+msgid "The first of each group is quick and good at this. Bigger models think longer and cost more. If the one you pick fails, the AI tries other models, on your other keys too, when the fallback is on."
+msgstr ""
+
+#: src/Admin/AiPanel.php:163
+msgid "Connect another AI"
+msgstr ""
+
+#: src/Admin/AiPanel.php:210
 msgid "Pick the AI you have a key for and paste it. It builds your buttons from a chat; each message is billed to your own account with that provider."
 msgstr ""
 
-#: src/Admin/AiPanel.php:168
+#: src/Admin/AiPanel.php:213
 msgid "AI provider"
 msgstr ""
 
-#: src/Admin/AiPanel.php:180
+#: src/Admin/AiPanel.php:225
 msgid "API key"
 msgstr ""
 
-#: src/Admin/AiPanel.php:183
-#: src/Admin/Buttons/AiStudioPage.php:269
+#: src/Admin/AiPanel.php:228
+#: src/Admin/Buttons/AiStudioPage.php:265
 #: src/Admin/Entries/SingleEntryView.php:131
 #: src/Admin/Entries/SingleEntryView.php:369
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: src/Admin/AiPanel.php:190
+#: src/Admin/AiPanel.php:235
 msgid "Encrypted with this site's secret keys before it's saved, and never shown again. Only administrators can use it, and only to build buttons."
 msgstr ""
 
-#: src/Admin/AiPanel.php:193
+#: src/Admin/AiPanel.php:238
 msgid "This site's wp-config.php has no secret keys of its own, so WordPress keeps them in the database, next to the encrypted key. Add them to wp-config.php for full protection."
 msgstr ""
 
-#: src/Admin/AiPanel.php:198
-#: src/Admin/AiPanel.php:233
+#: src/Admin/AiPanel.php:243
+#: src/Admin/AiPanel.php:278
 #: src/Admin/ConfigurationPage.php:365
 #: src/Admin/ConfigurationPage.php:383
 #: src/Admin/CouponsPage.php:408
@@ -126,8 +129,8 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: src/Admin/AiPanel.php:200
-#: src/Admin/AiPanel.php:259
+#: src/Admin/AiPanel.php:245
+#: src/Admin/AiPanel.php:304
 #: src/Admin/Buttons/ButtonEditor.php:112
 #: src/Admin/ConfigurationPage.php:163
 #: src/Admin/ConfigurationPage.php:324
@@ -135,34 +138,41 @@ msgstr ""
 msgid "Connect"
 msgstr ""
 
-#: src/Admin/AiPanel.php:230
-msgid "Disconnect the AI?"
+#: src/Admin/AiPanel.php:275
+msgid "Disconnect this AI?"
 msgstr ""
 
-#: src/Admin/AiPanel.php:231
-msgid "The key is deleted from this site. Your buttons stay as they are, and you can connect again at any time."
+#: src/Admin/AiPanel.php:276
+msgid "Its key is deleted from this site. Your buttons stay as they are, other connected AIs keep working, and you can connect again at any time."
+msgstr ""
+
+#: src/Admin/AiPanel.php:279
+#: src/Admin/ConfigurationPage.php:166
+#: src/Admin/ConfigurationPage.php:320
+#: src/Admin/ConfigurationPage.php:384
+msgid "Disconnect"
 msgstr ""
 
 #. translators: %s: the AI provider, e.g. Gemini
-#: src/Admin/AiPanel.php:247
-#: src/Admin/AiPanel.php:258
+#: src/Admin/AiPanel.php:292
+#: src/Admin/AiPanel.php:303
 #, php-format
 msgid "Get a %s key"
 msgstr ""
 
-#: src/Admin/AiPanel.php:260
+#: src/Admin/AiPanel.php:305
 msgid "Checking the key…"
 msgstr ""
 
-#: src/Admin/AiPanel.php:261
+#: src/Admin/AiPanel.php:306
 msgid "Paste your API key."
 msgstr ""
 
-#: src/Admin/AiPanel.php:262
+#: src/Admin/AiPanel.php:307
 msgid "Model saved."
 msgstr ""
 
-#: src/Admin/AiPanel.php:263
+#: src/Admin/AiPanel.php:308
 #: src/Admin/Buttons/ButtonsPage.php:237
 #: src/Admin/Buttons/ButtonsPage.php:402
 #: src/Admin/ConfigurationPage.php:170
@@ -170,140 +180,140 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: src/Admin/AiPanel.php:264
+#: src/Admin/AiPanel.php:309
 msgid "You"
 msgstr ""
 
-#: src/Admin/AiPanel.php:265
+#: src/Admin/AiPanel.php:310
 #: src/Admin/ConfigurationPage.php:233
 msgid "AI"
 msgstr ""
 
-#: src/Admin/AiPanel.php:266
+#: src/Admin/AiPanel.php:311
 msgid "Hi! Tell me what you're selling or collecting for, and I'll build the whole button: the form, the prices and the look. Then keep chatting to change anything."
 msgstr ""
 
 #. translators: %s: the button's title
-#: src/Admin/AiPanel.php:268
+#: src/Admin/AiPanel.php:313
 #, php-format
 msgid "What should change on “%s”? I can add or remove fields, change prices or spots, or give it a whole new look."
 msgstr ""
 
-#: src/Admin/AiPanel.php:270
+#: src/Admin/AiPanel.php:315
 msgid "A bouquet order with sizes and delivery"
 msgstr ""
 
-#: src/Admin/AiPanel.php:271
+#: src/Admin/AiPanel.php:316
 msgid "A yoga class with 12 spots"
 msgstr ""
 
-#: src/Admin/AiPanel.php:272
+#: src/Admin/AiPanel.php:317
 msgid "A donation with quick amounts"
 msgstr ""
 
-#: src/Admin/AiPanel.php:273
+#: src/Admin/AiPanel.php:318
 msgid "Workshop tickets: early bird and regular"
 msgstr ""
 
-#: src/Admin/AiPanel.php:276
+#: src/Admin/AiPanel.php:321
 msgid "Give it a fresh look"
 msgstr ""
 
-#: src/Admin/AiPanel.php:277
+#: src/Admin/AiPanel.php:322
 msgid "Split the form into steps"
 msgstr ""
 
-#: src/Admin/AiPanel.php:278
+#: src/Admin/AiPanel.php:323
 msgid "Limit it to 20 spots"
 msgstr ""
 
-#: src/Admin/AiPanel.php:279
+#: src/Admin/AiPanel.php:324
 msgid "Also ask for a phone number"
 msgstr ""
 
-#: src/Admin/AiPanel.php:282
+#: src/Admin/AiPanel.php:327
 msgid "Reading what you asked…"
 msgstr ""
 
-#: src/Admin/AiPanel.php:283
+#: src/Admin/AiPanel.php:328
 msgid "Laying out the fields…"
 msgstr ""
 
-#: src/Admin/AiPanel.php:284
+#: src/Admin/AiPanel.php:329
 msgid "Setting the prices…"
 msgstr ""
 
-#: src/Admin/AiPanel.php:285
+#: src/Admin/AiPanel.php:330
 msgid "Picking the colours…"
 msgstr ""
 
-#: src/Admin/AiPanel.php:286
+#: src/Admin/AiPanel.php:331
 msgid "Polishing the pay page…"
 msgstr ""
 
-#: src/Admin/AiPanel.php:290
+#: src/Admin/AiPanel.php:335
 msgid "Bigger buttons take a little longer…"
 msgstr ""
 
-#: src/Admin/AiPanel.php:291
+#: src/Admin/AiPanel.php:336
 msgid "Still on it, checking every detail…"
 msgstr ""
 
-#: src/Admin/AiPanel.php:292
+#: src/Admin/AiPanel.php:337
 msgid "The AI is slower than usual right now…"
 msgstr ""
 
-#: src/Admin/AiPanel.php:293
+#: src/Admin/AiPanel.php:338
 msgid "Still waiting for it. Your message is safe…"
 msgstr ""
 
 #. translators: %s: the AI model, e.g. Gemini 3.5 Flash
-#: src/Admin/AiPanel.php:296
+#: src/Admin/AiPanel.php:341
 #, php-format
 msgid "%s is overloaded. Trying again…"
 msgstr ""
 
 #. translators: %s: the AI model, e.g. Gemini 2.5 Flash
-#: src/Admin/AiPanel.php:298
+#: src/Admin/AiPanel.php:343
 #, php-format
 msgid "Switching to %s…"
 msgstr ""
 
-#: src/Admin/AiPanel.php:299
+#: src/Admin/AiPanel.php:344
 msgid "Try again"
 msgstr ""
 
-#: src/Admin/AiPanel.php:300
+#: src/Admin/AiPanel.php:345
 msgid "Expand the list of chats"
 msgstr ""
 
-#: src/Admin/AiPanel.php:301
-#: src/Admin/Buttons/AiStudioPage.php:210
+#: src/Admin/AiPanel.php:346
+#: src/Admin/Buttons/AiStudioPage.php:205
 msgid "Collapse the list of chats"
 msgstr ""
 
-#: src/Admin/AiPanel.php:302
-#: src/Admin/Buttons/AiStudioPage.php:219
+#: src/Admin/AiPanel.php:347
+#: src/Admin/Buttons/AiStudioPage.php:214
 msgid "New chat"
 msgstr ""
 
-#: src/Admin/AiPanel.php:303
-#: src/Ai/AiController.php:323
+#: src/Admin/AiPanel.php:348
+#: src/Ai/AiController.php:326
 msgid "Untitled chat"
 msgstr ""
 
-#: src/Admin/AiPanel.php:304
+#: src/Admin/AiPanel.php:349
 msgid "Your chats show up here, so you can pick one up again later."
 msgstr ""
 
-#: src/Admin/AiPanel.php:305
+#: src/Admin/AiPanel.php:350
 msgid "Rename"
 msgstr ""
 
-#: src/Admin/AiPanel.php:306
-#: src/Admin/Buttons/AiStudioPage.php:335
-#: src/Admin/Buttons/ButtonEditor.php:217
-#: src/Admin/Buttons/ButtonsPage.php:1329
+#: src/Admin/AiPanel.php:351
+#: src/Admin/Buttons/AiStudioPage.php:331
+#: src/Admin/Buttons/ButtonEditor.php:210
+#: src/Admin/Buttons/ButtonsPage.php:1339
 #: src/Admin/CouponsPage.php:316
 #: src/Admin/Entries/EntriesPage.php:324
 #: src/Admin/Entries/EntriesPage.php:691
@@ -312,45 +322,45 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: src/Admin/AiPanel.php:307
+#: src/Admin/AiPanel.php:352
 msgid "Chat name"
 msgstr ""
 
-#: src/Admin/AiPanel.php:308
+#: src/Admin/AiPanel.php:353
 msgid "Wait for the answer first."
 msgstr ""
 
-#: src/Admin/AiPanel.php:309
+#: src/Admin/AiPanel.php:354
 msgid "Chat deleted."
 msgstr ""
 
 #. translators: %d: how many days a chat is kept
-#: src/Admin/AiPanel.php:311
+#: src/Admin/AiPanel.php:356
 #, php-format
 msgid "Chats are kept for %d days."
 msgstr ""
 
-#: src/Admin/AiPanel.php:312
+#: src/Admin/AiPanel.php:357
 msgid "Chats are kept for a day."
 msgstr ""
 
-#: src/Admin/AiPanel.php:313
+#: src/Admin/AiPanel.php:358
 msgid "Went back one step."
 msgstr ""
 
-#: src/Admin/AiPanel.php:314
+#: src/Admin/AiPanel.php:359
 msgid "Check the prices"
 msgstr ""
 
-#: src/Admin/AiPanel.php:315
+#: src/Admin/AiPanel.php:360
 msgid "Price set by the AI: check it"
 msgstr ""
 
-#: src/Admin/AiPanel.php:316
+#: src/Admin/AiPanel.php:361
 msgid "That message is too long. Keep it under 2,000 characters."
 msgstr ""
 
-#: src/Admin/AiPanel.php:317
+#: src/Admin/AiPanel.php:362
 msgid "Preview updated."
 msgstr ""
 
@@ -388,153 +398,153 @@ msgstr ""
 msgid "Build a button with AI"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:186
-#: src/Admin/Buttons/AiStudioPage.php:326
-msgid "Start over"
-msgstr ""
-
-#: src/Admin/Buttons/AiStudioPage.php:195
+#: src/Admin/Buttons/AiStudioPage.php:183
 msgid "Back to Default Design"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:195
+#: src/Admin/Buttons/AiStudioPage.php:183
 msgid "Back to the editor"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:195
-#: src/Admin/Buttons/ButtonEditor.php:122
+#: src/Admin/Buttons/AiStudioPage.php:183
+#: src/Admin/Buttons/ButtonEditor.php:103
 #: src/Admin/CouponsPage.php:287
 #: src/Admin/Entries/EntriesPage.php:716
 msgid "All buttons"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:205
+#: src/Admin/Buttons/AiStudioPage.php:188
+#: src/Admin/Buttons/AiStudioPage.php:322
+msgid "Start over"
+msgstr ""
+
+#: src/Admin/Buttons/AiStudioPage.php:200
 msgid "Chat"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:207
+#: src/Admin/Buttons/AiStudioPage.php:202
 msgid "Your chats"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:209
-#: src/Admin/Buttons/AiStudioPage.php:229
+#: src/Admin/Buttons/AiStudioPage.php:204
+#: src/Admin/Buttons/AiStudioPage.php:224
 msgid "Chats"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:213
+#: src/Admin/Buttons/AiStudioPage.php:208
 msgid "Close the list of chats"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:234
+#: src/Admin/Buttons/AiStudioPage.php:229
 msgid "Ideas to start from"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:236
+#: src/Admin/Buttons/AiStudioPage.php:231
 msgid "Your message"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:237
+#: src/Admin/Buttons/AiStudioPage.php:232
 msgid "What should change?"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:237
+#: src/Admin/Buttons/AiStudioPage.php:232
 msgid "Describe your button…"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:240
+#: src/Admin/Buttons/AiStudioPage.php:235
 msgid "Send"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:245
-msgid "uses your own key. Enter sends, Shift+Enter starts a new line."
+#: src/Admin/Buttons/AiStudioPage.php:241
+msgid "Uses your own key. Enter sends, Shift+Enter starts a new line."
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:250
+#: src/Admin/Buttons/AiStudioPage.php:246
 #: src/Admin/Buttons/ButtonEditor.php:105
-#: src/Admin/Buttons/ButtonEditor.php:1064
-#: src/Admin/Buttons/ButtonsPage.php:1327
+#: src/Admin/Buttons/ButtonEditor.php:1057
+#: src/Admin/Buttons/ButtonsPage.php:1337
 #: src/Admin/DesignControls.php:782
 #: src/Admin/Entries/PaymentEmailSettings.php:136
 #: src/Admin/LookControls.php:698
 msgid "Preview"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:253
+#: src/Admin/Buttons/AiStudioPage.php:249
 msgid "Preview size"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:256
+#: src/Admin/Buttons/AiStudioPage.php:252
 msgid "Desktop"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:260
-#: src/Admin/Buttons/ButtonEditor.php:936
+#: src/Admin/Buttons/AiStudioPage.php:256
+#: src/Admin/Buttons/ButtonEditor.php:929
 #: src/Buttons/FormFields.php:96
 #: src/Checkout/CheckoutTexts.php:52
 #: src/Checkout/MergeTags.php:39
 msgid "Phone"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:268
+#: src/Admin/Buttons/AiStudioPage.php:264
 msgid "Full page"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:283
-#: src/Admin/Buttons/ButtonEditor.php:1068
+#: src/Admin/Buttons/AiStudioPage.php:279
+#: src/Admin/Buttons/ButtonEditor.php:1062
 msgid "Demo page with the pay button"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:287
+#: src/Admin/Buttons/AiStudioPage.php:283
 msgid "Your button appears here"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:288
+#: src/Admin/Buttons/AiStudioPage.php:284
 msgid "On a demo page, as visitors will see it. Click the button to try the form: everything works except paying."
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:312
-#: src/Admin/Buttons/ButtonsPage.php:685
+#: src/Admin/Buttons/AiStudioPage.php:308
+#: src/Admin/Buttons/ButtonsPage.php:695
 msgid "Undo"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:314
+#: src/Admin/Buttons/AiStudioPage.php:310
 msgid "Review and save"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:316
+#: src/Admin/Buttons/AiStudioPage.php:312
 msgid "Nothing changes on your live button until you save it in the editor."
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:316
+#: src/Admin/Buttons/AiStudioPage.php:312
 msgid "Nothing is saved until you create it in the editor. It starts switched off, so you can check it first."
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:322
+#: src/Admin/Buttons/AiStudioPage.php:318
 msgid "Start over?"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:323
+#: src/Admin/Buttons/AiStudioPage.php:319
 msgid "The chat and its changes are cleared, and you start again from the saved button."
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:323
+#: src/Admin/Buttons/AiStudioPage.php:319
 msgid "The chat and the button it built are cleared."
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:325
+#: src/Admin/Buttons/AiStudioPage.php:321
 msgid "Keep chatting"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:331
+#: src/Admin/Buttons/AiStudioPage.php:327
 msgid "Delete this chat?"
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:332
+#: src/Admin/Buttons/AiStudioPage.php:328
 msgid "is removed for good. Buttons you already saved are not touched."
 msgstr ""
 
-#: src/Admin/Buttons/AiStudioPage.php:334
-#: src/Admin/Buttons/ButtonsPage.php:1345
+#: src/Admin/Buttons/AiStudioPage.php:330
+#: src/Admin/Buttons/ButtonsPage.php:1355
 msgid "Keep it"
 msgstr ""
 
@@ -543,8 +553,8 @@ msgid "New pay button"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonEditor.php:103
-#: src/Admin/Buttons/ButtonsPage.php:711
-#: src/Admin/Buttons/ButtonsPage.php:780
+#: src/Admin/Buttons/ButtonsPage.php:721
+#: src/Admin/Buttons/ButtonsPage.php:790
 msgid "Build with AI"
 msgstr ""
 
@@ -554,12 +564,12 @@ msgid "Edit with AI"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonEditor.php:105
-#: src/Admin/Buttons/ButtonsPage.php:1327
+#: src/Admin/Buttons/ButtonsPage.php:1337
 msgid "Preview (opens in a new tab)"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonEditor.php:107
-#: src/Admin/Buttons/ButtonEditor.php:306
+#: src/Admin/Buttons/ButtonEditor.php:299
 msgid "Basics"
 msgstr ""
 
@@ -568,17 +578,17 @@ msgid "Form"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonEditor.php:109
-#: src/Admin/Buttons/ButtonEditor.php:163
+#: src/Admin/Buttons/ButtonEditor.php:156
 msgid "Design"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonEditor.php:110
-#: src/Admin/Buttons/ButtonEditor.php:800
+#: src/Admin/Buttons/ButtonEditor.php:793
 msgid "After payment"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonEditor.php:111
-#: src/Admin/Buttons/ButtonEditor.php:185
+#: src/Admin/Buttons/ButtonEditor.php:178
 #: src/Admin/Buttons/ButtonsPage.php:554
 #: src/Admin/ConfigurationPage.php:239
 #: src/Admin/ConfigurationPage.php:258
@@ -588,245 +598,245 @@ msgstr ""
 msgid "Configuration"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:142
+#: src/Admin/Buttons/ButtonEditor.php:135
 msgid "Button settings"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:165
+#: src/Admin/Buttons/ButtonEditor.php:158
 msgid "The button"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:166
+#: src/Admin/Buttons/ButtonEditor.php:159
 msgid "How it looks on your page."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:169
+#: src/Admin/Buttons/ButtonEditor.php:162
 #: src/Admin/CheckoutSettingsPage.php:288
 msgid "Checkout & pay page"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:170
+#: src/Admin/Buttons/ButtonEditor.php:163
 msgid "The form and page payers get after they click."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:187
+#: src/Admin/Buttons/ButtonEditor.php:180
 msgid "Gateway"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:188
+#: src/Admin/Buttons/ButtonEditor.php:181
 msgid "The Gateway Key, methods and hosted page."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:191
+#: src/Admin/Buttons/ButtonEditor.php:184
 #: src/Admin/CheckoutSettingsPage.php:290
 #: src/Admin/MessagesFields.php:51
 msgid "Messages"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:192
+#: src/Admin/Buttons/ButtonEditor.php:185
 msgid "What payers read after paying."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:213
+#: src/Admin/Buttons/ButtonEditor.php:206
 #: src/Admin/CheckoutSettingsPage.php:331
 #: src/Admin/ConfigurationPage.php:263
 msgid "Unsaved changes"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:215
+#: src/Admin/Buttons/ButtonEditor.php:208
 msgid "Create button"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:215
+#: src/Admin/Buttons/ButtonEditor.php:208
 msgid "Save button"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:250
+#: src/Admin/Buttons/ButtonEditor.php:243
 #: src/Admin/CheckoutSettingsPage.php:404
 msgid "The AI's changes, not saved yet"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:250
+#: src/Admin/Buttons/ButtonEditor.php:243
 msgid "Built with AI, not saved yet"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:254
+#: src/Admin/Buttons/ButtonEditor.php:247
 msgid "Look it over and save to put it live. Leave without saving and your button stays as it was."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:255
+#: src/Admin/Buttons/ButtonEditor.php:248
 msgid "Look it over, then create it. It starts switched off, so nothing is charged until you check the prices and turn on Take payments."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:258
+#: src/Admin/Buttons/ButtonEditor.php:251
 msgid "Prices the AI set"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:265
+#: src/Admin/Buttons/ButtonEditor.php:258
 #: src/Admin/CheckoutSettingsPage.php:407
 msgid "Back to the chat"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:306
+#: src/Admin/Buttons/ButtonEditor.php:299
 msgid "What the payer sees first, and the address of its pay page."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:309
+#: src/Admin/Buttons/ButtonEditor.php:302
 #: src/Admin/ConfigurationForm.php:274
 #: src/Admin/MessagesFields.php:112
 msgid "Title"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:310
+#: src/Admin/Buttons/ButtonEditor.php:303
 msgid "e.g. Consultation, Donation, Booking deposit"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:313
-#: src/Admin/Buttons/ButtonEditor.php:780
+#: src/Admin/Buttons/ButtonEditor.php:306
+#: src/Admin/Buttons/ButtonEditor.php:773
 #: src/Admin/Entries/EntriesController.php:515
 msgid "Description"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:313
-#: src/Admin/Buttons/ButtonEditor.php:480
-#: src/Admin/Buttons/ButtonEditor.php:687
-#: src/Admin/Buttons/ButtonEditor.php:780
-#: src/Admin/Buttons/ButtonEditor.php:883
-#: src/Admin/Buttons/ButtonEditor.php:1026
+#: src/Admin/Buttons/ButtonEditor.php:306
+#: src/Admin/Buttons/ButtonEditor.php:473
+#: src/Admin/Buttons/ButtonEditor.php:680
+#: src/Admin/Buttons/ButtonEditor.php:773
+#: src/Admin/Buttons/ButtonEditor.php:876
+#: src/Admin/Buttons/ButtonEditor.php:1019
 #: src/Checkout/CheckoutTexts.php:55
 msgid "(optional)"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:315
+#: src/Admin/Buttons/ButtonEditor.php:308
 msgid "Shown under the title in the checkout."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:318
-#: src/Admin/Buttons/ButtonEditor.php:1083
+#: src/Admin/Buttons/ButtonEditor.php:311
+#: src/Admin/Buttons/ButtonEditor.php:1078
 msgid "Pay link"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:321
+#: src/Admin/Buttons/ButtonEditor.php:314
 msgid "from the title"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:328
+#: src/Admin/Buttons/ButtonEditor.php:321
 msgid "Take payments"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:329
+#: src/Admin/Buttons/ButtonEditor.php:322
 msgid "When off, the button shows disabled and its pay page is not found."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:346
+#: src/Admin/Buttons/ButtonEditor.php:339
 msgid "The site's look"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:346
+#: src/Admin/Buttons/ButtonEditor.php:339
 msgid "Same as every other button, from Default Design › Checkout."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:347
+#: src/Admin/Buttons/ButtonEditor.php:340
 msgid "Its own look"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:347
+#: src/Admin/Buttons/ButtonEditor.php:340
 msgid "Colours, shape, pay page and popups just for this button."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:348
+#: src/Admin/Buttons/ButtonEditor.php:341
 #: src/Admin/DesignControls.php:105
 msgid "My own code"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:348
+#: src/Admin/Buttons/ButtonEditor.php:341
 msgid "No styles from us on the checkout and pay page. Your CSS and JavaScript do it."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:351
+#: src/Admin/Buttons/ButtonEditor.php:344
 msgid "Checkout design"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:351
+#: src/Admin/Buttons/ButtonEditor.php:344
 msgid "How this button's checkout, its pay page and the popups after paying look. Their words are in Configuration › Messages."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:354
+#: src/Admin/Buttons/ButtonEditor.php:347
 msgid "Whose look it uses"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:364
+#: src/Admin/Buttons/ButtonEditor.php:357
 msgid "Change the site's look for every button at once:"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:365
+#: src/Admin/Buttons/ButtonEditor.php:358
 msgid "Default Design › Checkout"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:372
+#: src/Admin/Buttons/ButtonEditor.php:365
 msgid "Checkout and pay page code"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:372
+#: src/Admin/Buttons/ButtonEditor.php:365
 msgid "Checked before it is saved; a mistake keeps the last good version live."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:398
+#: src/Admin/Buttons/ButtonEditor.php:391
 msgid "Button design"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:398
+#: src/Admin/Buttons/ButtonEditor.php:391
 msgid "How the button looks on your pages. A block's own colour settings still win over these."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:401
+#: src/Admin/Buttons/ButtonEditor.php:394
 msgid "Button text"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:403
+#: src/Admin/Buttons/ButtonEditor.php:396
 msgid "A fixed amount is added after it when \"Show the amount on the button\" is on."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:410
+#: src/Admin/Buttons/ButtonEditor.php:403
 msgid "Like it? Make it the default design: every button set to Default design wears it, and this one switches to it."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:411
+#: src/Admin/Buttons/ButtonEditor.php:404
 msgid "Save and make it the default"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:426
-#: src/Admin/Buttons/ButtonsPage.php:1063
-#: src/Admin/Buttons/ButtonsPage.php:1462
+#: src/Admin/Buttons/ButtonEditor.php:419
+#: src/Admin/Buttons/ButtonsPage.php:1073
+#: src/Admin/Buttons/ButtonsPage.php:1472
 msgid "Fixed"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:426
+#: src/Admin/Buttons/ButtonEditor.php:419
 msgid "Everyone pays the same."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:427
-#: src/Admin/Buttons/ButtonsPage.php:1064
-#: src/Admin/Buttons/ButtonsPage.php:1463
+#: src/Admin/Buttons/ButtonEditor.php:420
+#: src/Admin/Buttons/ButtonsPage.php:1074
+#: src/Admin/Buttons/ButtonsPage.php:1473
 msgid "Payer chooses"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:427
+#: src/Admin/Buttons/ButtonEditor.php:420
 msgid "Donations, tips, top-ups."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:428
-#: src/Admin/Buttons/ButtonsPage.php:1065
-#: src/Admin/Buttons/ButtonsPage.php:1464
+#: src/Admin/Buttons/ButtonEditor.php:421
+#: src/Admin/Buttons/ButtonsPage.php:1075
+#: src/Admin/Buttons/ButtonsPage.php:1474
 msgid "From the link"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:428
+#: src/Admin/Buttons/ButtonEditor.php:421
 msgid "Another plugin sends the total."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:431
-#: src/Admin/Buttons/ButtonEditor.php:933
+#: src/Admin/Buttons/ButtonEditor.php:424
+#: src/Admin/Buttons/ButtonEditor.php:926
 #: src/Admin/Buttons/ButtonsPage.php:343
 #: src/Admin/Entries/EntriesController.php:604
 #: src/Admin/Entries/EntriesPage.php:856
@@ -837,385 +847,385 @@ msgstr ""
 msgid "Amount"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:431
+#: src/Admin/Buttons/ButtonEditor.php:424
 msgid "In euros. A signed link can always set its own amount."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:434
+#: src/Admin/Buttons/ButtonEditor.php:427
 msgid "How the amount is set"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:446
+#: src/Admin/Buttons/ButtonEditor.php:439
 #: src/Admin/Entries/EntriesPage.php:734
 msgid "Amount (€)"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:452
+#: src/Admin/Buttons/ButtonEditor.php:445
 msgid "Show the amount on the button"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:458
+#: src/Admin/Buttons/ButtonEditor.php:451
 msgid "Smallest (€)"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:462
+#: src/Admin/Buttons/ButtonEditor.php:455
 msgid "Largest (€)"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:469
+#: src/Admin/Buttons/ButtonEditor.php:462
 msgid "Save the button first; the link for the other plugin appears here."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:471
+#: src/Admin/Buttons/ButtonEditor.php:464
 msgid "Link for the other plugin"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:473
+#: src/Admin/Buttons/ButtonEditor.php:466
 msgid "Paste it into the other plugin's \"redirect after submit\" and swap each {tag} for that plugin's own merge tag."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:474
+#: src/Admin/Buttons/ButtonEditor.php:467
 msgid "Choose the fields in Connect"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:480
+#: src/Admin/Buttons/ButtonEditor.php:473
 #: src/Checkout/CheckoutTexts.php:129
 msgid "Suggested amounts"
 msgstr ""
 
 #. translators: %d: how many suggestions are allowed
-#: src/Admin/Buttons/ButtonEditor.php:485
+#: src/Admin/Buttons/ButtonEditor.php:478
 #, php-format
 msgid "Up to %d, separated by commas. The payer taps one or types their own."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:502
-#: src/Admin/Buttons/ButtonsPage.php:1036
+#: src/Admin/Buttons/ButtonEditor.php:495
+#: src/Admin/Buttons/ButtonsPage.php:1046
 #: src/Admin/LookControls.php:277
 msgid "Off"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:503
+#: src/Admin/Buttons/ButtonEditor.php:496
 #: src/Admin/Buttons/ButtonsPage.php:286
 msgid "Optional"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:504
+#: src/Admin/Buttons/ButtonEditor.php:497
 #: src/Admin/Buttons/ButtonsPage.php:285
 msgid "Required"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:507
+#: src/Admin/Buttons/ButtonEditor.php:500
 msgid "Payer details"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:507
+#: src/Admin/Buttons/ButtonEditor.php:500
 msgid "Ask only what you need. With an email, the payer gets a receipt."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:510
+#: src/Admin/Buttons/ButtonEditor.php:503
 #: src/Admin/DesignControls.php:453
 msgid "Icon style"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:514
+#: src/Admin/Buttons/ButtonEditor.php:507
 #: src/Admin/DesignControls.php:110
 #: src/Admin/DesignControls.php:207
 #: src/Buttons/ButtonDesign.php:213
 msgid "Outline"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:515
+#: src/Admin/Buttons/ButtonEditor.php:508
 #: src/Admin/DesignControls.php:109
 #: src/Admin/DesignControls.php:208
 #: src/Admin/LookControls.php:334
 msgid "Filled"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:516
+#: src/Admin/Buttons/ButtonEditor.php:509
 #: src/Admin/DesignControls.php:209
 msgid "Duotone"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:527
+#: src/Admin/Buttons/ButtonEditor.php:520
 msgid "How the icons before the field titles are drawn, on this checkout."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:536
+#: src/Admin/Buttons/ButtonEditor.php:529
 msgid "Label for the free-text field"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:572
+#: src/Admin/Buttons/ButtonEditor.php:565
 #: src/Admin/Buttons/ButtonsPage.php:296
 msgid "Icon before the title"
 msgstr ""
 
 #. translators: %s: a field's title, e.g. Email
-#: src/Admin/Buttons/ButtonEditor.php:579
+#: src/Admin/Buttons/ButtonEditor.php:572
 #, php-format
 msgid "Icon before %s"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:585
+#: src/Admin/Buttons/ButtonEditor.php:578
 #: src/Admin/Buttons/ButtonsPage.php:297
 msgid "No icon"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:605
+#: src/Admin/Buttons/ButtonEditor.php:598
 #: src/Checkout/CheckoutTexts.php:143
 msgid "Checkout form"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:605
+#: src/Admin/Buttons/ButtonEditor.php:598
 msgid "Ask your own questions and split a long checkout into pages. Amount and Your details move like any other item."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:611
+#: src/Admin/Buttons/ButtonEditor.php:604
 msgid "First page title"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:618
+#: src/Admin/Buttons/ButtonEditor.php:611
 msgid "Add"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:624
+#: src/Admin/Buttons/ButtonEditor.php:617
 msgid "Each field's answer shows in Payments, goes out with the webhook, and has a tag like {field:company} for the description and the popups. A pay link can fill one in with f_company=…."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:640
+#: src/Admin/Buttons/ButtonEditor.php:633
 #: src/Admin/Buttons/ButtonsPage.php:246
 #: src/Admin/Buttons/ButtonsPage.php:375
 msgid "No limit"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:640
+#: src/Admin/Buttons/ButtonEditor.php:633
 msgid "Anyone can pay, as often as they like."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:641
+#: src/Admin/Buttons/ButtonEditor.php:634
 msgid "Limited spots"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:641
+#: src/Admin/Buttons/ButtonEditor.php:634
 msgid "One number for everyone."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:642
+#: src/Admin/Buttons/ButtonEditor.php:635
 #: src/Ai/ButtonSchema.php:1106
 msgid "Spots per option"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:642
+#: src/Admin/Buttons/ButtonEditor.php:635
 msgid "Spots and prices for each choice, e.g. each date."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:645
-#: src/Admin/Buttons/ButtonEditor.php:669
-#: src/Admin/Buttons/ButtonEditor.php:686
+#: src/Admin/Buttons/ButtonEditor.php:638
+#: src/Admin/Buttons/ButtonEditor.php:662
+#: src/Admin/Buttons/ButtonEditor.php:679
 #: src/Admin/Buttons/ButtonsPage.php:244
-#: src/Admin/Buttons/ButtonsPage.php:759
+#: src/Admin/Buttons/ButtonsPage.php:769
 #: src/Checkout/CheckoutTexts.php:171
 msgid "Spots"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:645
+#: src/Admin/Buttons/ButtonEditor.php:638
 msgid "Sell a fixed number of places, in total or per option, all from one button."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:648
+#: src/Admin/Buttons/ButtonEditor.php:641
 msgid "How many people can pay"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:660
+#: src/Admin/Buttons/ButtonEditor.php:653
 msgid "Split by"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:662
+#: src/Admin/Buttons/ButtonEditor.php:655
 msgid "A Dropdown, Single choice or Multiple choice field from the checkout form. The payer always has to pick, so it is required. With Multiple choice, each ticked option takes its own spot and adds its own price. Need more than one field? Add the others below."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:664
+#: src/Admin/Buttons/ButtonEditor.php:657
 msgid "Add a Dropdown, Single choice or Multiple choice field to the checkout form above, with one option per date, session or ticket type. It shows up here straight away."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:668
+#: src/Admin/Buttons/ButtonEditor.php:661
 #: src/Admin/Buttons/ButtonsPage.php:255
 #: src/Admin/Buttons/ButtonsPage.php:302
 msgid "Option"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:670
+#: src/Admin/Buttons/ButtonEditor.php:663
 #: src/Admin/Buttons/ButtonsPage.php:256
 msgid "Price (€)"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:678
+#: src/Admin/Buttons/ButtonEditor.php:671
 msgid "Other fields with spots or prices"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:679
+#: src/Admin/Buttons/ButtonEditor.php:672
 msgid "Give the options of more fields their own spots and price, e.g. accessories or extra nights. A payment takes a spot from every option it picks, and their prices add to the total."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:681
+#: src/Admin/Buttons/ButtonEditor.php:674
 msgid "Add a field"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:687
+#: src/Admin/Buttons/ButtonEditor.php:680
 msgid "Total spots"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:691
+#: src/Admin/Buttons/ButtonEditor.php:684
 msgid "Once they are all taken, the button shows Sold out."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:692
+#: src/Admin/Buttons/ButtonEditor.php:685
 msgid "A cap across every option, e.g. the size of the venue. Leave it empty to just add the options up."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:700
+#: src/Admin/Buttons/ButtonEditor.php:693
 msgid "Payer picks how many"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:701
+#: src/Admin/Buttons/ButtonEditor.php:694
 msgid "Each one takes a spot, and a fixed amount is charged for each."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:705
+#: src/Admin/Buttons/ButtonEditor.php:698
 msgid "Most in one payment"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:714
+#: src/Admin/Buttons/ButtonEditor.php:707
 msgid "Say when few are left"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:715
+#: src/Admin/Buttons/ButtonEditor.php:708
 msgid "The checkout shows “Only 4 spots left”. Sold-out options always show."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:719
+#: src/Admin/Buttons/ButtonEditor.php:712
 msgid "From this many left"
 msgstr ""
 
 #. translators: %d: how many days a payment link stays open
-#: src/Admin/Buttons/ButtonEditor.php:725
+#: src/Admin/Buttons/ButtonEditor.php:718
 #, php-format
 msgid "A spot is taken as soon as the payer goes to ifthenpay. If they never pay, it opens again when their link expires, after %d day (set under Configuration › Gateway)."
 msgid_plural "A spot is taken as soon as the payer goes to ifthenpay. If they never pay, it opens again when their link expires, after %d days (set under Configuration › Gateway)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Buttons/ButtonEditor.php:745
-#: src/Admin/Buttons/ButtonEditor.php:758
+#: src/Admin/Buttons/ButtonEditor.php:738
+#: src/Admin/Buttons/ButtonEditor.php:751
 msgid "Gateway Key"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:745
+#: src/Admin/Buttons/ButtonEditor.php:738
 msgid "The Gateway Key this button's payments are created under. Each Gateway Key has its own payment methods."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:750
+#: src/Admin/Buttons/ButtonEditor.php:743
 msgid "Connect your ifthenpay account first: its Backoffice Key unlocks the Gateway Keys."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:751
+#: src/Admin/Buttons/ButtonEditor.php:744
 msgid "Open Configuration › Backoffice"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:767
+#: src/Admin/Buttons/ButtonEditor.php:760
 #: src/Checkout/CheckoutTexts.php:130
 msgid "Payment methods"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:767
+#: src/Admin/Buttons/ButtonEditor.php:760
 msgid "Choose which methods this button offers, and star the one the hosted payment page opens on."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:777
+#: src/Admin/Buttons/ButtonEditor.php:770
 msgid "Hosted payment page"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:777
+#: src/Admin/Buttons/ButtonEditor.php:770
 msgid "What the payer reads on the ifthenpay page, and how long an unpaid link stays open."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:782
+#: src/Admin/Buttons/ButtonEditor.php:775
 msgid "Shown on the ifthenpay page while paying. Tags fill in each payment's details, e.g. \"{button} · {payment_id}\". Empty shows the button's title."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:786
+#: src/Admin/Buttons/ButtonEditor.php:779
 msgid "Expiry days"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:788
+#: src/Admin/Buttons/ButtonEditor.php:781
 msgid "After this many days an unpaid payment is marked Expired, and any spot it held opens again. Empty uses 3 days."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:800
+#: src/Admin/Buttons/ButtonEditor.php:793
 msgid "Failed, cancelled and pending outcomes always show the popup set in Configuration › Messages."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:803
+#: src/Admin/Buttons/ButtonEditor.php:796
 msgid "When paid"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:805
+#: src/Admin/Buttons/ButtonEditor.php:798
 msgid "Use the Default Design setting"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:806
+#: src/Admin/Buttons/ButtonEditor.php:799
 msgid "Show the thank-you popup"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:807
+#: src/Admin/Buttons/ButtonEditor.php:800
 msgid "Go to a page on this site"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:808
+#: src/Admin/Buttons/ButtonEditor.php:801
 msgid "Go to an address"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:810
+#: src/Admin/Buttons/ButtonEditor.php:803
 msgid "Edit the popup messages in Configuration"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:813
+#: src/Admin/Buttons/ButtonEditor.php:806
 #: src/Admin/MessagesFields.php:90
 msgid "Page"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:821
+#: src/Admin/Buttons/ButtonEditor.php:814
 #: src/Admin/MessagesFields.php:98
 msgid "Choose a page…"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:828
-#: src/Admin/Buttons/ButtonEditor.php:859
+#: src/Admin/Buttons/ButtonEditor.php:821
+#: src/Admin/Buttons/ButtonEditor.php:852
 #: src/Admin/MessagesFields.php:105
 msgid "Address"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:846
+#: src/Admin/Buttons/ButtonEditor.php:839
 msgid "Send to your invoicing app"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:846
+#: src/Admin/Buttons/ButtonEditor.php:839
 msgid "The moment a payment is paid, its details go straight to InvoiceXpress, Moloni, Vendus, TOConline or any app with an API, so nobody copies them by hand."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:852
+#: src/Admin/Buttons/ButtonEditor.php:845
 msgid "Send each paid payment"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:853
+#: src/Admin/Buttons/ButtonEditor.php:846
 msgid "Only paid ones. If the app is down, I try again after 5 minutes, 30 minutes and 3 hours."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:861
+#: src/Admin/Buttons/ButtonEditor.php:854
 msgid "Where the app's API creates an invoice or invoice-receipt; its API docs give it. Some apps take the API key in the address, others in a header."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:866
+#: src/Admin/Buttons/ButtonEditor.php:859
 #: src/Admin/Entries/EntriesController.php:519
 #: src/Admin/Entries/EntriesController.php:603
 #: src/Admin/Entries/EntriesPage.php:724
@@ -1228,61 +1238,61 @@ msgstr ""
 msgid "Method"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:874
+#: src/Admin/Buttons/ButtonEditor.php:867
 msgid "Body"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:876
+#: src/Admin/Buttons/ButtonEditor.php:869
 #: src/Admin/Entries/EntriesPage.php:1008
 msgid "JSON"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:877
+#: src/Admin/Buttons/ButtonEditor.php:870
 msgid "Form fields (name=value)"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:883
+#: src/Admin/Buttons/ButtonEditor.php:876
 msgid "Headers"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:885
+#: src/Admin/Buttons/ButtonEditor.php:878
 msgid "One per line, as Name: value. The content type follows the body you picked."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:889
+#: src/Admin/Buttons/ButtonEditor.php:882
 msgid "What to send"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:891
+#: src/Admin/Buttons/ButtonEditor.php:884
 msgid "Shape it the way the app's API asks. Tags fill in each payment: put text tags inside quotes (\"{name}\"); {amount_raw}, {unit_price} and {quantity} are plain numbers. For form fields, write one name=value per line."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:896
-#: src/Admin/Buttons/ButtonEditor.php:1029
+#: src/Admin/Buttons/ButtonEditor.php:889
+#: src/Admin/Buttons/ButtonEditor.php:1022
 msgid "Send a test"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:897
+#: src/Admin/Buttons/ButtonEditor.php:890
 msgid "Save the button first to send a test."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:897
+#: src/Admin/Buttons/ButtonEditor.php:890
 msgid "Sends what's above, saved or not, with this button's latest paid payment (or a made-up one). It may create a real invoice, so use the app's test mode if it has one."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:903
+#: src/Admin/Buttons/ButtonEditor.php:896
 msgid "Last sent"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:909
+#: src/Admin/Buttons/ButtonEditor.php:902
 msgid "Not sent"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:920
+#: src/Admin/Buttons/ButtonEditor.php:913
 msgid "Prefer Zapier, Make or n8n? The webhook in the Connect tab sends every payment to them as it is. Both can be on."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:934
+#: src/Admin/Buttons/ButtonEditor.php:927
 #: src/Admin/Entries/EntriesPage.php:878
 #: src/Admin/Entries/SingleEntryView.php:150
 #: src/Checkout/CheckoutTexts.php:50
@@ -1290,7 +1300,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:935
+#: src/Admin/Buttons/ButtonEditor.php:928
 #: src/Admin/Entries/EntriesPage.php:882
 #: src/Admin/Entries/SingleEntryView.php:152
 #: src/Buttons/FormFields.php:95
@@ -1299,18 +1309,18 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:937
+#: src/Admin/Buttons/ButtonEditor.php:930
 #: src/Checkout/MergeTags.php:40
 msgid "Tax number"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:938
+#: src/Admin/Buttons/ButtonEditor.php:931
 #: src/Checkout/CheckoutTexts.php:54
 #: src/Checkout/MergeTags.php:41
 msgid "Note"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:939
+#: src/Admin/Buttons/ButtonEditor.php:932
 #: src/Admin/Entries/EntriesController.php:514
 #: src/Admin/Entries/EntriesController.php:598
 #: src/Admin/Entries/EntriesPage.php:575
@@ -1324,111 +1334,111 @@ msgstr ""
 msgid "Reference"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:984
+#: src/Admin/Buttons/ButtonEditor.php:977
 msgid "Connect another plugin"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:984
+#: src/Admin/Buttons/ButtonEditor.php:977
 msgid "For a form or booking plugin ifthenpay has no integration with: it sends the payer here after submit, and hears back when they pay."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:987
+#: src/Admin/Buttons/ButtonEditor.php:980
 msgid "In the other plugin, set \"redirect after submit\" to the link below."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:988
+#: src/Admin/Buttons/ButtonEditor.php:981
 msgid "Swap each {tag} for that plugin's own merge tag for the field. Leave out any you don't need."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:989
+#: src/Admin/Buttons/ButtonEditor.php:982
 msgid "The reference comes back in Payments, the receipt and the webhook, so you can match the payment to its entry."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:993
+#: src/Admin/Buttons/ButtonEditor.php:986
 msgid "Save the button first; its link builder appears here."
 msgstr ""
 
 #. translators: %s: a field, e.g. "Email"
-#: src/Admin/Buttons/ButtonEditor.php:1006
+#: src/Admin/Buttons/ButtonEditor.php:999
 #, php-format
 msgid "Merge tag for %s"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1012
+#: src/Admin/Buttons/ButtonEditor.php:1005
 msgid "Redirect link"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1013
+#: src/Admin/Buttons/ButtonEditor.php:1006
 msgid "This button's amount is fixed, so the amount in the link is ignored. Switch Amount to \"From the link\" to take the form's total."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1020
+#: src/Admin/Buttons/ButtonEditor.php:1013
 msgid "Go straight to ifthenpay"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1021
+#: src/Admin/Buttons/ButtonEditor.php:1014
 msgid "When the link already fills in everything required, the payer skips the form."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1026
+#: src/Admin/Buttons/ButtonEditor.php:1019
 msgid "Webhook"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1031
+#: src/Admin/Buttons/ButtonEditor.php:1024
 msgid "We POST a JSON event here when a payment is paid, fails or is cancelled. Zapier, Make and n8n take it as it is."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1036
+#: src/Admin/Buttons/ButtonEditor.php:1029
 msgid "Verify the webhook signature"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1037
+#: src/Admin/Buttons/ButtonEditor.php:1030
 msgid "Each request carries X-Iftp-Signature: t={timestamp},v1={signature}. The signature is the HMAC-SHA256 of \"{timestamp}.{body}\" with this secret."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1038
+#: src/Admin/Buttons/ButtonEditor.php:1031
 msgid "Signing secret"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1041
+#: src/Admin/Buttons/ButtonEditor.php:1034
 msgid "Make a new secret when I save (the old one stops working)"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1045
+#: src/Admin/Buttons/ButtonEditor.php:1038
 msgid "For developers: signed links"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1046
+#: src/Admin/Buttons/ButtonEditor.php:1039
 msgid "A signed link locks its amount and reference, so nobody can edit them in the address bar. Build one in PHP:"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1065
+#: src/Admin/Buttons/ButtonEditor.php:1058
 msgid "Open the preview in a new tab"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1065
+#: src/Admin/Buttons/ButtonEditor.php:1058
 msgid "Open in a new tab"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1067
+#: src/Admin/Buttons/ButtonEditor.php:1060
 msgid "Click the button to try the checkout too. A payment made here is a test, marked TEST- in your entries."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1081
+#: src/Admin/Buttons/ButtonEditor.php:1076
 msgid "Place it"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1082
+#: src/Admin/Buttons/ButtonEditor.php:1077
 msgid "Shortcode"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1085
-#: src/Admin/Buttons/ButtonsPage.php:1326
-#: src/Admin/Buttons/ButtonsPage.php:1351
+#: src/Admin/Buttons/ButtonEditor.php:1080
+#: src/Admin/Buttons/ButtonsPage.php:1336
+#: src/Admin/Buttons/ButtonsPage.php:1361
 msgid "QR code for the pay link"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonEditor.php:1087
+#: src/Admin/Buttons/ButtonEditor.php:1082
 msgid "In the block editor, add the \"ifthenpay Pay Button\" block and pick this button."
 msgstr ""
 
@@ -1497,8 +1507,8 @@ msgstr ""
 #: src/Admin/ConfigurationForm.php:107
 #: src/Admin/CouponsPage.php:118
 #: src/Admin/CouponsPage.php:168
-#: src/Ai/AiController.php:237
-#: src/Ai/AiController.php:260
+#: src/Ai/AiController.php:240
+#: src/Ai/AiController.php:263
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
@@ -1647,12 +1657,12 @@ msgid "Button turned off. It shows disabled and its pay page is gone."
 msgstr ""
 
 #: src/Admin/Buttons/ButtonsPage.php:272
-#: src/Admin/Buttons/ButtonsPage.php:1252
+#: src/Admin/Buttons/ButtonsPage.php:1262
 msgid "Active"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonsPage.php:273
-#: src/Admin/Buttons/ButtonsPage.php:1252
+#: src/Admin/Buttons/ButtonsPage.php:1262
 msgid "Inactive"
 msgstr ""
 
@@ -1770,7 +1780,7 @@ msgid "Portrait"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonsPage.php:311
-#: src/Admin/Buttons/ButtonsPage.php:1110
+#: src/Admin/Buttons/ButtonsPage.php:1120
 msgid "Layout"
 msgstr ""
 
@@ -2092,7 +2102,7 @@ msgid "Default Design"
 msgstr ""
 
 #: src/Admin/Buttons/ButtonsPage.php:598
-#: src/Admin/Buttons/ButtonsPage.php:715
+#: src/Admin/Buttons/ButtonsPage.php:725
 #: src/Admin/Entries/EntriesPage.php:473
 #: src/Admin/Menu.php:110
 #: src/Admin/Menu.php:120
@@ -2105,40 +2115,40 @@ msgstr ""
 msgid "ifthenpay, back to Pay buttons"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:644
+#: src/Admin/Buttons/ButtonsPage.php:654
 msgid "Button saved."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:645
+#: src/Admin/Buttons/ButtonsPage.php:655
 msgid "Button saved, and its design is now the default for every button set to Default design."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:646
+#: src/Admin/Buttons/ButtonsPage.php:656
 msgid "Here is your starter button. Change anything, then turn it on and save."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:647
+#: src/Admin/Buttons/ButtonsPage.php:657
 msgid "Button created. Place it with the block, the shortcode or its link."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:648
+#: src/Admin/Buttons/ButtonsPage.php:658
 msgid "Button copied. The copy is off until you turn it on."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:649
+#: src/Admin/Buttons/ButtonsPage.php:659
 msgid "Button moved to the trash. Its payments are still in Payments."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:650
+#: src/Admin/Buttons/ButtonsPage.php:660
 msgid "Button restored."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:651
+#: src/Admin/Buttons/ButtonsPage.php:661
 msgid "That did not work. Please try again."
 msgstr ""
 
 #. translators: %s: how many buttons
-#: src/Admin/Buttons/ButtonsPage.php:661
+#: src/Admin/Buttons/ButtonsPage.php:671
 #, php-format
 msgid "%s button turned on."
 msgid_plural "%s buttons turned on."
@@ -2146,7 +2156,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: how many buttons
-#: src/Admin/Buttons/ButtonsPage.php:663
+#: src/Admin/Buttons/ButtonsPage.php:673
 #, php-format
 msgid "%s button turned off."
 msgid_plural "%s buttons turned off."
@@ -2154,7 +2164,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: how many buttons
-#: src/Admin/Buttons/ButtonsPage.php:665
+#: src/Admin/Buttons/ButtonsPage.php:675
 #, php-format
 msgid "%s button copied. The copy is off until you turn it on."
 msgid_plural "%s buttons copied. The copies are off until you turn them on."
@@ -2162,84 +2172,84 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: how many buttons
-#: src/Admin/Buttons/ButtonsPage.php:667
+#: src/Admin/Buttons/ButtonsPage.php:677
 #, php-format
 msgid "%s button moved to the trash. Its payments are still in Payments."
 msgid_plural "%s buttons moved to the trash. Their payments are still in Payments."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Buttons/ButtonsPage.php:711
-#: src/Admin/Buttons/ButtonsPage.php:774
-#: src/Ai/AiController.php:343
+#: src/Admin/Buttons/ButtonsPage.php:721
+#: src/Admin/Buttons/ButtonsPage.php:784
+#: src/Ai/AiController.php:346
 msgid "New button"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:712
+#: src/Admin/Buttons/ButtonsPage.php:722
 msgid "Help: start from a template"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:721
+#: src/Admin/Buttons/ButtonsPage.php:731
 msgid "Connect your ifthenpay account first"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:722
+#: src/Admin/Buttons/ButtonsPage.php:732
 msgid "Buttons take payments through your ifthenpay Gateway Key. Connect it once, pick the payment methods, and come back here."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:723
+#: src/Admin/Buttons/ButtonsPage.php:733
 msgid "Connect ifthenpay"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:732
+#: src/Admin/Buttons/ButtonsPage.php:742
 #: src/Buttons/Templates.php:89
 #: src/Checkout/CheckoutTexts.php:39
 #: src/Mail/PaymentReminderEmail.php:116
 msgid "Pay now"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:735
+#: src/Admin/Buttons/ButtonsPage.php:745
 msgid "Make your first pay button"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:736
+#: src/Admin/Buttons/ButtonsPage.php:746
 msgid "Set an amount (or let the payer choose), pick what to ask for and how it looks, and you get three ways to use it:"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:738
+#: src/Admin/Buttons/ButtonsPage.php:748
 msgid "A block or shortcode"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:738
+#: src/Admin/Buttons/ButtonsPage.php:748
 msgid "on any page or post."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:739
+#: src/Admin/Buttons/ButtonsPage.php:749
 msgid "A pay link"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:739
+#: src/Admin/Buttons/ButtonsPage.php:749
 msgid "for email, social posts or a QR code."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:740
+#: src/Admin/Buttons/ButtonsPage.php:750
 msgid "A link for other plugins"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:740
+#: src/Admin/Buttons/ButtonsPage.php:750
 msgid "so a form ifthenpay has no integration with can send its payer here."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:743
+#: src/Admin/Buttons/ButtonsPage.php:753
 msgid "Create a button"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:744
-#: src/Admin/Buttons/ButtonsPage.php:882
+#: src/Admin/Buttons/ButtonsPage.php:754
+#: src/Admin/Buttons/ButtonsPage.php:892
 msgid "Or describe it to the AI"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:753
+#: src/Admin/Buttons/ButtonsPage.php:763
 #: src/Admin/CheckoutSettingsPage.php:289
 #: src/Admin/Entries/EntriesPage.php:714
 #: src/Admin/Entries/EntriesPage.php:1594
@@ -2249,14 +2259,14 @@ msgstr ""
 msgid "Button"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:755
-#: src/Admin/Buttons/ButtonsPage.php:906
-#: src/Admin/Buttons/ButtonsPage.php:1266
+#: src/Admin/Buttons/ButtonsPage.php:765
+#: src/Admin/Buttons/ButtonsPage.php:916
+#: src/Admin/Buttons/ButtonsPage.php:1276
 msgid "Collected"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:756
-#: src/Admin/Buttons/ButtonsPage.php:1270
+#: src/Admin/Buttons/ButtonsPage.php:766
+#: src/Admin/Buttons/ButtonsPage.php:1280
 #: src/Admin/Entries/EntryPresenter.php:71
 #: src/Admin/LookControls.php:169
 #: src/Admin/LookControls.php:679
@@ -2265,87 +2275,87 @@ msgstr ""
 msgid "Paid"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:757
-#: src/Admin/Buttons/ButtonsPage.php:1274
+#: src/Admin/Buttons/ButtonsPage.php:767
+#: src/Admin/Buttons/ButtonsPage.php:1284
 msgid "Didn't pay"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:760
-#: src/Admin/Buttons/ButtonsPage.php:1035
+#: src/Admin/Buttons/ButtonsPage.php:770
+#: src/Admin/Buttons/ButtonsPage.php:1045
 #: src/Admin/CouponsPage.php:248
 #: src/Admin/CouponsPage.php:401
 msgid "On"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:775
+#: src/Admin/Buttons/ButtonsPage.php:785
 msgid "Set an amount, pick a look, place it anywhere."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:777
+#: src/Admin/Buttons/ButtonsPage.php:787
 msgid "or"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:781
+#: src/Admin/Buttons/ButtonsPage.php:791
 msgid "Describe it in a sentence; watch the form and the look appear."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:785
+#: src/Admin/Buttons/ButtonsPage.php:795
 msgid "Pages"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:786
+#: src/Admin/Buttons/ButtonsPage.php:796
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page, 2: number of pages
-#: src/Admin/Buttons/ButtonsPage.php:787
+#: src/Admin/Buttons/ButtonsPage.php:797
 #, php-format
 msgctxt "pager"
 msgid "Page %1$s of %2$s"
 msgstr ""
 
 #. translators: 1: current page, 2: number of pages
-#: src/Admin/Buttons/ButtonsPage.php:788
+#: src/Admin/Buttons/ButtonsPage.php:798
 #: src/Admin/Buttons/Tour.php:87
 #: src/Checkout/CheckoutTexts.php:58
 msgid "Next"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:790
+#: src/Admin/Buttons/ButtonsPage.php:800
 msgid "No buttons match."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:809
+#: src/Admin/Buttons/ButtonsPage.php:819
 msgid "Welcome! Create your first button"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:810
+#: src/Admin/Buttons/ButtonsPage.php:820
 msgid "Start from one of these and change anything you like in the editor. Nothing goes live until you turn it on."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:814
+#: src/Admin/Buttons/ButtonsPage.php:824
 #: src/Admin/Buttons/Tour.php:89
 msgid "Skip"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:826
+#: src/Admin/Buttons/ButtonsPage.php:836
 msgid "Need a hand?"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:829
+#: src/Admin/Buttons/ButtonsPage.php:839
 msgid "Take the tour again"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:829
+#: src/Admin/Buttons/ButtonsPage.php:839
 msgid "A quick walk through this screen, step by step."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:831
+#: src/Admin/Buttons/ButtonsPage.php:841
 msgid "Or start from a template and change anything you like in the editor. It starts turned off, so nothing goes live until you turn it on."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:835
-#: src/Admin/Buttons/ButtonsPage.php:1356
+#: src/Admin/Buttons/ButtonsPage.php:845
+#: src/Admin/Buttons/ButtonsPage.php:1366
 #: src/Admin/Buttons/DemoPage.php:271
 #: src/Admin/Entries/EntriesPage.php:848
 #: src/Admin/Toast.php:78
@@ -2353,422 +2363,422 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:846
+#: src/Admin/Buttons/ButtonsPage.php:856
 #: src/Buttons/Templates.php:45
 msgid "Donation"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:846
+#: src/Admin/Buttons/ButtonsPage.php:856
 msgid "The payer picks the amount, with quick suggestions."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:847
+#: src/Admin/Buttons/ButtonsPage.php:857
 #: src/Buttons/Templates.php:62
 msgid "Event ticket"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:847
+#: src/Admin/Buttons/ButtonsPage.php:857
 msgid "A fixed price, a quantity and a limited number of spots."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:848
+#: src/Admin/Buttons/ButtonsPage.php:858
 #: src/Buttons/Templates.php:85
 msgid "Fixed price"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:848
+#: src/Admin/Buttons/ButtonsPage.php:858
 msgid "One product or service at one price."
 msgstr ""
 
 #. translators: %s: how many payments were paid
-#: src/Admin/Buttons/ButtonsPage.php:909
+#: src/Admin/Buttons/ButtonsPage.php:919
 #, php-format
 msgid "from %s paid payment"
 msgid_plural "from %s paid payments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Buttons/ButtonsPage.php:917
+#: src/Admin/Buttons/ButtonsPage.php:927
 msgid "Conversion (paid ÷ opened)"
 msgstr ""
 
 #. translators: 1: paid payments, 2: how many times a checkout was opened
-#: src/Admin/Buttons/ButtonsPage.php:921
+#: src/Admin/Buttons/ButtonsPage.php:931
 #, php-format
 msgid "%1$s of %2$s checkout opened"
 msgid_plural "%1$s of %2$s checkouts opened"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Buttons/ButtonsPage.php:922
-#: src/Admin/Buttons/ButtonsPage.php:935
+#: src/Admin/Buttons/ButtonsPage.php:932
+#: src/Admin/Buttons/ButtonsPage.php:945
 msgid "counts from the next checkout opened"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:930
+#: src/Admin/Buttons/ButtonsPage.php:940
 msgid "Abandoned checkouts"
 msgstr ""
 
 #. translators: %s: a percentage, e.g. 20%
-#: src/Admin/Buttons/ButtonsPage.php:934
+#: src/Admin/Buttons/ButtonsPage.php:944
 #, php-format
 msgid "%s of checkouts opened"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:943
+#: src/Admin/Buttons/ButtonsPage.php:953
 #: src/Reports/Insights.php:334
 msgid "Average payment"
 msgstr ""
 
 #. translators: %s: how many payments were paid
-#: src/Admin/Buttons/ButtonsPage.php:946
+#: src/Admin/Buttons/ButtonsPage.php:956
 #, php-format
 msgid "across %s paid payment"
 msgid_plural "across %s paid payments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Buttons/ButtonsPage.php:962
+#: src/Admin/Buttons/ButtonsPage.php:972
 msgid "Last 30 days against the 30 before"
 msgstr ""
 
 #. translators: 1: ▲ or ▼, 2: a percentage change, e.g. 12%
-#: src/Admin/Buttons/ButtonsPage.php:965
+#: src/Admin/Buttons/ButtonsPage.php:975
 #, php-format
 msgid "%1$s %2$s"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:968
+#: src/Admin/Buttons/ButtonsPage.php:978
 msgid "last 30 days"
 msgstr ""
 
 #. translators: %s: a whole number
 #. translators: %s: a percentage number
-#: src/Admin/Buttons/ButtonsPage.php:1020
+#: src/Admin/Buttons/ButtonsPage.php:1030
 #: src/Admin/Entries/EntryPresenter.php:271
 #, php-format
 msgid "%s%%"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1034
+#: src/Admin/Buttons/ButtonsPage.php:1044
 #: src/Admin/Entries/EntryPresenter.php:76
 msgid "All"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1037
-#: src/Admin/Buttons/ButtonsPage.php:1231
-#: src/Admin/Buttons/ButtonsPage.php:1246
+#: src/Admin/Buttons/ButtonsPage.php:1047
+#: src/Admin/Buttons/ButtonsPage.php:1241
+#: src/Admin/Buttons/ButtonsPage.php:1256
 #: src/Checkout/CheckoutTexts.php:67
 msgid "Sold out"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1040
+#: src/Admin/Buttons/ButtonsPage.php:1050
 msgid "Newest"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1041
+#: src/Admin/Buttons/ButtonsPage.php:1051
 msgid "Recently edited"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1042
+#: src/Admin/Buttons/ButtonsPage.php:1052
 msgid "Oldest"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1043
+#: src/Admin/Buttons/ButtonsPage.php:1053
 msgid "Most collected"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1044
+#: src/Admin/Buttons/ButtonsPage.php:1054
 msgid "Most paid"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1045
+#: src/Admin/Buttons/ButtonsPage.php:1055
 msgid "Name (A–Z)"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1049
+#: src/Admin/Buttons/ButtonsPage.php:1059
 msgid "Grid view"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1050
+#: src/Admin/Buttons/ButtonsPage.php:1060
 msgid "List view"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1055
-#: src/Admin/Buttons/ButtonsPage.php:1057
+#: src/Admin/Buttons/ButtonsPage.php:1065
+#: src/Admin/Buttons/ButtonsPage.php:1067
 msgid "Search buttons"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1060
+#: src/Admin/Buttons/ButtonsPage.php:1070
 msgid "Amount type"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1062
+#: src/Admin/Buttons/ButtonsPage.php:1072
 msgid "All types"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1069
+#: src/Admin/Buttons/ButtonsPage.php:1079
 msgid "Look"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1071
+#: src/Admin/Buttons/ButtonsPage.php:1081
 msgid "All looks"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1072
-#: src/Admin/Buttons/ButtonsPage.php:1187
+#: src/Admin/Buttons/ButtonsPage.php:1082
+#: src/Admin/Buttons/ButtonsPage.php:1197
 #: src/Admin/CheckoutSettingsPage.php:326
 #: src/Admin/DesignControls.php:101
-#: src/Ai/AiController.php:347
+#: src/Ai/AiController.php:350
 #: src/Ai/Studio.php:118
 msgid "Default design"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1073
-#: src/Admin/Buttons/ButtonsPage.php:1188
+#: src/Admin/Buttons/ButtonsPage.php:1083
+#: src/Admin/Buttons/ButtonsPage.php:1198
 msgid "Theme look"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1074
-#: src/Admin/Buttons/ButtonsPage.php:1189
+#: src/Admin/Buttons/ButtonsPage.php:1084
+#: src/Admin/Buttons/ButtonsPage.php:1199
 msgid "Custom look"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1075
-#: src/Admin/Buttons/ButtonsPage.php:1190
+#: src/Admin/Buttons/ButtonsPage.php:1085
+#: src/Admin/Buttons/ButtonsPage.php:1200
 #: src/Admin/DesignControls.php:511
 msgid "Advanced design"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1076
-#: src/Admin/Buttons/ButtonsPage.php:1191
+#: src/Admin/Buttons/ButtonsPage.php:1086
+#: src/Admin/Buttons/ButtonsPage.php:1201
 msgid "Drawn in code"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1077
-#: src/Admin/Buttons/ButtonsPage.php:1194
+#: src/Admin/Buttons/ButtonsPage.php:1087
+#: src/Admin/Buttons/ButtonsPage.php:1204
 msgid "Custom checkout look"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1078
-#: src/Admin/Buttons/ButtonsPage.php:1195
+#: src/Admin/Buttons/ButtonsPage.php:1088
+#: src/Admin/Buttons/ButtonsPage.php:1205
 msgid "Drawn checkout page"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1082
+#: src/Admin/Buttons/ButtonsPage.php:1092
 msgid "Sort by"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1091
+#: src/Admin/Buttons/ButtonsPage.php:1101
 msgid "Cards per page"
 msgstr ""
 
 #. translators: %s: number of cards on a page
-#: src/Admin/Buttons/ButtonsPage.php:1094
+#: src/Admin/Buttons/ButtonsPage.php:1104
 #, php-format
 msgid "%s per page"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1096
+#: src/Admin/Buttons/ButtonsPage.php:1106
 #: src/Admin/DesignControls.php:103
 msgid "Custom"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1099
+#: src/Admin/Buttons/ButtonsPage.php:1109
 msgid "Custom cards per page"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1101
+#: src/Admin/Buttons/ButtonsPage.php:1111
 #: src/Admin/LookControls.php:702
 #: src/Admin/LookControls.php:939
 msgid "Show"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1109
+#: src/Admin/Buttons/ButtonsPage.php:1119
 msgid "Select"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1124
+#: src/Admin/Buttons/ButtonsPage.php:1134
 msgid "Batch actions"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1126
+#: src/Admin/Buttons/ButtonsPage.php:1136
 msgid "Select all shown"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1127
+#: src/Admin/Buttons/ButtonsPage.php:1137
 #: src/Frontend/ButtonRenderer.php:1220
 msgid "Clear"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1130
-#: src/Admin/Buttons/ButtonsPage.php:1132
+#: src/Admin/Buttons/ButtonsPage.php:1140
+#: src/Admin/Buttons/ButtonsPage.php:1142
 msgid "Batch action"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1133
+#: src/Admin/Buttons/ButtonsPage.php:1143
 msgid "Turn on"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1134
+#: src/Admin/Buttons/ButtonsPage.php:1144
 msgid "Turn off"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1135
-#: src/Admin/Buttons/ButtonsPage.php:1328
+#: src/Admin/Buttons/ButtonsPage.php:1145
+#: src/Admin/Buttons/ButtonsPage.php:1338
 msgid "Duplicate"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1136
-#: src/Admin/Buttons/ButtonsPage.php:1147
-#: src/Admin/Buttons/ButtonsPage.php:1346
+#: src/Admin/Buttons/ButtonsPage.php:1146
+#: src/Admin/Buttons/ButtonsPage.php:1157
+#: src/Admin/Buttons/ButtonsPage.php:1356
 msgid "Move to trash"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1139
+#: src/Admin/Buttons/ButtonsPage.php:1149
 #: src/Admin/Entries/EntriesPage.php:693
 #: src/Checkout/CheckoutTexts.php:117
 msgid "Apply"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1140
+#: src/Admin/Buttons/ButtonsPage.php:1150
 #: src/Admin/Buttons/Tour.php:291
 #: src/Admin/Entries/EntriesPage.php:937
 msgid "Done"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1144
+#: src/Admin/Buttons/ButtonsPage.php:1154
 msgid "Their payments stay in Payments, but every block, shortcode and link that uses them stops working. They go to the trash."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1146
+#: src/Admin/Buttons/ButtonsPage.php:1156
 msgid "Keep them"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1233
-#: src/Admin/Buttons/ButtonsPage.php:1248
+#: src/Admin/Buttons/ButtonsPage.php:1243
+#: src/Admin/Buttons/ButtonsPage.php:1258
 msgid "Almost full"
 msgstr ""
 
 #. translators: %s: the button's title
-#: src/Admin/Buttons/ButtonsPage.php:1257
+#: src/Admin/Buttons/ButtonsPage.php:1267
 #, php-format
 msgid "Take payments with %s"
 msgstr ""
 
 #. translators: 1: a date, e.g. 23 Oct, 2: checkouts opened, 3: of those, how many were paid
-#: src/Admin/Buttons/ButtonsPage.php:1280
+#: src/Admin/Buttons/ButtonsPage.php:1290
 #, php-format
 msgid "Since %1$s: %2$s checkout opened, %3$s paid."
 msgid_plural "Since %1$s: %2$s checkouts opened, %3$s paid."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1281
+#: src/Admin/Buttons/ButtonsPage.php:1291
 msgid "Nobody has opened its checkout since this started counting."
 msgstr ""
 
 #. translators: %s: how many opens it takes, e.g. 10
-#: src/Admin/Buttons/ButtonsPage.php:1285
+#: src/Admin/Buttons/ButtonsPage.php:1295
 #, php-format
 msgid "The rate shows from %s opens."
 msgstr ""
 
 #. translators: %s: a date, e.g. 23 Oct
-#: src/Admin/Buttons/ButtonsPage.php:1293
+#: src/Admin/Buttons/ButtonsPage.php:1303
 #, php-format
 msgid "since %s"
 msgstr ""
 
 #. translators: %s: a percentage, e.g. 80%
-#: src/Admin/Buttons/ButtonsPage.php:1305
+#: src/Admin/Buttons/ButtonsPage.php:1315
 #, php-format
 msgid "%s of spots taken"
 msgstr ""
 
 #. translators: 1: spots taken, paid or waiting for payment, 2: how many there are
 #. translators: 1: current step, 2: number of steps
-#: src/Admin/Buttons/ButtonsPage.php:1311
+#: src/Admin/Buttons/ButtonsPage.php:1321
 #: src/Admin/Buttons/Tour.php:92
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1321
+#: src/Admin/Buttons/ButtonsPage.php:1331
 #: src/Admin/CouponsPage.php:314
 msgid "Edit"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1322
+#: src/Admin/Buttons/ButtonsPage.php:1332
 msgid "Activate button"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1324
+#: src/Admin/Buttons/ButtonsPage.php:1334
 msgid "Shortcode copied."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1324
+#: src/Admin/Buttons/ButtonsPage.php:1334
 msgid "Copy shortcode"
 msgstr ""
 
 #. translators: %s: the shortcode
-#: src/Admin/Buttons/ButtonsPage.php:1324
+#: src/Admin/Buttons/ButtonsPage.php:1334
 #, php-format
 msgid "Copy shortcode %s"
 msgstr ""
 
 #. translators: %s: the shortcode
-#: src/Admin/Buttons/ButtonsPage.php:1325
+#: src/Admin/Buttons/ButtonsPage.php:1335
 msgid "Pay link copied."
 msgstr ""
 
 #. translators: %s: the shortcode
-#: src/Admin/Buttons/ButtonsPage.php:1325
+#: src/Admin/Buttons/ButtonsPage.php:1335
 msgid "Copy pay link"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1326
-#: src/Admin/Buttons/ButtonsPage.php:1352
+#: src/Admin/Buttons/ButtonsPage.php:1336
+#: src/Admin/Buttons/ButtonsPage.php:1362
 msgid "QR code"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1342
+#: src/Admin/Buttons/ButtonsPage.php:1352
 msgid "Delete this button?"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1343
+#: src/Admin/Buttons/ButtonsPage.php:1353
 msgid "Its payments stay in Payments, but every block, shortcode and link that uses it stops working. It goes to the trash, so you can undo it right after."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1354
+#: src/Admin/Buttons/ButtonsPage.php:1364
 msgid "Print it or put it on a flyer: scanning it opens the pay page. It always points to this button, so it keeps working if you change the button."
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1357
+#: src/Admin/Buttons/ButtonsPage.php:1367
 msgid "Download PNG"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1358
+#: src/Admin/Buttons/ButtonsPage.php:1368
 msgid "Download SVG"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1375
+#: src/Admin/Buttons/ButtonsPage.php:1385
 #: src/Admin/Entries/PaymentEmailSettings.php:110
 msgid "Insert a tag"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1376
+#: src/Admin/Buttons/ButtonsPage.php:1386
 msgid "Tags"
 msgstr ""
 
-#: src/Admin/Buttons/ButtonsPage.php:1430
+#: src/Admin/Buttons/ButtonsPage.php:1440
 #: src/Admin/Entries/SingleEntryView.php:118
 msgid "Copy"
 msgstr ""
 
 #. translators: 1: smallest amount, 2: largest amount
 #. translators: 1: lower bound, 2: upper bound
-#: src/Admin/Buttons/ButtonsPage.php:1481
+#: src/Admin/Buttons/ButtonsPage.php:1491
 #: src/Admin/Entries/EntriesPage.php:1538
 #, php-format
 msgid "%1$s – %2$s"
@@ -2884,7 +2894,7 @@ msgid "Proudly powered by WordPress"
 msgstr ""
 
 #: src/Admin/Buttons/DemoPage.php:297
-#: src/Ai/AiController.php:282
+#: src/Ai/AiController.php:285
 msgid "That button no longer exists."
 msgstr ""
 
@@ -5412,7 +5422,7 @@ msgstr ""
 #. translators: %s: time since the payment was created, e.g. "2 hours"
 #. translators: %s: how long ago, e.g. "3 hours"
 #: src/Admin/Entries/EntryPresenter.php:156
-#: src/Ai/AiController.php:328
+#: src/Ai/AiController.php:331
 #, php-format
 msgid "%s ago"
 msgstr ""
@@ -6873,19 +6883,19 @@ msgstr ""
 msgid "Preview colour mode"
 msgstr ""
 
-#: src/Ai/AiController.php:133
+#: src/Ai/AiController.php:136
 msgid "That model isn't available for this key."
 msgstr ""
 
-#: src/Ai/AiController.php:212
+#: src/Ai/AiController.php:215
 msgid "That chat no longer exists."
 msgstr ""
 
-#: src/Ai/AiController.php:243
+#: src/Ai/AiController.php:246
 msgid "Your title"
 msgstr ""
 
-#: src/Ai/AiController.php:296
+#: src/Ai/AiController.php:299
 msgid "That chat is not valid."
 msgstr ""
 
@@ -7064,11 +7074,11 @@ msgid_plural "%s spots"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Ai/Connection.php:101
+#: src/Ai/Connection.php:131
 msgid "Pick which AI to connect."
 msgstr ""
 
-#: src/Ai/Connection.php:105
+#: src/Ai/Connection.php:135
 msgid "That doesn't look like an API key. Paste it again, all of it."
 msgstr ""
 
@@ -7102,7 +7112,7 @@ msgstr ""
 msgid "This key has no Gemini chat models available."
 msgstr ""
 
-#: src/Ai/Providers/Gemini.php:274
+#: src/Ai/Providers/Gemini.php:291
 msgid "Gemini would not answer that. Try saying it another way."
 msgstr ""
 
@@ -7168,7 +7178,7 @@ msgid "%s sent back an answer I could not read. Try again, or ask for a smaller 
 msgstr ""
 
 #: src/Ai/Studio.php:218
-#: src/Ai/Studio.php:461
+#: src/Ai/Studio.php:486
 msgid "Connect an AI first."
 msgstr ""
 
@@ -7198,27 +7208,27 @@ msgstr ""
 msgid "The server stopped before the answer came back. Try again, or pick a faster model."
 msgstr ""
 
-#: src/Ai/Studio.php:556
+#: src/Ai/Studio.php:596
 msgid "This key is over its limit on every model I tried. Free keys allow only a few messages a minute: wait a minute and try again."
 msgstr ""
 
 #. translators: %d: how many tries were made
-#: src/Ai/Studio.php:558
+#: src/Ai/Studio.php:598
 #, php-format
 msgid "The AI was too busy or too slow to answer (%d try). Your message is safe: try again in a minute."
 msgid_plural "The AI was too busy or too slow to answer (%d tries, on different models). Your message is safe: try again in a minute."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Ai/Studio.php:693
+#: src/Ai/Studio.php:733
 msgid "Still working on your last message. Give it a moment."
 msgstr ""
 
-#: src/Ai/Studio.php:703
+#: src/Ai/Studio.php:743
 msgid "That's a lot of messages in one hour. Take a short break, then carry on."
 msgstr ""
 
-#: src/Ai/Studio.php:709
+#: src/Ai/Studio.php:749
 msgid "This site reached its AI messages for today. It opens again tomorrow, or an administrator can raise the limit in Configuration › AI."
 msgstr ""
 
