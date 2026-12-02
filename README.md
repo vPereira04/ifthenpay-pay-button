@@ -470,7 +470,7 @@ Below are screenshots demonstrating key features and interfaces of the plugin:
    ![ifthenpay payment page](.wordpress-org/screenshot-23.png)
 24. **(Customers Experience) The Paid popup back on your site**
    ![Paid popup](.wordpress-org/screenshot-24.png)
-25. **(Customers Experience) The same checkout on a phone**
+25. **(Customers Experience) The same checkout on a phone** <div>
    ![Checkout on a phone](.wordpress-org/screenshot-25.png)
 26. **(Design Example) A football pitch behind the checkout, with suggested amounts**
    ![Football pitch](.wordpress-org/screenshot-26.png)
