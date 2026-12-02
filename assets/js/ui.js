@@ -533,7 +533,7 @@
 	sync();
 }() );
 
-// Switches: press and hold, and the thumb swells into a glass bubble that moves like a drop of liquid: it follows the
+// Switches: press and hold, and the thumb swells into a bubble that moves like a drop of liquid: it follows the
 // pointer on a soft spring and stretches a little with its speed, for as long as it moves. Let go and it drops into place.
 // A plain click still toggles, since the checkbox underneath does that by itself.
 ( function () {
@@ -544,8 +544,8 @@
 	var reduced = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 	function isSwitch( node ) {
-		// The card's on/off is only a switch in the glass look; otherwise it's a plain checkbox.
-		return !! node && !! node.matches && node.matches( selector ) && ! node.disabled && ( node.classList.contains( 'iftp-btn-switch' ) || !! node.closest( '.iftp-btn-glass' ) );
+		// The card's on/off is only a switch in the soft look; otherwise it's a plain checkbox.
+		return !! node && !! node.matches && node.matches( selector ) && ! node.disabled && ( node.classList.contains( 'iftp-btn-switch' ) || !! node.closest( '.iftp-btn-soft' ) );
 	}
 
 	// The thumb's travel: the bubble is 30px wide and overhangs the 40px track by 2px at each end, so it moves 14px.
@@ -667,7 +667,7 @@
 	document.addEventListener( 'pointercancel', release );
 }() );
 
-// Segmented options and tabs: one glass pill slides to whichever option is picked, stretching toward it on the way,
+// Segmented options and tabs: one pill slides to whichever option is picked, stretching toward it on the way,
 // instead of each option lighting up on its own. The options keep their own markup and events; this only draws the pill.
 ( function () {
 	'use strict';

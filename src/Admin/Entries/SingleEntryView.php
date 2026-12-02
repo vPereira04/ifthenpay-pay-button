@@ -78,7 +78,7 @@ class SingleEntryView {
 				</h1>
 				<?php // Paid entries are payment history, so no Delete; the server refuses them too. ?>
 				<?php if ( ! $is_paid ) : ?>
-					<button type="button" class="iftp-btn-btn iftp-btn-btn--danger iftp-btn-entry__delete" data-iftp-entry-delete="<?php echo esc_attr( $ref ); ?>"><?php esc_html_e( 'Delete', 'ifthenpay-pay-button' ); ?></button>
+					<button type="button" class="iftp-btn-btn iftp-btn-btn--danger iftp-btn-entry__delete" data-iftp-entry-delete="<?php echo esc_attr( $ref ); ?>"><?php echo ButtonsPage::icon( 'trash' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Delete', 'ifthenpay-pay-button' ); ?></button>
 				<?php endif; ?>
 			</header>
 			<hr class="wp-header-end" />

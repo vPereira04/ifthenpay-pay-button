@@ -190,6 +190,11 @@
 				// A week or a year of months has room for every label; longer ranges get about six, always the last one, never two crammed together.
 				var every = values.length <= 12 ? 1 : Math.ceil( values.length / 6 );
 
+				// On a narrow chart a label needs about 76px, so thin them out until none touch.
+				if ( step > 0 ) {
+					every = Math.max( every, Math.ceil( 76 / step ) );
+				}
+
 				( data.labels || [] ).forEach( function ( text, i ) {
 					var isLast = i === values.length - 1;
 

@@ -404,7 +404,7 @@ class CouponsPage {
 					</label>
 
 					<p>
-						<button type="submit" class="iftp-btn-btn iftp-btn-btn--primary"><?php esc_html_e( 'Save code', 'ifthenpay-pay-button' ); ?></button>
+						<button type="submit" class="iftp-btn-btn iftp-btn-btn--primary"><?php echo ButtonsPage::icon( 'save' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Save code', 'ifthenpay-pay-button' ); ?></button>
 						<a class="iftp-btn-btn iftp-btn-btn--secondary" href="<?php echo esc_url( self::url() ); ?>"><?php esc_html_e( 'Cancel', 'ifthenpay-pay-button' ); ?></a>
 					</p>
 				</form>

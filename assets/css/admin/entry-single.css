@@ -374,7 +374,7 @@ body.iftp-btn-screen .iftp-btn-btn.iftp-btn-entry__delete {
 	border: 1px solid var(--iftp-line);
 	border-radius: var(--iftp-r-lg);
 	background: rgb(253 253 254 / 75%);
-	backdrop-filter: blur(6px);
+	backdrop-filter: var(--g-blur-soft);
 }
 
 .iftp-btn-hero__meta-row {
@@ -453,7 +453,7 @@ body.iftp-btn-screen .iftp-btn-btn.iftp-btn-entry__delete {
 
 .iftp-btn-journey__step--reached .iftp-btn-journey__marker {
 	border: 0;
-	background: var(--iftp-brand-gradient);
+	background: var(--iftp-brand-fill, var(--iftp-brand));
 	color: #fff;
 	box-shadow: 0 6px 14px -6px rgb(0 96 156 / 70%);
 }

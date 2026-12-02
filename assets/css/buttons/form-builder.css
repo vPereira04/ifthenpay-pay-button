@@ -136,7 +136,7 @@ body.iftp-btn-screen .iftp-btn-fb__tools .iftp-btn-tool:disabled {
 	flex: none;
 	padding: 3px 10px;
 	border-radius: var(--iftp-r-pill);
-	background: var(--iftp-brand);
+	background: var(--iftp-brand-fill, var(--iftp-brand));
 	color: #fff;
 	font-size: 11px;
 	font-weight: 700;
@@ -451,13 +451,13 @@ body.iftp-btn-screen .iftp-btn-fb__chip--page {
 }
 
 .iftp-btn-fb__icon:has(input:checked) {
-	color: var(--iftp-brand, #00609c);
+	color: var(--iftp-brand);
 	background: var(--iftp-brand-tint, #e8f2fa);
-	border-color: var(--iftp-brand, #00609c);
+	border-color: var(--iftp-brand);
 }
 
 .iftp-btn-fb__icon:has(input:focus-visible) {
-	outline: 2px solid var(--iftp-brand, #00609c);
+	outline: var(--s-focus-w, 2px) solid var(--s-focus-c, var(--iftp-brand));
 	outline-offset: 2px;
 }
 

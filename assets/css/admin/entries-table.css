@@ -354,7 +354,7 @@ body.iftp-btn-screen a.iftp-btn-customer__email:hover {
 	place-items: center;
 	border-radius: var(--iftp-r-lg);
 	background: rgb(238 241 246 / 55%);
-	backdrop-filter: blur(3px);
+	backdrop-filter: var(--g-blur-soft);
 }
 
 .iftp-btn-entries[data-iftp-loading] .iftp-btn-table-wrap {
@@ -466,9 +466,9 @@ body.iftp-btn-screen .iftp-btn-pagination__step:hover {
 
 body.iftp-btn-screen .iftp-btn-pagination__page--current,
 body.iftp-btn-screen .iftp-btn-pagination__page--current:hover {
-	background: var(--iftp-brand-gradient);
+	background: var(--iftp-brand-fill, var(--iftp-brand));
 	color: #fff;
-	box-shadow: 0 6px 14px -6px rgb(0 96 156 / 60%);
+	box-shadow: none;
 }
 
 body.iftp-btn-screen .iftp-btn-pagination__jump-input {

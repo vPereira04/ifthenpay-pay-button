@@ -205,9 +205,9 @@ class ButtonEditor {
 						<div class="iftp-btn-editor__save">
 							<p class="iftp-btn-editor__dirty" data-iftp-dirty hidden><?php esc_html_e( 'Unsaved changes', 'ifthenpay-pay-button' ); ?></p>
 							<div class="iftp-btn-editor__save-row">
-								<button type="submit" class="iftp-btn-btn iftp-btn-btn--primary"><?php echo $is_new ? esc_html__( 'Create button', 'ifthenpay-pay-button' ) : esc_html__( 'Save button', 'ifthenpay-pay-button' ); ?></button>
+								<button type="submit" class="iftp-btn-btn iftp-btn-btn--primary"><?php echo ButtonsPage::icon( 'save' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php echo $is_new ? esc_html__( 'Create button', 'ifthenpay-pay-button' ) : esc_html__( 'Save button', 'ifthenpay-pay-button' ); ?></button>
 								<?php if ( ! $is_new ) : ?>
-									<a class="iftp-btn-btn iftp-btn-btn--link iftp-btn-bcard__delete" href="<?php echo esc_url( ButtonsPage::action_url( ButtonsPage::DELETE_ACTION, $button->id ) ); ?>" data-iftp-confirm-delete="<?php echo esc_attr( $button->title ); ?>"><?php esc_html_e( 'Delete', 'ifthenpay-pay-button' ); ?></a>
+									<a class="iftp-btn-btn iftp-btn-btn--link iftp-btn-bcard__delete" href="<?php echo esc_url( ButtonsPage::action_url( ButtonsPage::DELETE_ACTION, $button->id ) ); ?>" data-iftp-confirm-delete="<?php echo esc_attr( $button->title ); ?>"><?php echo ButtonsPage::icon( 'trash' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Delete', 'ifthenpay-pay-button' ); ?></a>
 								<?php endif; ?>
 							</div>
 						</div>

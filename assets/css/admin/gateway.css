@@ -312,7 +312,7 @@ body.iftp-btn-screen input.iftp-btn-methods__enabled::before {
 }
 
 body.iftp-btn-screen input.iftp-btn-methods__enabled:checked {
-	background: var(--iftp-brand-gradient);
+	background: var(--iftp-brand-fill, var(--iftp-brand));
 }
 
 body.iftp-btn-screen input.iftp-btn-methods__enabled:checked::before {
@@ -329,7 +329,7 @@ body.iftp-btn-screen input.iftp-btn-methods__enabled:disabled {
 }
 
 body.iftp-btn-screen input.iftp-btn-methods__enabled:focus-visible {
-	outline: 2px solid var(--iftp-brand);
+	outline: var(--s-focus-w, 2px) solid var(--s-focus-c, var(--iftp-brand));
 	outline-offset: 2px;
 }
 
@@ -358,7 +358,7 @@ body.iftp-btn-screen input.iftp-btn-methods__enabled:focus-visible {
 }
 
 .iftp-btn-methods__default:focus-visible + .iftp-btn-star {
-	outline: 2px solid var(--iftp-brand);
+	outline: var(--s-focus-w, 2px) solid var(--s-focus-c, var(--iftp-brand));
 	outline-offset: 1px;
 }
 
@@ -387,7 +387,7 @@ body.iftp-btn-screen input.iftp-btn-methods__enabled:focus-visible {
 	border-radius: var(--iftp-r-pill);
 	background: rgb(250 251 253 / 82%);
 	box-shadow: var(--iftp-shadow-3);
-	backdrop-filter: blur(12px) saturate(1.4);
+	backdrop-filter: var(--g-blur);
 }
 
 .iftp-btn-settings__actions .iftp-btn-btn {

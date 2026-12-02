@@ -375,7 +375,7 @@ body.iftp-btn-screen .iftp-btn-tour__title {
 }
 
 .iftp-btn-tour-glow {
-	outline: 2px solid var(--iftp-brand);
+	outline: var(--s-focus-w, 2px) solid var(--s-focus-c, var(--iftp-brand));
 	outline-offset: 2px;
 	animation: iftp-btn-tour-glow 1.4s ease-in-out infinite;
 }
@@ -451,5 +451,40 @@ body.iftp-btn-screen .iftp-btn-tour__title {
 @media (prefers-reduced-motion: reduce) {
 	.iftp-btn-tour-checkout {
 		animation: none;
+	}
+}
+
+/* Phones: the four summary tiles sit two by two so the buttons start sooner; the sparkline drops out, the figure stays. */
+@media (max-width: 600px) {
+	.iftp-btn-bsummary {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.iftp-btn-bsummary__spark {
+		display: none;
+	}
+
+	/* A 28px circle is too small to tap; an invisible layer grows the hit area to 44px without changing the look. */
+	.iftp-btn-help {
+		position: relative;
+	}
+
+	.iftp-btn-help::after {
+		content: "";
+		position: absolute;
+		inset: -8px;
+	}
+
+	.iftp-btn-bsummary__tile {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.iftp-btn-bsummary__icon {
+		display: none;
+	}
+
+	.iftp-btn-bsummary__label {
+		white-space: normal;
 	}
 }

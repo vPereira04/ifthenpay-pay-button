@@ -831,7 +831,7 @@ body.iftp-btn-screen .iftp-btn-builder__tag {
 	border-radius: var(--iftp-r-pill, 999px);
 	background: rgb(250 251 253 / 92%);
 	box-shadow: var(--iftp-shadow-2);
-	backdrop-filter: blur(8px);
+	backdrop-filter: var(--g-blur-soft);
 }
 
 body.iftp-btn-screen .iftp-btn-tabs__tab {

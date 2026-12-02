@@ -470,12 +470,9 @@ class EntriesPage {
 			<header class="iftp-btn-masthead">
 				<div class="iftp-btn-masthead__brand">
 					<?php echo ButtonsPage::menu_controls(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup, escaped in nav_menu() and menu_toggle(). ?>
-					<a class="iftp-btn-masthead__home" href="<?php echo esc_url( ButtonsPage::list_url() ); ?>" title="<?php esc_attr_e( 'Pay buttons', 'ifthenpay-pay-button' ); ?>">
-						<img class="iftp-btn-masthead__logo" src="<?php echo esc_url( IFTP_BTN_URL . 'assets/img/logo-color.svg' ); ?>" alt="<?php esc_attr_e( 'ifthenpay, back to Pay buttons', 'ifthenpay-pay-button' ); ?>" width="94" height="24" />
-					</a>
-					<span class="iftp-btn-masthead__divider" aria-hidden="true"></span>
 					<div class="iftp-btn-masthead__text">
 						<h1 id="iftp-btn-entries-title" class="iftp-btn-masthead__title"><?php esc_html_e( 'Payments', 'ifthenpay-pay-button' ); ?></h1>
+						<?php echo ButtonsPage::by_line(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup, escaped inside. ?>
 					</div>
 				</div>
 				<div class="iftp-btn-masthead__actions">

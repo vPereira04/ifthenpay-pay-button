@@ -497,20 +497,12 @@ body.iftp-btn-screen .iftp-btn-bview .iftp-btn-bfilter__option {
 	background: var(--iftp-surface);
 	box-shadow: var(--iftp-shadow-2);
 	overflow: hidden;
-	transition: box-shadow var(--iftp-mid) var(--iftp-ease), border-color var(--iftp-mid) var(--iftp-ease), transform var(--iftp-mid) var(--iftp-ease);
+	transition: box-shadow var(--iftp-mid) var(--iftp-ease), border-color var(--iftp-mid) var(--iftp-ease);
 }
 
 .iftp-btn-bcard:hover {
 	border-color: var(--iftp-line-strong);
 	box-shadow: var(--iftp-shadow-3);
-	transform: translateY(-2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-	.iftp-btn-bcard:hover {
-		transform: none;
-	}
 }
 
 .iftp-btn-bcard__stage {
@@ -899,17 +891,14 @@ body.iftp-btn-screen .iftp-btn-bcard__stats dd a:hover {
 	background: var(--iftp-inset);
 }
 
-/* Edit stays plain: flat brand fill, no gradient, shadow or press effect. */
+/* Edit stays plain: flat brand fill, no shadow, and the same size in every state. */
 body.iftp-btn-screen .iftp-btn-bcard__edit.iftp-btn-btn--primary,
 body.iftp-btn-screen .iftp-btn-bcard__activate.iftp-btn-btn--primary,
 body.iftp-btn-screen .iftp-btn-bcard__edit.iftp-btn-btn--primary:hover:not(:disabled),
 body.iftp-btn-screen .iftp-btn-bcard__activate.iftp-btn-btn--primary:hover:not(:disabled),
 body.iftp-btn-screen .iftp-btn-bcard__edit.iftp-btn-btn--primary:active:not(:disabled) {
-	min-height: 34px;
-	padding: 0 16px;
-	background: var(--iftp-brand);
+	background: var(--iftp-brand-fill, var(--iftp-brand));
 	box-shadow: none;
-	transform: none;
 }
 
 body.iftp-btn-screen .iftp-btn-bcard__edit.iftp-btn-btn--primary:hover:not(:disabled),
@@ -936,7 +925,7 @@ body.iftp-btn-screen .iftp-btn-bcard__toggle input.iftp-btn-bcard__check::before
 
 body.iftp-btn-screen .iftp-btn-bcard__toggle input.iftp-btn-bcard__check:checked {
 	border-color: var(--iftp-brand);
-	background-color: var(--iftp-brand);
+	background-color: var(--iftp-brand-fill, var(--iftp-brand));
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
 }
 
@@ -1076,7 +1065,7 @@ body.iftp-btn-screen .iftp-btn-bcard__half--ai:hover {
 }
 
 body.iftp-btn-screen .iftp-btn-bcard__half:focus-visible {
-	outline: 2px solid var(--iftp-brand);
+	outline: var(--s-focus-w, 2px) solid var(--s-focus-c, var(--iftp-brand));
 	outline-offset: -3px;
 }
 
@@ -1176,8 +1165,8 @@ body.iftp-btn-screen .iftp-btn-bcard__half:focus-visible {
    Select mode: click cards to pick them, then one action for all
    -------------------------------------------------------------------------- */
 .iftp-btn-bbatch-toggle[aria-pressed="true"] {
-	border-color: #2563eb;
-	background: rgb(37 99 235 / 10%);
+	border-color: var(--iftp-brand);
+	background: rgb(0 96 156 / 10%);
 	color: #1d4ed8;
 }
 
@@ -1191,7 +1180,7 @@ body.iftp-btn-screen .iftp-btn-bcard__half:focus-visible {
 	gap: 10px 14px;
 	margin: 14px 0 0;
 	padding: 10px 14px;
-	border: 1px solid #2563eb;
+	border: 1px solid var(--iftp-brand);
 	border-radius: var(--iftp-r-lg, 14px);
 	background: var(--iftp-raised);
 	box-shadow: var(--iftp-shadow-3);
@@ -1250,13 +1239,13 @@ body.iftp-btn-screen .iftp-btn-bbatch__link {
 }
 
 .iftp-btn-bcards--batch .iftp-btn-bcard.is-selected {
-	border-color: #2563eb;
-	box-shadow: 0 0 0 2px #2563eb;
+	border-color: var(--iftp-brand);
+	box-shadow: 0 0 0 2px var(--iftp-brand);
 }
 
 .iftp-btn-bcards--batch .iftp-btn-bcard.is-selected::before {
-	border-color: #2563eb;
-	background: #2563eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
+	border-color: var(--iftp-brand);
+	background: var(--iftp-brand-fill, var(--iftp-brand)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
 
 .iftp-btn-bcards--batch .iftp-btn-bcard.is-selected::after {
@@ -1269,6 +1258,6 @@ body.iftp-btn-screen .iftp-btn-bbatch__link {
 }
 
 .iftp-btn-bcards--batch .iftp-btn-bcard:focus-visible {
-	outline: 2px solid #2563eb;
+	outline: var(--s-focus-w, 2px) solid var(--s-focus-c, var(--iftp-brand));
 	outline-offset: 2px;
 }

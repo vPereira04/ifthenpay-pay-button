@@ -329,7 +329,7 @@ class CheckoutSettingsPage {
 						<?php endforeach; ?>
 					</div>
 					<p class="iftp-btn-editor__dirty" data-iftp-dirty hidden><?php esc_html_e( 'Unsaved changes', 'ifthenpay-pay-button' ); ?></p>
-					<button type="submit" class="iftp-btn-btn iftp-btn-btn--primary"><?php esc_html_e( 'Save Settings', 'ifthenpay-pay-button' ); ?></button>
+					<button type="submit" class="iftp-btn-btn iftp-btn-btn--primary"><?php echo ButtonsPage::icon( 'save' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Save Settings', 'ifthenpay-pay-button' ); ?></button>
 				</div>
 
 				<div class="iftp-btn-lookpage">

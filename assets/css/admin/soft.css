@@ -1,0 +1,1106 @@
+/* stylelint-disable selector-class-pattern -- BEM with the iftp-btn- prefix. */
+
+/* --------------------------------------------------------------------------
+   Soft: the look every ifthenpay screen shares. One soft blue-grey canvas; content is raised off it
+   with a light and a dark shadow, and anything you type into or read a level from is pressed in.
+   Pill controls, big radii, brand blue as the only accent. It works mostly by retuning the tokens the rest
+   of the stylesheet already reads, so a new screen picks it up for free. WordPress's own menu and bar are left alone.
+   Contrast never rests on a shadow: cards and controls carry a 1px low-alpha border, primary buttons keep a solid fill.
+   Light is the default. Dark is only used when html carries data-theme="dark"; nothing sets it yet, and the device setting is ignored.
+   -------------------------------------------------------------------------- */
+body.iftp-btn-screen {
+	/* The soft kit */
+	--s-page: linear-gradient(120deg, #b8dbff 0%, #dbe7f7 50%, #d8d2fb 100%);
+	--s-canvas: #eef2fa;
+	--s-hi: rgb(255 255 255 / 55%);
+	--s-lo: rgb(120 140 190 / 28%);
+	--s-line: rgb(22 33 58 / 14%);
+	--s-line-strong: rgb(22 33 58 / 45%);
+	--s-ink: #16213a;
+	--s-muted: #5d6883;
+	--s-brand: #00609c;
+	--s-brand-fill: #00609c;
+	--s-brand-ink: #fff;
+	--s-focus: #00609c;
+	--s-focus-w: 1.5px;
+	--s-focus-c: var(--s-focus);
+	--s-ai: #5b2fc0;
+	--s-ai-bg: #e3def4;
+	--s-scrim: rgb(22 33 58 / 45%);
+	--s-raise-1: 2px 3px 7px var(--s-lo), -1px -1px 4px var(--s-hi);
+	--s-raise-2: 3px 6px 16px var(--s-lo), -2px -2px 6px var(--s-hi);
+	--s-raise-up: 5px 10px 22px var(--s-lo), -2px -2px 6px var(--s-hi);
+	--s-press: inset 2px 2px 5px var(--s-lo), inset -1px -1px 3px var(--s-hi);
+	--s-press-sm: inset 1px 1px 3px var(--s-lo), inset -1px -1px 2px var(--s-hi);
+	--s-float: 0 18px 44px rgb(22 33 58 / 26%), 0 2px 8px rgb(22 33 58 / 12%);
+	--s-hatch: rgb(22 33 58 / 8%);
+	--s-thumb: rgb(22 33 58 / 30%);
+	--s-thumb-hover: rgb(0 96 156 / 60%);
+
+	/* The tokens the existing rules read */
+	--iftp-canvas: var(--s-canvas);
+	--iftp-surface: var(--s-canvas);
+	--iftp-raised: var(--s-canvas);
+	--iftp-raised-solid: var(--s-canvas);
+	--iftp-inset: var(--s-canvas);
+	--iftp-ink: var(--s-ink);
+	--iftp-ink-2: #2b3652;
+	--iftp-muted: var(--s-muted);
+	--iftp-faint: var(--s-muted);
+	--iftp-line: var(--s-line);
+	--iftp-line-strong: rgb(22 33 58 / 24%);
+	--iftp-r-sm: 12px;
+	--iftp-r-md: 18px;
+	--iftp-r-lg: 24px;
+	--iftp-r-xl: 28px;
+	--iftp-shadow-2: var(--s-raise-2);
+	--iftp-shadow-3: var(--s-raise-1);
+	--iftp-shadow-4: var(--s-float);
+	--iftp-ring: 0 0 0 var(--s-focus-w) var(--s-focus-c);
+	--iftp-chart-surface: var(--s-canvas);
+	--iftp-chart-grid: rgb(22 33 58 / 10%);
+	--iftp-brand-tint: #d8e6f2;
+	--iftp-brand-tint-strong: #c5d9ea;
+	--iftp-paid-bg: #dff3e6;
+	--iftp-pending-bg: #fdf0d6;
+	--iftp-failed-bg: #fbe3e3;
+	--iftp-expired-bg: #dde2ea;
+
+	color-scheme: light;
+}
+
+html[data-theme="dark"] body.iftp-btn-screen {
+	--s-canvas: #1c2438;
+	--s-hi: #27324b;
+	--s-lo: #121827;
+	--s-line: rgb(255 255 255 / 14%);
+	--s-line-strong: rgb(255 255 255 / 50%);
+	--s-ink: #e8ecf5;
+	--s-muted: #9aa5c0;
+	--s-brand: #4cb4ee;
+	--s-brand-fill: #1a78b8;
+	--s-focus: #7fd0ff;
+	--s-ai: #c9b6ff;
+	--s-ai-bg: #2e2850;
+	--s-scrim: rgb(5 8 16 / 62%);
+	--s-float: 0 18px 44px rgb(0 0 0 / 55%), 0 2px 8px rgb(0 0 0 / 35%);
+	--s-hatch: rgb(255 255 255 / 7%);
+	--s-thumb: rgb(255 255 255 / 28%);
+	--s-thumb-hover: rgb(127 208 255 / 70%);
+	--iftp-brand: #4cb4ee;
+	--iftp-brand-fill: #1a78b8;
+	--iftp-brand-hover: #7fd0ff;
+	--iftp-brand-deep: #a9defb;
+	--iftp-brand-bright: #7fd0ff;
+	--iftp-brand-tint: #213a56;
+	--iftp-brand-tint-strong: #2a4a6c;
+	--iftp-ink-2: #c9d1e4;
+	--iftp-line-strong: rgb(255 255 255 / 26%);
+	--iftp-chart-grid: rgb(255 255 255 / 10%);
+	--iftp-pending: #f5c46a;
+	--iftp-pending-bg: #3b2f14;
+	--iftp-paid: #6fe0a0;
+	--iftp-paid-bg: #17382a;
+	--iftp-failed: #ff8d8d;
+	--iftp-failed-bg: #3d1c1e;
+	--iftp-expired: #b4bdd2;
+	--iftp-expired-bg: #2a3350;
+	--iftp-mark-paid: #3fcf86;
+	--iftp-mark-pending: #f0a500;
+	--iftp-mark-failed: #ff6b70;
+	--iftp-mark-expired: #98a1b0;
+
+	color-scheme: dark;
+}
+
+/* Anyone who asks for more contrast gets no soft shadows: strong borders do the separating instead. */
+@media (prefers-contrast: more) {
+
+	body.iftp-btn-screen {
+		--s-line: rgb(22 33 58 / 70%);
+		--s-line-strong: rgb(22 33 58 / 85%);
+		--s-muted: #3f4a66;
+		--s-raise-1: none;
+		--s-raise-2: none;
+		--s-raise-up: none;
+		--s-press: none;
+		--s-press-sm: none;
+		--iftp-line: var(--s-line);
+		--iftp-line-strong: var(--s-line-strong);
+		--iftp-muted: var(--s-muted);
+		--iftp-faint: var(--s-muted);
+	}
+}
+
+@media (prefers-contrast: more) {
+
+	html[data-theme="dark"] body.iftp-btn-screen {
+		--s-line: rgb(255 255 255 / 75%);
+		--s-line-strong: rgb(255 255 255 / 90%);
+		--s-muted: #c3cbe0;
+	}
+}
+
+/* A soft blue-to-lavender wash behind everything, fixed so it also fills a short page; cards sit on it in the flat canvas colour. WordPress's wrappers inside go see-through. */
+html:has(body.iftp-btn-screen) {
+	background: #dbe7f7;
+}
+
+/* The wash lives on its own fixed layer; a fixed background-attachment repainted the whole page on every scroll frame. */
+body.iftp-btn-screen::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(120deg, #b8dbff 0%, #dbe7f7 50%, #d8d2fb 100%);
+	pointer-events: none;
+	transform: translateZ(0);
+}
+
+html[data-theme="dark"]:has(body.iftp-btn-screen) {
+	background: #1c2438;
+}
+
+html[data-theme="dark"] body.iftp-btn-screen::before {
+	background: #1c2438;
+}
+
+body.iftp-btn-screen,
+body.iftp-btn-screen #wpwrap,
+body.iftp-btn-screen #wpcontent,
+body.iftp-btn-screen #wpbody-content {
+	background: transparent;
+	color: var(--s-ink);
+}
+
+body.iftp-btn-screen #wpfooter {
+	color: var(--s-muted);
+}
+
+/* The way in for keyboards: one visible ring on everything you can focus. Rules with their own ring win by being more specific. */
+body.iftp-btn-screen :is(a, button, summary, select, textarea, input, [tabindex]):focus-visible {
+	outline: var(--s-focus-w) solid var(--s-focus-c);
+	outline-offset: 2px;
+}
+
+/* Raised surfaces: cards, tiles, panels. */
+body.iftp-btn-screen .iftp-btn-masthead,
+body.iftp-btn-screen .iftp-btn-panel,
+body.iftp-btn-screen .iftp-btn-tile,
+body.iftp-btn-screen .iftp-btn-table-wrap,
+body.iftp-btn-screen .iftp-btn-entry-card,
+body.iftp-btn-screen .iftp-btn-hero,
+body.iftp-btn-screen .iftp-btn-journey,
+body.iftp-btn-screen .iftp-btn-insights,
+body.iftp-btn-screen .iftp-btn-empty,
+body.iftp-btn-screen .iftp-btn-ecard,
+body.iftp-btn-screen .iftp-btn-texts__intro {
+	border: 1px solid var(--s-line);
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-2);
+}
+
+body.iftp-btn-screen .iftp-btn-masthead,
+body.iftp-btn-screen .iftp-btn-panel,
+body.iftp-btn-screen .iftp-btn-hero,
+body.iftp-btn-screen .iftp-btn-empty {
+	border-radius: 28px;
+}
+
+body.iftp-btn-screen .iftp-btn-tile,
+body.iftp-btn-screen .iftp-btn-table-wrap,
+body.iftp-btn-screen .iftp-btn-entry-card,
+body.iftp-btn-screen .iftp-btn-journey,
+body.iftp-btn-screen .iftp-btn-insights,
+body.iftp-btn-screen .iftp-btn-ecard {
+	border-radius: 24px;
+}
+
+/* Layers that float above the page: opaque, a firm border and a deeper shadow, so the page never shows through the text. */
+body.iftp-btn-screen .iftp-btn-dialog,
+body.iftp-btn-screen .iftp-btn-dropdown__list,
+body.iftp-btn-screen .iftp-btn-popover,
+body.iftp-btn-screen .iftp-btn-toast,
+body.iftp-btn-screen .iftp-btn-tour__card {
+	border: 1px solid var(--s-line);
+	background: var(--s-canvas);
+	color: var(--s-ink);
+	box-shadow: var(--s-float);
+}
+
+body.iftp-btn-screen .iftp-btn-dialog {
+	border-radius: 28px;
+}
+
+body.iftp-btn-screen .iftp-btn-dialog::backdrop {
+	background: var(--s-scrim);
+}
+
+/* Header */
+body.iftp-btn-screen .iftp-btn-masthead__title {
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+body.iftp-btn-screen .iftp-btn-masthead__text {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+
+/* "by ifthenpay": the logo is a link back to the list. White in the dark theme, bare, no box around it. */
+body.iftp-btn-screen .iftp-btn-by {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	width: fit-content;
+	border-radius: 6px;
+	color: var(--s-muted);
+	font-size: 12px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: opacity 0.15s;
+}
+
+body.iftp-btn-screen .iftp-btn-by:hover {
+	opacity: 0.75;
+	color: var(--s-muted);
+}
+
+body.iftp-btn-screen .iftp-btn-by__logo,
+body.iftp-btn-screen .iftp-btn-credit__logo {
+	display: block;
+	width: auto;
+	height: 16px;
+}
+
+body.iftp-btn-screen .iftp-btn-credit {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin: 28px 0 0;
+	color: var(--s-muted);
+	font-size: 12px;
+}
+
+body.iftp-btn-screen .iftp-btn-credit__logo {
+	height: 18px;
+}
+
+html[data-theme="dark"] body.iftp-btn-screen .iftp-btn-by__logo,
+html[data-theme="dark"] body.iftp-btn-screen .iftp-btn-credit__logo {
+	filter: brightness(0) invert(0.92);
+}
+
+/* The sidebar-icon button that folds WordPress's menu. WordPress swaps to its own off-canvas menu on phones, so it hides there. */
+body.iftp-btn-screen .iftp-btn-menutoggle,
+body.iftp-btn-screen .iftp-btn-navtoggle {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--s-line);
+	border-radius: 50%;
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-1);
+	color: var(--s-brand);
+	cursor: pointer;
+	transition: box-shadow 0.18s;
+}
+
+body.iftp-btn-screen .iftp-btn-menutoggle:hover,
+body.iftp-btn-screen .iftp-btn-navtoggle:hover,
+body.iftp-btn-screen .iftp-btn-navtoggle[aria-expanded="true"] {
+	color: var(--s-ink);
+}
+
+body.iftp-btn-screen .iftp-btn-menutoggle:active,
+body.iftp-btn-screen .iftp-btn-navtoggle:active,
+body.iftp-btn-screen .iftp-btn-navtoggle[aria-expanded="true"] {
+	box-shadow: var(--s-press-sm);
+}
+
+/* The burger sits at the end of the title group, after the "?", so the header starts with the title. */
+body.iftp-btn-screen .iftp-btn-masthead__brand .iftp-btn-navtoggle {
+	order: 9;
+}
+
+body.iftp-btn-screen .iftp-btn-menutoggle[hidden],
+body.iftp-btn-screen .iftp-btn-navtoggle[hidden] {
+	display: none;
+}
+
+body.iftp-btn-screen .iftp-btn-menutoggle[aria-expanded="true"] .iftp-btn-menutoggle__closed,
+body.iftp-btn-screen .iftp-btn-menutoggle[aria-expanded="false"] .iftp-btn-menutoggle__open {
+	display: none;
+}
+
+@media (width <= 782px) {
+
+	body.iftp-btn-screen .iftp-btn-menutoggle,
+	body.iftp-btn-screen .iftp-btn-navtoggle {
+		display: none;
+	}
+}
+
+/* The burger's list. A popover, so it escapes the masthead's clipping; ui.js places it under the button. */
+body.iftp-btn-screen .iftp-btn-navmenu {
+	inset: auto;
+	min-width: 190px;
+	margin: 0;
+	padding: 8px;
+	border: 1px solid var(--s-line);
+	border-radius: 20px;
+	background: var(--s-canvas);
+	color: var(--s-ink);
+	box-shadow: var(--s-float);
+}
+
+body.iftp-btn-screen .iftp-btn-navmenu:popover-open {
+	display: grid;
+	gap: 2px;
+}
+
+body.iftp-btn-screen .iftp-btn-navmenu__link {
+	padding: 9px 14px;
+	border-radius: 999px;
+	color: var(--s-ink);
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+body.iftp-btn-screen .iftp-btn-navmenu__link:hover,
+body.iftp-btn-screen .iftp-btn-navmenu__link:focus-visible {
+	background: var(--s-canvas);
+	box-shadow: var(--s-press-sm);
+	color: var(--s-ink);
+}
+
+body.iftp-btn-screen .iftp-btn-navmenu__link[aria-current="page"] {
+	box-shadow: var(--s-press-sm);
+	color: var(--s-brand);
+}
+
+body.iftp-btn-screen .iftp-btn-help {
+	width: 36px;
+	height: 36px;
+	border: 1px solid var(--s-line);
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-1);
+	color: var(--s-brand);
+	font-weight: 800;
+}
+
+body.iftp-btn-screen .iftp-btn-help:hover,
+body.iftp-btn-screen .iftp-btn-help:focus-visible {
+	border-color: var(--s-brand);
+}
+
+body.iftp-btn-screen .iftp-btn-help:active {
+	box-shadow: var(--s-press-sm);
+}
+
+/* Pill buttons: raised, and pressing one sinks it. The primary keeps a solid brand fill. */
+body.iftp-btn-screen .iftp-btn-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	border-radius: var(--iftp-r-pill);
+	font-weight: 700;
+}
+
+body.iftp-btn-screen .iftp-btn-btn > .iftp-btn-icon,
+body.iftp-btn-screen .iftp-btn-btn > .iftp-btn-sparkle,
+body.iftp-btn-screen .iftp-btn-more__item > .iftp-btn-icon {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	stroke-width: 2;
+}
+
+body.iftp-btn-screen .iftp-btn-btn--secondary,
+body.iftp-btn-screen .iftp-btn-btn--ai {
+	border: 1px solid var(--s-line);
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-1);
+	color: var(--s-ink);
+	transition: box-shadow 0.18s, transform 0.18s, color 0.15s;
+}
+
+body.iftp-btn-screen .iftp-btn-btn--secondary:hover:not(:disabled) {
+	border-color: var(--s-line-strong);
+	background: var(--s-canvas);
+	color: var(--s-ink);
+	transform: translateY(-1px);
+}
+
+body.iftp-btn-screen .iftp-btn-btn--secondary:active:not(:disabled),
+body.iftp-btn-screen .iftp-btn-btn--ai:active:not(:disabled) {
+	box-shadow: var(--s-press-sm);
+	transform: none;
+}
+
+body.iftp-btn-screen .iftp-btn-btn--ai {
+	background: var(--s-ai-bg);
+	color: var(--s-ai);
+}
+
+body.iftp-btn-screen .iftp-btn-btn--ai:hover:not(:disabled) {
+	background: var(--s-ai-bg);
+	color: var(--s-ai);
+	transform: translateY(-1px);
+}
+
+body.iftp-btn-screen .iftp-btn-btn--primary,
+body.iftp-btn-screen .iftp-btn-btn--primary:hover:not(:disabled),
+body.iftp-btn-screen .iftp-btn-btn--primary:active:not(:disabled) {
+	border: 1px solid transparent;
+	background: var(--s-brand-fill);
+	box-shadow: 0 8px 18px -8px rgb(0 40 80 / 55%);
+	color: var(--s-brand-ink);
+	transition: box-shadow 0.18s, transform 0.18s, filter 0.18s;
+}
+
+body.iftp-btn-screen .iftp-btn-btn--primary:hover:not(:disabled) {
+	filter: brightness(1.1);
+	transform: translateY(-1px);
+}
+
+body.iftp-btn-screen .iftp-btn-btn--primary:active:not(:disabled) {
+	box-shadow: inset 2px 2px 6px rgb(0 20 50 / 45%);
+	transform: none;
+}
+
+body.iftp-btn-screen .iftp-btn-btn--danger {
+	border: 1px solid transparent;
+	border-radius: var(--iftp-r-pill);
+}
+
+body.iftp-btn-screen .iftp-btn-btn:disabled {
+	box-shadow: none;
+}
+
+/* Fields: pressed in, pill-shaped. The checkout previews keep the look they are showing, so anything inside a preview is left alone. */
+body.iftp-btn-screen {
+	--s-ctl-h: 40px;
+}
+
+html body.iftp-btn-screen .wrap :is(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], input[type="tel"], input[type="date"], select):not([class*="preview"] *),
+html body.iftp-btn-screen .iftp-btn-field__control,
+html body.iftp-btn-screen .iftp-btn-filters__control,
+html body.iftp-btn-screen .iftp-btn-search__input,
+html body.iftp-btn-screen .iftp-btn-per-page__select,
+html body.iftp-btn-screen .iftp-btn-per-page__input,
+html body.iftp-btn-screen .iftp-btn-pagination__jump-input {
+	min-height: var(--s-ctl-h);
+	border: 1px solid var(--s-line);
+	border-radius: 999px;
+	background-color: var(--s-canvas);
+	box-shadow: var(--s-press);
+	color: var(--s-ink);
+	font-size: 13.5px;
+	font-weight: 500;
+}
+
+html body.iftp-btn-screen textarea.iftp-btn-field__control,
+html body.iftp-btn-screen textarea.iftp-btn-code-input,
+html body.iftp-btn-screen .wrap textarea:not([class*="preview"] *) {
+	border: 1px solid var(--s-line);
+	border-radius: 20px;
+	background-color: var(--s-canvas);
+	box-shadow: var(--s-press);
+	color: var(--s-ink);
+}
+
+html body.iftp-btn-screen .wrap :is(input, textarea)::placeholder {
+	color: var(--s-muted);
+	opacity: 1;
+}
+
+html body.iftp-btn-screen .wrap :is(input, select, textarea):hover:not(:focus):not([class*="preview"] *),
+html body.iftp-btn-screen .iftp-btn-field__control:hover:not(:focus),
+html body.iftp-btn-screen .iftp-btn-filters__control:hover:not(:focus),
+html body.iftp-btn-screen .iftp-btn-search__input:hover:not(:focus) {
+	border-color: var(--s-line-strong);
+	background-color: var(--s-canvas);
+}
+
+html body.iftp-btn-screen .wrap :is(input, select, textarea):focus:not([class*="preview"] *),
+html body.iftp-btn-screen .iftp-btn-field__control:focus,
+html body.iftp-btn-screen .iftp-btn-filters__control:focus,
+html body.iftp-btn-screen .iftp-btn-search__input:focus,
+html body.iftp-btn-screen .iftp-btn-per-page__select:focus,
+html body.iftp-btn-screen .iftp-btn-per-page__input:focus,
+html body.iftp-btn-screen .iftp-btn-pagination__jump-input:focus {
+	border-color: var(--s-focus-c);
+	background-color: var(--s-canvas);
+	box-shadow: var(--s-press), 0 0 0 var(--s-focus-w) var(--s-focus-c);
+	outline: none;
+}
+
+html body.iftp-btn-screen .iftp-btn-pagination__jump-input,
+html body.iftp-btn-screen .iftp-btn-per-page__select {
+	min-height: 36px;
+}
+
+html body.iftp-btn-screen .iftp-btn-btn:not(.iftp-btn-btn--link):not(.iftp-btn-btn--icon) {
+	min-height: var(--s-ctl-h);
+}
+
+html body.iftp-btn-screen .iftp-btn-btn--icon {
+	width: var(--s-ctl-h);
+	height: var(--s-ctl-h);
+	border-radius: 50%;
+	color: var(--s-brand);
+}
+
+/* A text prefix or suffix glued to its input: the group is the one pressed pill; the parts inside are flat, split by a hairline. */
+html body.iftp-btn-screen .iftp-btn-affix {
+	display: flex;
+	align-items: stretch;
+	overflow: hidden;
+	min-height: var(--s-ctl-h);
+	border: 1px solid var(--s-line);
+	border-radius: 999px;
+	background: var(--s-canvas);
+	box-shadow: var(--s-press);
+}
+
+html body.iftp-btn-screen .iftp-btn-affix:has(.iftp-btn-field__control--short) {
+	width: fit-content;
+	max-width: 100%;
+}
+
+html body.iftp-btn-screen .iftp-btn-affix:focus-within {
+	box-shadow: var(--s-press), 0 0 0 var(--s-focus-w) var(--s-focus-c);
+}
+
+html body.iftp-btn-screen .iftp-btn-affix__text {
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+	padding-inline: 16px;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--s-muted);
+}
+
+html body.iftp-btn-screen .iftp-btn-affix__text:first-child {
+	border-right: 1px solid var(--s-line);
+}
+
+html body.iftp-btn-screen .iftp-btn-affix__text:last-child:not(:first-child) {
+	border-left: 1px solid var(--s-line);
+}
+
+/* .wrap, so these beat the rule for every text input above and the field reads as one address. */
+html body.iftp-btn-screen .wrap .iftp-btn-affix input.iftp-btn-field__control {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	padding-block: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	line-height: normal;
+}
+
+html body.iftp-btn-screen .wrap .iftp-btn-affix input.iftp-btn-field__control:focus {
+	box-shadow: none;
+	outline: 0;
+}
+
+/* Open dropdown: stays pressed, with the focus ring. */
+body.iftp-btn-screen .iftp-btn-dropdown--open .iftp-btn-dropdown__button:not(.iftp-btn-bulk__select) {
+	background-color: var(--s-canvas);
+	box-shadow: var(--s-press), 0 0 0 var(--s-focus-w) var(--s-focus-c);
+}
+
+/* Floating bars: the entries toolbar and footer. */
+body.iftp-btn-screen .iftp-btn-card__header,
+body.iftp-btn-screen .iftp-btn-card__footer {
+	border: 1px solid var(--s-line);
+	border-radius: 24px;
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-1);
+}
+
+/* Segmented controls and tab bars: a pressed track with a raised pill for the current one. */
+body.iftp-btn-screen .iftp-btn-segmented,
+body.iftp-btn-screen .iftp-btn-tabs__list,
+body.iftp-btn-screen .iftp-btn-seg,
+html body.iftp-btn-screen .iftp-btn-tabs {
+	box-sizing: border-box;
+	height: var(--s-ctl-h);
+	min-height: 0;
+	padding: 4px;
+	align-items: stretch;
+	border: 1px solid var(--s-line);
+	border-radius: 999px;
+	background: var(--s-canvas);
+	box-shadow: var(--s-press);
+}
+
+/* Status tabs nest a list inside the nav. The list is the one visible track, so the nav around it is a bare wrapper. */
+html body.iftp-btn-screen .iftp-btn-tabs:has(> .iftp-btn-tabs__list) {
+	height: auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+body.iftp-btn-screen .iftp-btn-segmented__option,
+body.iftp-btn-screen .iftp-btn-seg__button,
+body.iftp-btn-screen .iftp-btn-seg__option > span,
+body.iftp-btn-screen .iftp-btn-tabs__link,
+body.iftp-btn-screen .iftp-btn-tabs__tab {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	min-height: 0;
+	padding-block: 0;
+	border-radius: var(--iftp-r-pill);
+	color: var(--s-muted);
+	font-weight: 700;
+	line-height: 1;
+	transition: background-color var(--iftp-fast) var(--iftp-ease), box-shadow var(--iftp-mid) var(--iftp-ease), color var(--iftp-fast) var(--iftp-ease);
+}
+
+body.iftp-btn-screen .iftp-btn-segmented__option:hover:not([aria-selected="true"]),
+body.iftp-btn-screen .iftp-btn-seg__button:hover:not([aria-pressed="true"]),
+body.iftp-btn-screen .iftp-btn-seg__option:hover > span,
+body.iftp-btn-screen .iftp-btn-tabs__tab:hover:not([aria-selected="true"]) {
+	background: none;
+	color: var(--s-ink);
+}
+
+body.iftp-btn-screen .iftp-btn-segmented__option[aria-selected="true"],
+body.iftp-btn-screen .iftp-btn-seg__button[aria-pressed="true"],
+body.iftp-btn-screen .iftp-btn-seg__option input:checked + span,
+body.iftp-btn-screen .iftp-btn-tabs__link--current,
+body.iftp-btn-screen .iftp-btn-tabs__link--current:hover,
+body.iftp-btn-screen .iftp-btn-tabs__tab[aria-selected="true"] {
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-1);
+	color: var(--s-ink);
+}
+
+/* Radio cards and switch rows */
+body.iftp-btn-screen .iftp-btn-segment__option,
+body.iftp-btn-screen .iftp-btn-np__toggle {
+	border: 1px solid var(--s-line);
+	border-radius: 20px;
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-1);
+}
+
+body.iftp-btn-screen .iftp-btn-segment__option:hover {
+	border-color: var(--s-line-strong);
+}
+
+body.iftp-btn-screen .iftp-btn-segment__option:has(input:checked) {
+	border-color: var(--s-brand);
+	background: var(--s-canvas);
+	box-shadow: var(--s-press-sm), inset 0 0 0 1px var(--s-brand);
+}
+
+/* Checkboxes in a label: a pressed square with a brand tick */
+body.iftp-btn-screen .iftp-btn-check input[type="checkbox"] {
+	appearance: none;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	border: 1px solid var(--s-line-strong);
+	border-radius: 7px;
+	background: var(--s-canvas);
+	box-shadow: var(--s-press-sm);
+	cursor: pointer;
+	transition: background-color 0.12s, box-shadow 0.12s;
+}
+
+body.iftp-btn-screen .iftp-btn-check input[type="checkbox"]:checked {
+	border-color: transparent;
+	background: var(--s-brand-fill);
+	box-shadow: none;
+}
+
+body.iftp-btn-screen .iftp-btn-check input[type="checkbox"]:checked::after {
+	display: block;
+	width: 5px;
+	height: 10px;
+	margin: 2px 0 0 6px;
+	border: solid #fff;
+	border-width: 0 2px 2px 0;
+	content: "";
+	transform: rotate(45deg);
+}
+
+body.iftp-btn-screen .wrap input[type="checkbox"]:not(.iftp-btn-switch):not(.iftp-btn-bcard__check),
+body.iftp-btn-screen .wrap input[type="radio"] {
+	border: 1.5px solid var(--s-line-strong);
+	background-color: var(--s-canvas);
+}
+
+/* Switches: a pressed track and a raised thumb. ui.js drags the thumb, so it keeps the same ::before and the same variables. */
+body.iftp-btn-screen input.iftp-btn-switch,
+body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__toggle input.iftp-btn-bcard__check {
+	position: relative;
+	width: 48px;
+	height: 28px;
+	border: 1px solid var(--s-line);
+	border-radius: 999px;
+	background: var(--s-canvas) none;
+	box-shadow: var(--s-press-sm);
+	touch-action: pan-y;
+}
+
+body.iftp-btn-screen input.iftp-btn-switch::before,
+body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__toggle input.iftp-btn-bcard__check::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	border-radius: 50%;
+	background: var(--s-canvas);
+	box-shadow: 2px 2px 5px var(--s-lo), -2px -2px 5px var(--s-hi), 0 0 0 1px var(--s-line);
+	transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+}
+
+body.iftp-btn-screen input.iftp-btn-switch:checked,
+body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__toggle input.iftp-btn-bcard__check:checked {
+	border-color: var(--s-line);
+	background: var(--s-canvas) none;
+	box-shadow: var(--s-press-sm);
+}
+
+body.iftp-btn-screen input.iftp-btn-switch:checked::before,
+body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__toggle input.iftp-btn-bcard__check:checked::before {
+	width: 20px;
+	height: 20px;
+	background: var(--s-brand-fill);
+	transform: translateX(20px);
+}
+
+/* Dragging: ui.js moves the thumb on a spring, setting where it is, how stretched and the shape of its edges every frame. */
+body.iftp-btn-screen input.iftp-btn-switch.is-dragging.is-dragging::before,
+body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__toggle input.iftp-btn-bcard__check.is-dragging.is-dragging::before {
+	border-radius: var(--iftp-br, 999px);
+
+	/* Over the :checked rule above, which would pin the thumb to an end whichever way it is dragged. */
+	transform: translate(var(--iftp-drag, 0), var(--iftp-ty, 0)) scale(var(--iftp-sx, 1), var(--iftp-sy, 1)) !important;
+	transition: none;
+}
+
+/* A modal is open: the page behind stays put, and the dialog's own scrolling doesn't leak into it. */
+html:has(body.iftp-btn-screen dialog[open]) {
+	overflow: hidden;
+}
+
+html:has(body.iftp-btn-screen) {
+	scrollbar-gutter: stable;
+}
+
+body.iftp-btn-screen dialog {
+	overscroll-behavior: contain;
+}
+
+/* Scroll bars: a slim pill that matches the canvas, instead of the browser's own. */
+@supports (-moz-appearance: none) {
+
+	html:has(body.iftp-btn-screen),
+	body.iftp-btn-screen * {
+		scrollbar-color: var(--s-thumb) transparent;
+		scrollbar-width: thin;
+	}
+}
+
+@supports not (-moz-appearance: none) {
+
+	/* Chrome ignores the ::-webkit-scrollbar pieces once a scrollbar-width is set, and a few older rules set one. */
+	html:has(body.iftp-btn-screen),
+	body.iftp-btn-screen * {
+		scrollbar-color: auto !important;
+		scrollbar-width: auto !important;
+	}
+
+	html:has(body.iftp-btn-screen)::-webkit-scrollbar,
+	body.iftp-btn-screen *::-webkit-scrollbar {
+		width: 14px;
+		height: 14px;
+	}
+
+	html:has(body.iftp-btn-screen)::-webkit-scrollbar-track,
+	body.iftp-btn-screen *::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	html:has(body.iftp-btn-screen)::-webkit-scrollbar-thumb,
+	body.iftp-btn-screen *::-webkit-scrollbar-thumb {
+		min-height: 36px;
+		border: 4px solid transparent;
+		border-radius: 99px;
+		background: var(--s-thumb) padding-box;
+	}
+
+	html:has(body.iftp-btn-screen)::-webkit-scrollbar-thumb:hover,
+	body.iftp-btn-screen *::-webkit-scrollbar-thumb:hover {
+		background: var(--s-thumb-hover) padding-box;
+	}
+
+	html:has(body.iftp-btn-screen)::-webkit-scrollbar-corner,
+	body.iftp-btn-screen *::-webkit-scrollbar-corner {
+		background: transparent;
+	}
+}
+
+/* The back links ("All buttons", "Back to the editor", "Back to payments") are real buttons, so they're easy to spot. */
+body.iftp-btn-screen .iftp-btn-editor__back a,
+body.iftp-btn-screen .iftp-btn-entry__back {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 16px 6px 6px;
+	border: 1px solid var(--s-line);
+	border-radius: 999px;
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-1);
+	color: var(--s-ink);
+	font-size: 13.5px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: box-shadow 0.15s, transform 0.15s;
+}
+
+body.iftp-btn-screen .iftp-btn-editor__back a svg,
+body.iftp-btn-screen .iftp-btn-entry__back svg {
+	box-sizing: content-box;
+	padding: 5px;
+	border-radius: 50%;
+	background: var(--s-brand-fill);
+	color: #fff;
+}
+
+body.iftp-btn-screen .iftp-btn-editor__back a:hover,
+body.iftp-btn-screen .iftp-btn-entry__back:hover {
+	transform: translateX(-3px);
+}
+
+body.iftp-btn-screen .iftp-btn-editor__back a:active,
+body.iftp-btn-screen .iftp-btn-entry__back:active {
+	box-shadow: var(--s-press-sm);
+}
+
+/* The sliding pill under a segmented control or tab bar (ui.js places it); the picked option itself goes clear. */
+body.iftp-btn-screen .has-slider {
+	isolation: isolate;
+}
+
+body.iftp-btn-screen .iftp-btn-seg.has-slider,
+body.iftp-btn-screen .iftp-btn-bfilter.has-slider,
+body.iftp-btn-screen .iftp-btn-segmented.has-slider,
+body.iftp-btn-screen .iftp-btn-pills.has-slider,
+body.iftp-btn-screen .iftp-btn-msg__views.has-slider {
+	position: relative;
+}
+
+body.iftp-btn-screen .has-slider > :not(.iftp-btn-slider) {
+	position: relative;
+	z-index: 1;
+}
+
+body.iftp-btn-screen .iftp-btn-slider {
+	position: absolute;
+	z-index: 0;
+	border: 1px solid var(--s-line);
+	border-radius: var(--iftp-r-pill, 999px);
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-1);
+	pointer-events: none;
+	transition:
+		left 400ms cubic-bezier(1, 0, 0.4, 1),
+		width 400ms cubic-bezier(1, 0, 0.4, 1),
+		top 400ms cubic-bezier(1, 0, 0.4, 1),
+		height 400ms cubic-bezier(1, 0, 0.4, 1);
+}
+
+body.iftp-btn-screen .iftp-btn-slider.is-still {
+	transition: none;
+}
+
+body.iftp-btn-screen .iftp-btn-slider[hidden] {
+	display: none;
+}
+
+body.iftp-btn-screen .has-slider [aria-pressed="true"],
+body.iftp-btn-screen .has-slider [aria-selected="true"],
+body.iftp-btn-screen .has-slider .iftp-btn-seg__option input:checked + span,
+body.iftp-btn-screen .has-slider .iftp-btn-pills__option input:checked + span {
+	background: transparent !important;
+	box-shadow: none !important;
+	color: var(--s-ink);
+}
+
+body.iftp-btn-screen .has-slider [aria-pressed="false"]:hover,
+body.iftp-btn-screen .has-slider [aria-selected="false"]:hover {
+	background: none;
+}
+
+/* The side columns scroll on their own, which clips whatever hangs outside them: a soft shadow there would be cut into a hard
+   edge. A tighter shadow fits inside the room they keep, and the end of the scroll fades out instead of being sliced. */
+body.iftp-btn-screen .wrap :is(.iftp-btn-editor__sticky, .iftp-btn-lookpage__sticky) > *,
+body.iftp-btn-screen .wrap :is(.iftp-btn-editor__sticky, .iftp-btn-lookpage__sticky) :is(.iftp-btn-preview, .iftp-btn-placeit) {
+	box-shadow: 3px 3px 8px var(--s-lo), -3px -3px 8px var(--s-hi);
+}
+
+@media (width > 1100px) {
+
+	body.iftp-btn-screen .wrap :is(.iftp-btn-editor__sticky, .iftp-btn-lookpage__sticky) {
+		-webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+		mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+	}
+}
+
+/* Links inside tables and detail rows keep their underline (it says "link"), but as a soft brand-coloured line. */
+body.iftp-btn-screen .iftp-btn-entries td a:not(.iftp-btn-btn),
+body.iftp-btn-screen .iftp-btn-entry dd a:not(.iftp-btn-btn),
+body.iftp-btn-screen .iftp-btn-entry td a:not(.iftp-btn-btn) {
+	color: var(--s-brand);
+	text-decoration-color: var(--s-line-strong);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: text-decoration-color 0.12s;
+}
+
+body.iftp-btn-screen .iftp-btn-entries td a:not(.iftp-btn-btn):hover,
+body.iftp-btn-screen .iftp-btn-entry dd a:not(.iftp-btn-btn):hover,
+body.iftp-btn-screen .iftp-btn-entry td a:not(.iftp-btn-btn):hover {
+	text-decoration-color: currentcolor;
+}
+
+body.iftp-btn-screen .iftp-btn-config__look-note {
+	margin: 0 0 10px;
+	padding: 0 4px;
+	color: var(--s-muted);
+	font-size: 12.5px;
+}
+
+/* Delete beside Save: a quiet danger pill, so it reads as a button next to the other pills, not stray red text. */
+body.iftp-btn-screen .iftp-btn-bcard__delete,
+body.iftp-btn-screen .iftp-btn-bcard__delete.iftp-btn-btn--link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 18px;
+	border: 1px solid var(--s-line);
+	border-radius: var(--iftp-r-pill);
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-1);
+	color: var(--iftp-failed);
+	text-decoration: none;
+}
+
+body.iftp-btn-screen .iftp-btn-bcard__delete.iftp-btn-btn--link:hover:not(:disabled) {
+	border-color: var(--iftp-failed);
+	background: var(--s-canvas);
+}
+
+body.iftp-btn-screen .iftp-btn-bcard__delete > .iftp-btn-icon {
+	width: 16px;
+	height: 16px;
+	stroke-width: 2;
+}
+
+/* Tables sit in a raised card; rows are told apart by a hairline, never by shadow alone. */
+body.iftp-btn-screen .iftp-btn-table thead th {
+	background: transparent;
+	color: var(--s-muted);
+}
+
+body.iftp-btn-screen .iftp-btn-table tbody tr {
+	background: transparent;
+}
+
+body.iftp-btn-screen .iftp-btn-table tbody tr:hover {
+	background: transparent;
+	box-shadow: inset 0 0 0 1px var(--s-line);
+}
+
+/* Meters and trackers: pressed in, with the brand gradient as the level. */
+body.iftp-btn-screen .iftp-btn-meter {
+	background: var(--s-canvas);
+	box-shadow: var(--s-press-sm);
+}
+
+/* The editor's save card */
+body.iftp-btn-screen .iftp-btn-editor__save {
+	border: 1px solid var(--s-line);
+	border-radius: 28px;
+	background: var(--s-canvas);
+	box-shadow: var(--s-raise-2);
+}
+
+/* Configuration: Backoffice has nothing to save, so the Save button leaves the row and the tab bar runs the full width. */
+html body.iftp-btn-screen .iftp-btn-config[data-tab="backoffice"] .iftp-btn-csettings__bar > .iftp-btn-config__save {
+	display: none;
+}
+
+html body.iftp-btn-screen .iftp-btn-csettings__bar > .iftp-btn-btn--primary {
+	min-height: var(--s-ctl-h);
+}
+
+/* Dark: the few surfaces older rules painted white, back onto the canvas. Logos keep their light chip so a dark mark stays legible. */
+html[data-theme="dark"] body.iftp-btn-screen .iftp-btn-btn--primary,
+html[data-theme="dark"] body.iftp-btn-screen .iftp-btn-btn--primary:hover:not(:disabled) {
+	color: #fff;
+}
+
+html[data-theme="dark"] body.iftp-btn-screen .iftp-btn-msg,
+html[data-theme="dark"] body.iftp-btn-screen .iftp-btn-bulk .iftp-btn-dropdown__button {
+	background: var(--s-canvas);
+}
+
+html[data-theme="dark"] body.iftp-btn-screen a:not([class]) {
+	color: var(--s-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body.iftp-btn-screen :is(.iftp-btn-btn, .iftp-btn-bcard, .iftp-btn-slider, .iftp-btn-more__toggle, .iftp-btn-tabs__tab, .iftp-btn-editor__back a, .iftp-btn-entry__back, .iftp-btn-menutoggle, .iftp-btn-navtoggle),
+	body.iftp-btn-screen :is(input.iftp-btn-switch, input.iftp-btn-bcard__check),
+	body.iftp-btn-screen :is(input.iftp-btn-switch, input.iftp-btn-bcard__check)::before {
+		transition: none;
+	}
+
+	body.iftp-btn-screen .iftp-btn-btn:hover,
+	body.iftp-btn-screen .iftp-btn-editor__back a:hover,
+	body.iftp-btn-screen .iftp-btn-entry__back:hover {
+		transform: none;
+	}
+}
+
+/* The tab track is 40px with 4px padding and a 1px border, so a tab is 30px; the sliding pill copies the tab's size and otherwise pokes out the bottom. */
+html body.iftp-btn-screen .iftp-btn-tabs:not(:has(> .iftp-btn-tabs__list)) .iftp-btn-tabs__tab {
+	height: 30px;
+	min-height: 0;
+}
+
+/* Same for the segmented switches: a button is the track's inner height (30px), so the pill never pokes out. */
+html body.iftp-btn-screen .iftp-btn-seg .iftp-btn-seg__button {
+	height: 30px;
+	min-height: 0;
+}

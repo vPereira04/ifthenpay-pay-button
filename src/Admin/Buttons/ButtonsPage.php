@@ -595,12 +595,9 @@ class ButtonsPage {
 		<header class="iftp-btn-masthead">
 			<div class="iftp-btn-masthead__brand">
 				<?php echo self::menu_controls(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup, escaped in nav_menu() and menu_toggle(). ?>
-				<a class="iftp-btn-masthead__home" href="<?php echo esc_url( self::list_url() ); ?>" title="<?php esc_attr_e( 'Pay buttons', 'ifthenpay-pay-button' ); ?>">
-					<img class="iftp-btn-masthead__logo" src="<?php echo esc_url( IFTP_BTN_URL . 'assets/img/logo-color.svg' ); ?>" alt="<?php esc_attr_e( 'ifthenpay, back to Pay buttons', 'ifthenpay-pay-button' ); ?>" width="94" height="24" />
-				</a>
-				<span class="iftp-btn-masthead__divider" aria-hidden="true"></span>
-				<div>
+				<div class="iftp-btn-masthead__text">
 					<h1 class="iftp-btn-masthead__title"><?php echo esc_html( $title ); ?></h1>
+					<?php echo self::by_line(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup, escaped inside. ?>
 				</div>
 				<?php echo $beside; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- callers escape it. ?>
 			</div>
@@ -609,6 +606,25 @@ class ButtonsPage {
 			<?php endif; ?>
 		</header>
 		<hr class="wp-header-end" />
+		<?php
+	}
+
+	/**
+	 * "by ifthenpay" under the title; the logo takes you back to the list.
+	 */
+	public static function by_line(): string {
+		return '<a class="iftp-btn-by" href="' . esc_url( self::list_url() ) . '" title="' . esc_attr__( 'Pay buttons', 'ifthenpay-pay-button' ) . '"><span class="iftp-btn-by__text">' . esc_html_x( 'by', 'followed by the ifthenpay logo', 'ifthenpay-pay-button' ) . '</span><img class="iftp-btn-by__logo" src="' . esc_url( IFTP_BTN_URL . 'assets/img/logo-color.svg' ) . '" alt="ifthenpay" width="70" height="18" /></a>';
+	}
+
+	/**
+	 * "Payments by ifthenpay" for the foot of a screen.
+	 */
+	public static function print_footer_credit(): void {
+		?>
+		<p class="iftp-btn-credit">
+			<span><?php esc_html_e( 'Payments by', 'ifthenpay-pay-button' ); ?></span>
+			<img class="iftp-btn-credit__logo" src="<?php echo esc_url( IFTP_BTN_URL . 'assets/img/logo-color.svg' ); ?>" alt="ifthenpay" width="74" height="19" />
+		</p>
 		<?php
 	}
 
@@ -719,9 +735,10 @@ class ButtonsPage {
 		$skipped   = '1' === get_user_meta( get_current_user_id(), self::WELCOME_SKIPPED_META, true );
 
 		$new  = $connected ? '<a class="iftp-btn-btn iftp-btn-btn--ai" data-iftp-tour="ai" href="' . esc_url( AiStudioPage::url( null ) ) . '">' . AiPanel::sparkle() . esc_html__( 'Build with AI', 'ifthenpay-pay-button' ) . '</a><a class="iftp-btn-btn iftp-btn-btn--primary" data-iftp-tour="new" href="' . esc_url( self::edit_url( 0 ) ) . '">' . self::icon( 'plus' ) . esc_html__( 'New button', 'ifthenpay-pay-button' ) . '</a>' : '';
+		$new  = $connected ? '<a class="iftp-btn-btn iftp-btn-btn--secondary" href="' . esc_url( add_query_arg( 'page', EntriesPage::PAGE_SLUG, admin_url( 'admin.php' ) ) ) . '">' . self::icon( 'list' ) . esc_html__( 'Payments', 'ifthenpay-pay-button' ) . '</a>' . $new : '';
 		$help = $connected ? '<button type="button" class="iftp-btn-help" data-iftp-help-open data-iftp-tour="help" aria-haspopup="dialog" aria-label="' . esc_attr__( 'Help: start from a template', 'ifthenpay-pay-button' ) . '" title="' . esc_attr__( 'Help: start from a template', 'ifthenpay-pay-button' ) . '">?</button>' : '';
 		?>
-		<div class="wrap iftp-btn-buttons iftp-btn-glass" data-iftp-buttons>
+		<div class="wrap iftp-btn-buttons iftp-btn-soft" data-iftp-buttons>
 			<?php self::print_header( __( 'Pay buttons', 'ifthenpay-pay-button' ), $new, $help ); ?>
 			<?php self::print_notice(); ?>
 
@@ -750,7 +767,7 @@ class ButtonsPage {
 						<li><?php echo self::icon( 'plug' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><span><strong><?php esc_html_e( 'A link for other plugins', 'ifthenpay-pay-button' ); ?></strong> <?php esc_html_e( 'so a form ifthenpay has no integration with can send its payer here.', 'ifthenpay-pay-button' ); ?></span></li>
 					</ul>
 					<div class="iftp-btn-empty__actions">
-						<a class="iftp-btn-btn iftp-btn-btn--primary" href="<?php echo esc_url( self::edit_url( 0 ) ); ?>"><?php esc_html_e( 'Create a button', 'ifthenpay-pay-button' ); ?></a>
+						<a class="iftp-btn-btn iftp-btn-btn--primary" href="<?php echo esc_url( self::edit_url( 0 ) ); ?>"><?php echo self::icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Create a button', 'ifthenpay-pay-button' ); ?></a>
 						<a class="iftp-btn-btn iftp-btn-btn--ai" href="<?php echo esc_url( AiStudioPage::url( null ) ); ?>"><?php echo AiPanel::sparkle(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Or describe it to the AI', 'ifthenpay-pay-button' ); ?></a>
 					</div>
 				</section>
@@ -798,6 +815,7 @@ class ButtonsPage {
 					<button type="button" class="iftp-btn-btn" data-iftp-bpage="next"><?php esc_html_e( 'Next', 'ifthenpay-pay-button' ); ?></button>
 				</nav>
 				<p class="iftp-btn-bnone" data-iftp-bnone hidden><?php esc_html_e( 'No buttons match.', 'ifthenpay-pay-button' ); ?></p>
+				<?php self::print_footer_credit(); ?>
 			<?php endif; ?>
 			<?php
 			if ( $connected ) {
@@ -1260,6 +1278,16 @@ class ButtonsPage {
 						</p>
 					</div>
 					<span class="iftp-btn-bcard__status"><?php echo esc_html( $button->active ? __( 'Active', 'ifthenpay-pay-button' ) : __( 'Inactive', 'ifthenpay-pay-button' ) ); ?></span>
+					<details class="iftp-btn-more" data-iftp-more>
+						<summary class="iftp-btn-more__toggle" aria-haspopup="menu" aria-expanded="false" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: the button's title */ __( 'More actions for %s', 'ifthenpay-pay-button' ), $button->title ) ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></summary>
+						<div class="iftp-btn-more__menu" role="menu">
+							<a class="iftp-btn-more__item" role="menuitem" href="<?php echo esc_url( DemoPage::url( $button->id ) ); ?>" target="_blank" rel="noopener"><?php echo self::icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Preview', 'ifthenpay-pay-button' ); ?></a>
+							<button type="button" class="iftp-btn-more__item iftp-btn-tool--live" role="menuitem" data-iftp-copy-text="<?php echo esc_attr( $shortcode ); ?>" data-iftp-copy-done="<?php esc_attr_e( 'Shortcode copied.', 'ifthenpay-pay-button' ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: the shortcode */ __( 'Copy shortcode %s', 'ifthenpay-pay-button' ), $shortcode ) ); ?>"><?php echo self::icon( 'code' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Copy shortcode', 'ifthenpay-pay-button' ); ?></button>
+							<button type="button" class="iftp-btn-more__item iftp-btn-tool--live" role="menuitem" data-iftp-qr="<?php echo esc_attr( $pay_link ); ?>" data-iftp-qr-name="<?php echo esc_attr( $button->title ); ?>" aria-label="<?php esc_attr_e( 'QR code for the pay link', 'ifthenpay-pay-button' ); ?>"><?php echo self::icon( 'qr' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'QR code', 'ifthenpay-pay-button' ); ?></button>
+							<a class="iftp-btn-more__item iftp-btn-more__item--live" role="menuitem" href="<?php echo esc_url( self::action_url( self::DUPLICATE_ACTION, $button->id ) ); ?>"><?php echo self::icon( 'copy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Duplicate', 'ifthenpay-pay-button' ); ?></a>
+							<a class="iftp-btn-more__item iftp-btn-more__item--danger" role="menuitem" href="<?php echo esc_url( self::action_url( self::DELETE_ACTION, $button->id ) ); ?>" data-iftp-confirm-delete="<?php echo esc_attr( $button->title ); ?>"><?php echo self::icon( 'trash' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Delete', 'ifthenpay-pay-button' ); ?></a>
+						</div>
+					</details>
 					<label class="iftp-btn-bcard__toggle">
 						<span class="screen-reader-text">
 							<?php
@@ -1328,16 +1356,9 @@ class ButtonsPage {
 			</div>
 
 			<div class="iftp-btn-bcard__foot">
-				<a class="iftp-btn-btn iftp-btn-btn--primary iftp-btn-bcard__edit" href="<?php echo esc_url( $edit ); ?>"><?php esc_html_e( 'Edit', 'ifthenpay-pay-button' ); ?></a>
+				<a class="iftp-btn-btn iftp-btn-btn--primary iftp-btn-bcard__edit" href="<?php echo esc_url( $edit ); ?>"><?php echo self::icon( 'pencil' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Edit', 'ifthenpay-pay-button' ); ?></a>
 				<button type="button" class="iftp-btn-btn iftp-btn-btn--primary iftp-btn-bcard__activate" data-iftp-activate-button><?php esc_html_e( 'Activate button', 'ifthenpay-pay-button' ); ?></button>
-				<span class="iftp-btn-bcard__tools">
-					<button type="button" class="iftp-btn-tool iftp-btn-tool--live" data-iftp-copy-text="<?php echo esc_attr( $shortcode ); ?>" data-iftp-copy-done="<?php esc_attr_e( 'Shortcode copied.', 'ifthenpay-pay-button' ); ?>" data-iftp-tip="<?php esc_attr_e( 'Copy shortcode', 'ifthenpay-pay-button' ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: the shortcode */ __( 'Copy shortcode %s', 'ifthenpay-pay-button' ), $shortcode ) ); ?>"><?php echo self::icon( 'code' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?></button>
-					<button type="button" class="iftp-btn-tool iftp-btn-tool--live" data-iftp-copy-text="<?php echo esc_attr( $pay_link ); ?>" data-iftp-copy-done="<?php esc_attr_e( 'Pay link copied.', 'ifthenpay-pay-button' ); ?>" data-iftp-tip="<?php esc_attr_e( 'Copy pay link', 'ifthenpay-pay-button' ); ?>" aria-label="<?php esc_attr_e( 'Copy pay link', 'ifthenpay-pay-button' ); ?>"><?php echo self::icon( 'link' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?></button>
-					<button type="button" class="iftp-btn-tool iftp-btn-tool--live" data-iftp-qr="<?php echo esc_attr( $pay_link ); ?>" data-iftp-qr-name="<?php echo esc_attr( $button->title ); ?>" data-iftp-tip="<?php esc_attr_e( 'QR code', 'ifthenpay-pay-button' ); ?>" aria-label="<?php esc_attr_e( 'QR code for the pay link', 'ifthenpay-pay-button' ); ?>"><?php echo self::icon( 'qr' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?></button>
-					<a class="iftp-btn-tool iftp-btn-tool--live" href="<?php echo esc_url( DemoPage::url( $button->id ) ); ?>" target="_blank" rel="noopener" data-iftp-tip="<?php esc_attr_e( 'Preview', 'ifthenpay-pay-button' ); ?>" aria-label="<?php esc_attr_e( 'Preview (opens in a new tab)', 'ifthenpay-pay-button' ); ?>"><?php echo self::icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?></a>
-					<a class="iftp-btn-tool" href="<?php echo esc_url( self::action_url( self::DUPLICATE_ACTION, $button->id ) ); ?>" data-iftp-tip="<?php esc_attr_e( 'Duplicate', 'ifthenpay-pay-button' ); ?>" aria-label="<?php esc_attr_e( 'Duplicate', 'ifthenpay-pay-button' ); ?>"><?php echo self::icon( 'copy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?></a>
-					<a class="iftp-btn-tool iftp-btn-tool--danger" href="<?php echo esc_url( self::action_url( self::DELETE_ACTION, $button->id ) ); ?>" data-iftp-confirm-delete="<?php echo esc_attr( $button->title ); ?>" data-iftp-tip="<?php esc_attr_e( 'Delete', 'ifthenpay-pay-button' ); ?>" aria-label="<?php esc_attr_e( 'Delete', 'ifthenpay-pay-button' ); ?>"><?php echo self::icon( 'trash' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?></a>
-				</span>
+				<button type="button" class="iftp-btn-btn iftp-btn-btn--secondary iftp-btn-bcard__paylink iftp-btn-tool--live" data-iftp-copy-text="<?php echo esc_attr( $pay_link ); ?>" data-iftp-copy-done="<?php esc_attr_e( 'Pay link copied.', 'ifthenpay-pay-button' ); ?>" aria-label="<?php esc_attr_e( 'Copy pay link', 'ifthenpay-pay-button' ); ?>"><?php echo self::icon( 'link' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Pay link', 'ifthenpay-pay-button' ); ?></button>
 			</div>
 		</li>
 		<?php
@@ -1399,6 +1420,8 @@ class ButtonsPage {
 	public static function icon( string $name ): string {
 		$paths = array(
 			'plus'     => '<path d="M12 5v14M5 12h14"/>',
+			'pencil'   => '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+			'save'     => '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
 			'code'     => '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
 			'link'     => '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
 			'eye'      => '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',

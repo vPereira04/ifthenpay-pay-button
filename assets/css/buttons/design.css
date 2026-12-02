@@ -62,7 +62,7 @@
 
 .iftp-btn-ecard--fold > .iftp-btn-ecard__intro:focus-visible,
 .iftp-btn-fold__summary:focus-visible {
-	outline: 2px solid var(--iftp-brand);
+	outline: var(--s-focus-w, 2px) solid var(--s-focus-c, var(--iftp-brand));
 	outline-offset: 2px;
 }
 
@@ -375,7 +375,7 @@ body.iftp-btn-screen .iftp-btn-looks__item:hover {
 	height: 6px;
 	margin-left: auto;
 	border-radius: 50%;
-	background: var(--iftp-brand);
+	background: var(--iftp-brand-fill, var(--iftp-brand));
 }
 
 /* In the list and the presets, attention effects rest until the card is pointed at, so a screen of buttons
@@ -903,7 +903,7 @@ body.iftp-btn-screen .iftp-btn-tags__chip:hover {
 	height: 6px;
 	margin-left: auto;
 	border-radius: 50%;
-	background: var(--iftp-brand);
+	background: var(--iftp-brand-fill, var(--iftp-brand));
 }
 
 .iftp-btn-codepair {

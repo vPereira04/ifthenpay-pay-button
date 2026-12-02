@@ -241,7 +241,7 @@ class ConfigurationPage {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag from the redirect after a checked save.
 			if ( isset( $_GET['iftp_notice'] ) ) {
 				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag from the redirect after a checked save.
-				$why = 'email_invalid' === $_GET['iftp_notice'] ? get_transient( ConfigurationForm::EMAIL_ERROR_KEY . get_current_user_id() ) : false;
+				$why = is_string( $_GET['iftp_notice'] ) && 'email_invalid' === sanitize_key( wp_unslash( $_GET['iftp_notice'] ) ) ? get_transient( ConfigurationForm::EMAIL_ERROR_KEY . get_current_user_id() ) : false;
 
 				if ( is_string( $why ) && '' !== $why ) {
 					delete_transient( ConfigurationForm::EMAIL_ERROR_KEY . get_current_user_id() );
@@ -262,7 +262,7 @@ class ConfigurationPage {
 				</div>
 				<p class="iftp-btn-editor__dirty" data-iftp-dirty hidden><?php esc_html_e( 'Unsaved changes', 'ifthenpay-pay-button' ); ?></p>
 				<?php // The Backoffice tab connects over AJAX; this button saves the other tabs. ?>
-				<button type="submit" class="iftp-btn-btn iftp-btn-btn--primary iftp-btn-config__save" form="<?php echo esc_attr( ConfigurationForm::FORM_ID ); ?>"><?php esc_html_e( 'Save Settings', 'ifthenpay-pay-button' ); ?></button>
+				<button type="submit" class="iftp-btn-btn iftp-btn-btn--primary iftp-btn-config__save" form="<?php echo esc_attr( ConfigurationForm::FORM_ID ); ?>"><?php echo ButtonsPage::icon( 'save' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Save Settings', 'ifthenpay-pay-button' ); ?></button>
 			</div>
 
 			<div class="iftp-btn-lookpage">

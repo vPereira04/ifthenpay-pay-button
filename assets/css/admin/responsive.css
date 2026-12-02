@@ -74,9 +74,26 @@
 	}
 
 	.iftp-btn-masthead__brand {
-		flex-direction: column;
-		align-items: flex-start;
+		flex-flow: row wrap;
+		align-items: center;
 		gap: 12px;
+		width: 100%;
+	}
+
+	/* Logo on its own line, then the title with its help button beside it. */
+	.iftp-btn-masthead__home {
+		flex: 0 0 100%;
+	}
+
+	/* Actions share the width instead of leaving one pill full and the other short. */
+	.iftp-btn-masthead__actions {
+		flex-wrap: wrap;
+		width: 100%;
+	}
+
+	.iftp-btn-masthead__actions > .iftp-btn-btn {
+		flex: 1 1 140px;
+		justify-content: center;
 	}
 
 	.iftp-btn-masthead__divider {

@@ -336,12 +336,12 @@ class Plugin {
 		self::register_split_style(
 			self::ADMIN_STYLE_HANDLE,
 			'assets/css/admin',
-			array( 'base', 'gateway', 'entries-toolbar', 'entries-table', 'entry-single', 'performance', 'new-payment', 'dashboard-and-controls', 'responsive', 'glass' )
+			array( 'base', 'gateway', 'entries-toolbar', 'entries-table', 'entry-single', 'performance', 'new-payment', 'dashboard-and-controls', 'responsive', 'soft' )
 		);
 		self::register_split_style(
 			'iftp-btn-buttons',
 			'assets/css/buttons',
-			array( 'list', 'editor', 'design', 'form-builder', 'checkout-settings', 'responsive', 'glass' ),
+			array( 'list', 'editor', 'design', 'form-builder', 'checkout-settings', 'responsive', 'soft' ),
 			array( self::ADMIN_STYLE_HANDLE )
 		);
 		// The preview colour mode is tiny and every screen with a preview needs it, so the shared UI script brings it along.

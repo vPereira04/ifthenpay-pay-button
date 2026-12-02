@@ -27,7 +27,7 @@ body.iftp-btn-screen .iftp-btn-dialog--payment {
 	width: 44px;
 	height: 44px;
 	border-radius: var(--iftp-r-md);
-	background: var(--iftp-brand-gradient);
+	background: var(--iftp-brand-fill, var(--iftp-brand));
 	color: #f4f9fd;
 	box-shadow: 0 8px 18px -8px rgb(0 96 156 / 70%);
 }
@@ -158,7 +158,7 @@ body.iftp-btn-screen .iftp-btn-np__amount-input[aria-invalid="true"] {
 
 .iftp-btn-np__chip--active {
 	border-color: var(--iftp-brand);
-	background: var(--iftp-brand);
+	background: var(--iftp-brand-fill, var(--iftp-brand));
 	color: #fff;
 }
 
@@ -275,7 +275,7 @@ body.iftp-btn-screen .iftp-btn-choice__input:checked::before {
 }
 
 .iftp-btn-choice:has(:focus-visible) {
-	outline: 2px solid var(--iftp-brand);
+	outline: var(--s-focus-w, 2px) solid var(--s-focus-c, var(--iftp-brand));
 	outline-offset: 2px;
 }
 
@@ -367,7 +367,7 @@ body.iftp-btn-screen input.iftp-btn-switch::before {
 }
 
 body.iftp-btn-screen input.iftp-btn-switch:checked {
-	background: var(--iftp-brand-gradient);
+	background: var(--iftp-brand-fill, var(--iftp-brand));
 }
 
 body.iftp-btn-screen input.iftp-btn-switch:checked::before {
@@ -395,7 +395,7 @@ body.iftp-btn-screen input.iftp-btn-switch:disabled {
 	padding: 16px 28px 20px;
 	border-top: 1px solid var(--iftp-line);
 	background: rgb(250 251 253 / 92%);
-	backdrop-filter: blur(8px);
+	backdrop-filter: var(--g-blur-soft);
 }
 
 .iftp-btn-np__summary {

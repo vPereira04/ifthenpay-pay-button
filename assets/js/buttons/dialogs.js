@@ -256,5 +256,63 @@
 		} );
 	}
 
+	// The "more" menus close on an outside click, on Esc (focus goes back to the toggle), and after a choice.
+	document.addEventListener( 'click', function ( event ) {
+		document.querySelectorAll( '[data-iftp-more][open]' ).forEach( function ( menu ) {
+			if ( ! menu.contains( event.target ) || event.target.closest( '.iftp-btn-more__item' ) ) {
+				menu.removeAttribute( 'open' );
+			}
+		} );
+	} );
+
+	document.addEventListener( 'keydown', function ( event ) {
+		const open = document.querySelector( '[data-iftp-more][open]' );
+
+		if ( ! open ) {
+			return;
+		}
+
+		if ( 'Escape' === event.key ) {
+			open.removeAttribute( 'open' );
+			open.querySelector( 'summary' ).focus();
+			return;
+		}
+
+		// Arrow keys walk the items, so it works like the menu it says it is.
+		const keys = [ 'ArrowDown', 'ArrowUp', 'Home', 'End' ];
+
+		if ( keys.indexOf( event.key ) === -1 || ! open.contains( event.target ) ) {
+			return;
+		}
+
+		const items = Array.prototype.filter.call( open.querySelectorAll( '[role="menuitem"]' ), function ( item ) {
+			return item.offsetParent !== null;
+		} );
+		const at = items.indexOf( document.activeElement );
+		let next = 0;
+
+		if ( 'End' === event.key ) {
+			next = items.length - 1;
+		} else if ( 'ArrowDown' === event.key ) {
+			next = at + 1 >= items.length ? 0 : at + 1;
+		} else if ( 'ArrowUp' === event.key ) {
+			next = at <= 0 ? items.length - 1 : at - 1;
+		}
+
+		if ( items[ next ] ) {
+			event.preventDefault();
+			items[ next ].focus();
+		}
+	} );
+
+	// The summary says whether its menu is open.
+	document.addEventListener( 'toggle', function ( event ) {
+		const menu = event.target;
+
+		if ( menu.matches && menu.matches( '[data-iftp-more]' ) ) {
+			menu.querySelector( 'summary' ).setAttribute( 'aria-expanded', menu.open ? 'true' : 'false' );
+		}
+	}, true );
+
 	bindTags( document );
 } )( ( window.iftpBtnButtonsParts = window.iftpBtnButtonsParts || {} ) );

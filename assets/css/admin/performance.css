@@ -192,7 +192,7 @@ body.iftp-btn-screen .iftp-btn-segmented__option[aria-selected="true"] {
 	color: #eef2f8;
 	box-shadow: var(--iftp-shadow-4);
 	pointer-events: none;
-	backdrop-filter: blur(8px);
+	backdrop-filter: var(--g-blur-soft);
 	transition:
 		transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
 		opacity 180ms ease;
