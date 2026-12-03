@@ -366,6 +366,8 @@
 		} );
 
 		list.addEventListener( 'click', function ( event ) {
+			// A select wrapped in a <label> would otherwise get this click passed on to it, and open the browser's own list.
+			event.preventDefault();
 			choose( event.target.closest( '[role="option"]' ) );
 		} );
 

@@ -45,6 +45,9 @@ class FormFields {
 	// Types another item can show or hide by: any input. An agreement's only answer is "ticked".
 	public const CONDITION_TYPES = self::INPUT_TYPES;
 	// is / not: one of the options, the number, or exactly the text; gt / lt: a number more or less than one; contains: a text with these words in it; filled / empty: any answer or none.
+	// What spot_key() makes: "@", the field's id (sanitize_key characters), a colon. A main option that merely starts with "@" doesn't match.
+	public const SPOT_KEY_PATTERN = '/^@[a-z0-9_-]+:/';
+
 	public const CONDITION_OPS = array( 'is', 'not', 'gt', 'lt', 'contains', 'filled', 'empty' );
 	public const VALUELESS_OPS = array( 'filled', 'empty' );
 	public const TICKED        = '1';

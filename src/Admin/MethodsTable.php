@@ -69,6 +69,19 @@ class MethodsTable {
 		$methods = array_filter( $this->settings->get_methods( $gateway_key ), static fn ( array $method ): bool => $method['visible'] ?? true );
 		$picked  = array() !== $picked ? array_map( 'strtoupper', $picked ) : array_map( 'strtoupper', array_column( $this->settings->get_enabled_methods( $gateway_key ), 'entity' ) );
 
+		// I always star one offered method: when the saved default isn't offered (or none is saved), the first offered one gets it.
+		$offered = array();
+
+		foreach ( $methods as $method ) {
+			if ( '' !== $method['account'] && in_array( strtoupper( $method['entity'] ), $picked, true ) ) {
+				$offered[] = strtoupper( $method['entity'] );
+			}
+		}
+
+		if ( array() !== $offered && ! in_array( strtoupper( $default_method ), $offered, true ) ) {
+			$default_method = $offered[0];
+		}
+
 		if ( array() === $methods ) {
 			?>
 			<p class="iftp-btn-methods__empty"><?php esc_html_e( 'No payment methods loaded yet. Reload this page to fetch them from ifthenpay.', 'ifthenpay-pay-button' ); ?></p>

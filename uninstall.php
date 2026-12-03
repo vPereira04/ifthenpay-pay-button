@@ -74,6 +74,8 @@ $iftp_btn_uninstall_site = static function (): void {
 
 	delete_option( 'iftp_btn_extras_db' );
 	delete_option( 'iftp_btn_db_version' );
+	delete_option( 'iftp_btn_spots_backfilled' );
+	delete_option( 'iftp_btn_spots_unguarded' );
 	delete_transient( 'iftp_btn_callback_resync_lock' );
 	delete_transient( 'iftp_btn_backfill_lock' );
 	delete_transient( 'iftp_btn_methods_catalog' );

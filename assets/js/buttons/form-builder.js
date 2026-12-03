@@ -1319,7 +1319,13 @@
 			} else if ( ! open ) {
 				sum.textContent = ( sp.sum || '%d' ).replace( '%d', added );
 			} else {
-				sum.textContent = total && parseInt( total.value, 10 ) > 0 ? sp.shareTotal : sp.noLimit;
+				const hasTotal = total && parseInt( total.value, 10 ) > 0;
+				const names = options.filter( function ( option, index ) {
+					return counts[ index ] === 0;
+				} );
+
+				// Name the open ones: an option added later starts with no number, and that is easy to miss.
+				sum.textContent = ( hasTotal ? sp.shareTotal : sp.noLimit ) + ( sp.openNamed ? ' ' + sp.openNamed.replace( '%s', names.join( ', ' ) ) : '' );
 			}
 		};
 

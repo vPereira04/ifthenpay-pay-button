@@ -87,7 +87,7 @@ body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bfilter__option[aria-pressed="true
 }
 
 .iftp-btn-soft .iftp-btn-bcard:hover {
-	border-color: var(--s-line-strong);
+	border-color: var(--s-line);
 	box-shadow: var(--s-raise-2);
 	transform: translateY(-3px);
 }
@@ -251,10 +251,18 @@ body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__paylink {
 	font-size: 13px;
 }
 
+/* The blue buttons on a card press in the same way as every other blue button: raised, then dark inner shadow only. */
 body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__edit.iftp-btn-btn--primary,
-body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__edit.iftp-btn-btn--primary:hover:not(:disabled) {
+body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__activate.iftp-btn-btn--primary,
+body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__edit.iftp-btn-btn--primary:hover:not(:disabled),
+body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__activate.iftp-btn-btn--primary:hover:not(:disabled) {
 	background: var(--s-brand-fill);
 	box-shadow: 0 8px 18px -8px rgb(0 40 80 / 55%);
+}
+
+body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__edit.iftp-btn-btn--primary:active:not(:disabled),
+body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__activate.iftp-btn-btn--primary:active:not(:disabled) {
+	box-shadow: inset 2px 2px 6px rgb(0 20 50 / 45%), inset -1px -1px 3px rgb(110 185 255 / 50%);
 }
 
 body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__paylink.is-done {
@@ -293,8 +301,9 @@ body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__paylink.is-done {
 	display: none;
 }
 
+
 .iftp-btn-soft .iftp-btn-more__toggle:hover {
-	border-color: var(--s-line-strong);
+	border-color: var(--s-line);
 }
 
 .iftp-btn-soft .iftp-btn-more__toggle:active,
@@ -364,7 +373,7 @@ body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard--off .iftp-btn-more__item--l
 }
 
 .iftp-btn-soft .iftp-btn-bcard--off:hover {
-	border-color: var(--s-line-strong);
+	border-color: var(--s-line);
 	box-shadow: var(--s-press-sm);
 	transform: none;
 }
@@ -508,7 +517,30 @@ body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bbatch__link {
 
 /* Pager */
 .iftp-btn-soft .iftp-btn-bpager {
-	margin-top: 20px;
+	margin: 24px 0 0;
+	gap: 20px;
+}
+
+.iftp-btn-soft .iftp-btn-bpager .iftp-btn-btn {
+	min-height: 32px;
+	padding-inline: 16px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.iftp-btn-soft .iftp-btn-bpager .iftp-btn-btn[data-iftp-bpage="next"] {
+	background: var(--s-brand-fill);
+	color: var(--s-brand-ink);
+}
+
+.iftp-btn-soft .iftp-btn-bpager .iftp-btn-btn:disabled {
+	opacity: 0.45;
+}
+
+.iftp-btn-soft .iftp-btn-bpager__status {
+	color: var(--s-ink);
+	font-weight: 600;
 }
 
 /* List view, wide screens: each button is a raised row with a pressed stub that holds the real preview. */
@@ -800,4 +832,14 @@ body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bbatch__link {
 	.iftp-btn-soft .iftp-btn-bcard:hover {
 		transform: none;
 	}
+}
+
+/* The "..." toggle, its menu items and the cards' halves sink in on hover or click: no border line while they do. */
+html body.iftp-btn-screen .iftp-btn-soft .iftp-btn-more__toggle:hover,
+html body.iftp-btn-screen .iftp-btn-soft .iftp-btn-more__toggle:active,
+html body.iftp-btn-screen .iftp-btn-soft .iftp-btn-more__item:hover,
+html body.iftp-btn-screen .iftp-btn-soft .iftp-btn-more__item:focus-visible,
+html body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__half--new:hover,
+html body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__half--ai:hover {
+	border-color: transparent;
 }

@@ -946,6 +946,54 @@ fieldset .iftp-btn-form__help {
 	color: color-mix(in srgb, var(--iftp-paid) 70%, var(--iftp-ink));
 }
 
+/* With pages: the quantity and the total sit under them, so every page shows both. */
+.iftp-btn-form__bar {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 18px;
+	margin: 12px 22px 0;
+	padding: 12px 0 0;
+	border-top: 1px solid var(--iftp-line, rgba(127, 127, 127, 0.2));
+}
+
+.iftp-btn-form__bar .iftp-btn-form__field--quantity {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+}
+
+.iftp-btn-form__bar-total {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	margin: 0 0 0 auto;
+	gap: 0;
+}
+
+.iftp-btn-form__bar-label {
+	color: var(--iftp-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.iftp-btn-form .iftp-btn-form__bar .iftp-btn-form__amount {
+	margin: 0;
+	font-size: 24px;
+}
+
+@media (max-width: 480px) {
+
+	.iftp-btn-form__bar {
+		margin: 10px 16px 0;
+	}
+}
+
 /* --------------------------------------------------------------------------
    Actions and footer
    -------------------------------------------------------------------------- */

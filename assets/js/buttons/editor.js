@@ -628,7 +628,22 @@
 			}
 		};
 
+		// One offered method is always the default: the first one offered takes over when there is none.
+		const ensureDefault = function () {
+			const radios = Array.from( table.querySelectorAll( '[data-iftp-method-default]' ) ).filter( function ( radio ) {
+				return ! radio.disabled;
+			} );
+
+			if ( radios.length && ! radios.some( function ( radio ) {
+				return radio.checked;
+			} ) ) {
+				radios[ 0 ].checked = true;
+			}
+		};
+
 		const syncStars = function () {
+			ensureDefault();
+
 			table.querySelectorAll( '[data-iftp-method-default]' ).forEach( function ( radio ) {
 				const star = radio.closest( 'td' ).querySelector( '[data-iftp-star]' );
 

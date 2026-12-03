@@ -628,9 +628,6 @@ class EntriesPage {
 			<?php $this->render_new_entry_dialog(); ?>
 			<?php $this->render_shared_ui(); ?>
 
-			<button type="button" class="iftp-btn-scroll-top" data-iftp-scroll-top aria-label="<?php esc_attr_e( 'Scroll to top', 'ifthenpay-pay-button' ); ?>" hidden>
-				<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M4.5 11.25 9 6.75l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-			</button>
 		</div>
 		<?php
 	}

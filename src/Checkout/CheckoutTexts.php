@@ -47,6 +47,7 @@ class CheckoutTexts {
 			/* translators: {min} and {max} stay as they are: the smallest and largest amount */
 			'between'          => __( 'Between {min} and {max}.', 'ifthenpay-pay-button' ),
 			'quantity'         => __( 'Quantity', 'ifthenpay-pay-button' ),
+			'total'            => __( 'Total', 'ifthenpay-pay-button' ),
 			'name'             => __( 'Name', 'ifthenpay-pay-button' ),
 			'email'            => __( 'Email', 'ifthenpay-pay-button' ),
 			'phone'            => __( 'Phone', 'ifthenpay-pay-button' ),
@@ -153,6 +154,7 @@ class CheckoutTexts {
 					'amount'     => __( 'Also in the popup\'s payment details.', 'ifthenpay-pay-button' ),
 					'between'    => __( 'Under the amount the payer types.', 'ifthenpay-pay-button' ),
 					'quantity'   => '',
+					'total'      => __( 'Beside the price on every page of a form with pages.', 'ifthenpay-pay-button' ),
 					'name'       => '',
 					'email'      => '',
 					'phone'      => '',

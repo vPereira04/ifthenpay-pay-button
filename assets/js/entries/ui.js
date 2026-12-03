@@ -14,7 +14,6 @@
 	ns.bindCopy = bindCopy;
 	ns.bindExportMenu = bindExportMenu;
 	ns.bindPopover = bindPopover;
-	ns.bindScrollButton = bindScrollButton;
 	ns.showToast = showToast;
 
 	// ---- Feedback ----
@@ -40,37 +39,6 @@
 				toast.hidden = true;
 			}, 5000 );
 		}
-	}
-
-	function bindScrollButton( wrap ) {
-		var btn = wrap.querySelector( '[data-iftp-scroll-top]' );
-
-		if ( ! btn ) {
-			return;
-		}
-
-		var reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' );
-		var queued = false;
-
-		window.addEventListener(
-			'scroll',
-			function () {
-				if ( queued ) {
-					return;
-				}
-
-				queued = true;
-				window.requestAnimationFrame( function () {
-					queued = false;
-					btn.hidden = window.scrollY <= 400;
-				} );
-			},
-			{ passive: true }
-		);
-
-		btn.addEventListener( 'click', function () {
-			window.scrollTo( { top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' } );
-		} );
 	}
 
 	// Delegated, since rows get swapped in by AJAX. Covers Copy link and the reference itself, on both pages.

@@ -30,6 +30,9 @@ class SpotCounter {
 	private const LOCK_PREFIX  = 'iftp_btn_spots_';
 	private const LOCK_TIMEOUT = 5;
 
+	// When a payment last started on a host that couldn't lock; the admin notice reads it.
+	private const UNGUARDED_OPTION = 'iftp_btn_spots_unguarded';
+
 	/**
 	 * Transactions storage.
 	 *
@@ -52,9 +55,10 @@ class SpotCounter {
 	 *
 	 * @param Button                                              $button The button.
 	 * @param array{total: int, options: array<string, int>}|null $taken  What it has taken, if the caller already counted.
+	 * @param bool                                                $fresh  Count from the database, not the cache.
 	 * @return SpotsLeft
 	 */
-	public function left( Button $button, ?array $taken = null ): array {
+	public function left( Button $button, ?array $taken = null, bool $fresh = false ): array {
 		$spots = $button->config['spots'];
 		$left  = array(
 			'total'   => null,
@@ -67,7 +71,7 @@ class SpotCounter {
 			return $left;
 		}
 
-		$taken = $taken ?? ( $this->transactions->spots_taken( array( $button->id ) )[ $button->id ] ?? array(
+		$taken = $taken ?? ( $this->transactions->spots_taken( array( $button->id ), $fresh )[ $button->id ] ?? array(
 			'total'   => 0,
 			'options' => array(),
 		) );
@@ -120,7 +124,8 @@ class SpotCounter {
 	 * @return true|WP_Error
 	 */
 	public function check( Button $button, array $options, int $count, array $extra = array() ) {
-		$left = $this->left( $button );
+		// Under the lock, so from the database: a cached count could miss a payment another server just took.
+		$left = $this->left( $button, null, true );
 
 		foreach ( $extra as $key ) {
 			$available = $left['extras'][ $key ] ?? null;
@@ -197,12 +202,23 @@ class SpotCounter {
 	public static function lock( int $button_id ): bool {
 		global $wpdb;
 
-		// A row comes back only when the lock was refused (0).
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a MySQL lock, nothing to cache.
-		$refused = $wpdb->query( $wpdb->prepare( 'SELECT 1 FROM DUAL WHERE GET_LOCK(%s, %d) = 0', self::lock_name( $button_id ), self::LOCK_TIMEOUT ) );
+		$got = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', self::lock_name( $button_id ), self::LOCK_TIMEOUT ) );
 
-		// A host without locks gives NULL or an error, so no row; I'd rather take the payment than refuse everyone.
-		return 1 !== $refused;
+		// 0 is a refusal. A host without locks gives NULL or an error; I'd rather take the payment than refuse
+		// everyone, but I note it so the admin sees that spots can't be guaranteed there.
+		if ( null === $got && ! self::unguarded_recently() ) {
+			update_option( self::UNGUARDED_OPTION, time(), false );
+		}
+
+		return '0' !== (string) $got;
+	}
+
+	/**
+	 * Whether a payment went through without the lock lately, i.e. the host can't guarantee the last spot.
+	 */
+	public static function unguarded_recently(): bool {
+		return (int) get_option( self::UNGUARDED_OPTION, 0 ) > time() - WEEK_IN_SECONDS;
 	}
 
 	/**

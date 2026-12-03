@@ -778,7 +778,7 @@ class ButtonEditor {
 		<div class="iftp-btn-field">
 			<label class="iftp-btn-field__label" for="iftp-btn-expiry-days"><?php esc_html_e( 'Expiry days', 'ifthenpay-pay-button' ); ?></label>
 			<input type="number" class="iftp-btn-field__control iftp-btn-field__control--short" id="iftp-btn-expiry-days" name="config[expiry_days]" min="1" max="365" step="1" inputmode="numeric" value="<?php echo esc_attr( $config['expiry_days'] > 0 ? (string) $config['expiry_days'] : '' ); ?>" placeholder="<?php echo esc_attr( (string) $this->settings->get_expiry_days() ); ?>" aria-describedby="iftp-btn-expiry-days-help" data-iftp-expiry-days />
-			<p class="iftp-btn-field__help" id="iftp-btn-expiry-days-help"><?php esc_html_e( 'After this many days an unpaid payment is marked Expired, and any spot it held opens again. Empty uses 3 days.', 'ifthenpay-pay-button' ); ?></p>
+			<p class="iftp-btn-field__help" id="iftp-btn-expiry-days-help"><?php esc_html_e( 'After this many days an unpaid payment is marked Expired, and any spot it held opens again. With limited spots, fewer days reopens abandoned or declined spots sooner. Empty uses 3 days.', 'ifthenpay-pay-button' ); ?></p>
 		</div>
 		<?php
 		self::close_card();

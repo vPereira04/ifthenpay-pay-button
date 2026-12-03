@@ -952,22 +952,28 @@ span.iftp-btn-studio__chat-open {
 	transition: opacity var(--iftp-slow) var(--iftp-ease), filter var(--iftp-slow) var(--iftp-ease);
 }
 
-/* The phone keeps its size; the stage grows around it and the chat stays in view beside it. */
-.iftp-btn-studio.is-phone .iftp-btn-studio__grid {
-	align-items: start;
-	height: auto;
-}
-
-.iftp-btn-studio.is-phone .iftp-btn-studio__chat {
-	position: sticky;
-	top: 46px;
-	height: max(620px, calc(100vh - 210px));
-}
-
 .iftp-btn-studio__frame[data-device="phone"] {
 	--iftp-scale: 0.85;
-	flex: none;
-	min-height: calc(844px * var(--iftp-scale) + 64px);
+}
+
+/* On a screen too small to fit the studio in the window, the phone keeps its size and the stage grows around it, the chat staying in view beside it. */
+@media (max-width: 1100px), (max-height: 699px) {
+
+	.iftp-btn-studio.is-phone .iftp-btn-studio__grid {
+		align-items: start;
+		height: auto;
+	}
+
+	.iftp-btn-studio.is-phone .iftp-btn-studio__chat {
+		position: sticky;
+		top: 46px;
+		height: max(620px, calc(100vh - 210px));
+	}
+
+	.iftp-btn-studio__frame[data-device="phone"] {
+		flex: none;
+		min-height: calc(844px * var(--iftp-scale) + 64px);
+	}
 }
 
 /* A slim, light frame: the page is the star, not the phone. */
@@ -994,8 +1000,8 @@ span.iftp-btn-studio__chat-open {
 	width: 380px;
 	height: 834px;
 	border-radius: 45px;
-	transform: scale(var(--iftp-scale));
-	transform-origin: 0 0;
+	/* Zoom, not a transform: the page inside is drawn at its final size, so its text stays sharp (a scaled bitmap blurs, most of all under a backdrop blur). */
+	zoom: var(--iftp-scale);
 }
 
 .iftp-btn-studio__frame.is-loading .iftp-btn-studio__iframe,
@@ -1552,15 +1558,15 @@ span.iftp-btn-studio__chat-open {
    -------------------------------------------------------------------------- */
 @media (min-width: 1101px) and (min-height: 700px) {
 
-	body:has(.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone)) #wpbody-content {
+	body:has(.iftp-btn-studio:not(.iftp-btn-studio--connect)) #wpbody-content {
 		padding-bottom: 0;
 	}
 
-	body:has(.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone)) #wpfooter {
+	body:has(.iftp-btn-studio:not(.iftp-btn-studio--connect)) #wpfooter {
 		display: none;
 	}
 
-	.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone) {
+	.iftp-btn-studio:not(.iftp-btn-studio--connect) {
 		display: flex;
 		flex-direction: column;
 		gap: 12px;
@@ -1569,16 +1575,16 @@ span.iftp-btn-studio__chat-open {
 		margin-bottom: 0;
 	}
 
-	.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone) .iftp-btn-masthead {
+	.iftp-btn-studio:not(.iftp-btn-studio--connect) .iftp-btn-masthead {
 		flex: none;
 		padding: 8px 16px;
 	}
 
-	.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone) .wp-header-end {
+	.iftp-btn-studio:not(.iftp-btn-studio--connect) .wp-header-end {
 		display: none;
 	}
 
-	.iftp-btn-studio:not(.iftp-btn-studio--connect, .is-phone) .iftp-btn-studio__grid {
+	.iftp-btn-studio:not(.iftp-btn-studio--connect) .iftp-btn-studio__grid {
 		flex: 1;
 		height: auto;
 		min-height: 0;

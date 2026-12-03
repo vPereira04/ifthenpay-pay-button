@@ -202,21 +202,47 @@
 		};
 
 		// Each drawing is as wide as it was drawn, so it is shrunk to fit its tile.
+		// All the reads come together and then all the writes, so the page lays out once and not once per tile.
 		const fitTiles = function () {
-			items.forEach( function ( item ) {
-				const stage = item.querySelector( '.iftp-btn-advpick__stage' );
-				const sample = item.querySelector( '[data-iftp-advanced-sample]' );
+			const parts = items.map( function ( item ) {
+				return { stage: item.querySelector( '.iftp-btn-advpick__stage' ), sample: item.querySelector( '[data-iftp-advanced-sample]' ) };
+			} ).filter( function ( part ) {
+				return part.stage && part.sample;
+			} );
+			const rooms = parts.map( function ( part ) {
+				return part.stage.clientWidth;
+			} );
+			const fresh = parts.filter( function ( part, index ) {
+				return rooms[ index ] > 0 && ! part.sample.dataset.iftpNatural;
+			} );
 
-				if ( stage && sample && stage.clientWidth > 0 ) {
-					fitWidth( sample, stage.clientWidth - 24 );
+			// A drawing's own width never changes, so it is measured once, at full size, and kept.
+			fresh.forEach( function ( part ) {
+				part.sample.style.zoom = '';
+			} );
+			fresh.forEach( function ( part ) {
+				part.sample.dataset.iftpNatural = String( Math.max( part.sample.getBoundingClientRect().width, part.sample.scrollWidth ) );
+			} );
+
+			parts.forEach( function ( part, index ) {
+				const natural = parseFloat( part.sample.dataset.iftpNatural );
+				const room = rooms[ index ] - 24;
+
+				if ( rooms[ index ] > 0 ) {
+					part.sample.style.zoom = natural > room && room > 0 ? String( Math.floor( ( room / natural ) * 100 ) / 100 ) : '';
 				}
 			} );
 		};
 
 		if ( window.ResizeObserver ) {
-			// The list is hidden until Advanced is picked and its fold may be closed; this fits it once it has a size.
-			new window.ResizeObserver( function () {
-				if ( library ) {
+			// The list is hidden until Advanced is picked and its fold may be closed; this fits it once it has a size, and again only when its width changes.
+			let seen = 0;
+
+			new window.ResizeObserver( function ( entries ) {
+				const width = Math.round( entries[ 0 ].contentRect.width );
+
+				if ( library && width !== seen ) {
+					seen = width;
 					fitTiles();
 				}
 			} ).observe( box.querySelector( '[data-iftp-advanced-grid]' ) );

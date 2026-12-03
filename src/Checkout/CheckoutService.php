@@ -160,9 +160,10 @@ class CheckoutService {
 	 * Whether a button can take a payment right now, or why not.
 	 *
 	 * @param Button $button The button.
+	 * @param bool   $test   A test from the demo page: it takes no spot, so sold out doesn't stop it.
 	 * @return true|WP_Error
 	 */
-	public function availability( Button $button ) {
+	public function availability( Button $button, bool $test = false ) {
 		if ( ! $button->active ) {
 			return new WP_Error( 'iftp_btn_inactive', CheckoutTexts::get( 'unavailable' ), array( 'status' => 404 ) );
 		}
@@ -171,7 +172,7 @@ class CheckoutService {
 			return new WP_Error( 'iftp_btn_not_ready', __( 'Payments are not set up on this site yet.', 'ifthenpay-pay-button' ), array( 'status' => 503 ) );
 		}
 
-		if ( Spots::limited( $button ) && SpotCounter::sold_out( $this->spots->left( $button ) ) ) {
+		if ( ! $test && Spots::limited( $button ) && SpotCounter::sold_out( $this->spots->left( $button ) ) ) {
 			return new WP_Error( 'iftp_btn_sold_out', CheckoutTexts::get( 'all_taken' ), array( 'status' => 410 ) );
 		}
 
@@ -197,7 +198,10 @@ class CheckoutService {
 			return new WP_Error( 'iftp_btn_rate_limited', CheckoutTexts::get( 'rate_limited' ), array( 'status' => 429 ) );
 		}
 
-		$available = $this->availability( $button );
+		// A payment from the demo page carries a signed token: it's a real payment, but its ref says TEST- and it takes no spot.
+		$test = is_scalar( $input[ TestMode::FIELD ] ?? null ) && TestMode::verify( $button->id, (string) $input[ TestMode::FIELD ] );
+
+		$available = $this->availability( $button, $test );
 
 		if ( is_wp_error( $available ) ) {
 			return $available;
@@ -266,7 +270,8 @@ class CheckoutService {
 		}
 
 		$snapshot = $extra + $snapshot;
-		$limited  = Spots::limited( $button );
+		// A test is never counted, so it needs neither the lock nor the check.
+		$limited = ! $test && Spots::limited( $button );
 
 		// Counting and taking the spot happen under one lock, or two payers could both get the last one.
 		if ( $limited && ! SpotCounter::lock( $button->id ) ) {
@@ -282,15 +287,6 @@ class CheckoutService {
 		}
 
 		$spot['hold_until'] = PaymentLinks::link_ends_at( $this->links->expiry_days( $button ) );
-
-		// A payment from the demo page carries a signed token: it's a real payment, but its ref says TEST- and it takes no spot.
-		$test = is_scalar( $input[ TestMode::FIELD ] ?? null ) && TestMode::verify( $button->id, (string) $input[ TestMode::FIELD ] );
-
-		if ( $test ) {
-			$spot['count']   = 0;
-			$spot['options'] = array();
-			$spot['extra']   = array();
-		}
 
 		$ref = $this->transactions->create_for_button( $button->id, $amount, $this->links->gateway_key_for( $button ), $snapshot, $link['reference'], esc_url_raw( $source ), $spot, $test );
 

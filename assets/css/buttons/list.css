@@ -282,7 +282,7 @@ body.iftp-btn-screen .iftp-btn-btoolbar .iftp-btn-btn {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
-	margin: 22px 0 0;
+	margin: 18px 0 0;
 }
 
 .iftp-btn-bsearch {
@@ -483,7 +483,7 @@ body.iftp-btn-screen .iftp-btn-bview .iftp-btn-bfilter__option {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
 	gap: 18px;
-	margin: 14px 0 0;
+	margin: 18px 0 0;
 	padding: 0;
 	list-style: none;
 }

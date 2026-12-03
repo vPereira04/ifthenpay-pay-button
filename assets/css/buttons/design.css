@@ -1042,3 +1042,25 @@ body.iftp-btn-screen .iftp-btn-spectrum__remove:disabled {
 		grid-column: 1 / -1;
 	}
 }
+
+/* The icon picker shows only the icons (the name is a tooltip and read by screen readers), so it stays on one row. The "None" option has no glyph, so it gets a small dash. */
+.iftp-btn-seg--icons .iftp-btn-seg__option > span {
+	min-width: 38px;
+	padding: 0 10px;
+}
+
+.iftp-btn-seg--icons .iftp-btn-seg__icon:empty {
+	display: inline-grid;
+	width: 16px;
+	height: 16px;
+	place-items: center;
+}
+
+.iftp-btn-seg--icons .iftp-btn-seg__icon:empty::before {
+	content: "";
+	width: 12px;
+	height: 0;
+	border-top: 1.75px solid currentcolor;
+	border-radius: 2px;
+	transform: rotate(-45deg);
+}

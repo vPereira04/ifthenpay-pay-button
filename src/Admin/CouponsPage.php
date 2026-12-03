@@ -31,6 +31,7 @@ class CouponsPage {
 	public const PAGE_SLUG   = 'iftp-btn-codes';
 	public const SAVE_ACTION = 'iftp_btn_save_coupon';
 	public const ROW_ACTION  = 'iftp_btn_coupon_row';
+	public const TOGGLE_AJAX = 'iftp_btn_coupon_toggle';
 
 	/**
 	 * Codes storage.
@@ -70,6 +71,7 @@ class CouponsPage {
 	public function register(): void {
 		add_action( 'admin_post_' . self::SAVE_ACTION, array( $this, 'save' ) );
 		add_action( 'admin_post_' . self::ROW_ACTION, array( $this, 'row_action' ) );
+		add_action( 'wp_ajax_' . self::TOGGLE_AJAX, array( $this, 'toggle' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 	}
 
@@ -106,6 +108,52 @@ class CouponsPage {
 		wp_enqueue_style( Plugin::ADMIN_STYLE_HANDLE );
 		wp_enqueue_style( 'iftp-btn-buttons' );
 		wp_enqueue_script( Plugin::UI_SCRIPT_HANDLE );
+
+		$css = Plugin::asset_path( 'assets/css/admin/codes.css' );
+		$js  = Plugin::asset_path( 'assets/js/codes.js' );
+
+		wp_enqueue_style( 'iftp-btn-codes', IFTP_BTN_URL . $css, array( 'iftp-btn-buttons' ), Plugin::asset_version( $css ) );
+		wp_enqueue_script( 'iftp-btn-codes', IFTP_BTN_URL . $js, array( Plugin::UI_SCRIPT_HANDLE ), Plugin::asset_version( $js ), true );
+		wp_localize_script(
+			'iftp-btn-codes',
+			'iftpBtnCodes',
+			array(
+				'url'    => admin_url( 'admin-ajax.php' ),
+				'action' => self::TOGGLE_AJAX,
+				'nonce'  => wp_create_nonce( self::TOGGLE_AJAX ),
+				'i18n'   => array(
+					'active'  => __( 'Active', 'ifthenpay-pay-button' ),
+					'off'     => __( 'Off', 'ifthenpay-pay-button' ),
+					'on_msg'  => __( 'Code switched on.', 'ifthenpay-pay-button' ),
+					'copied'  => __( 'Code copied.', 'ifthenpay-pay-button' ),
+					'off_msg' => __( 'Code switched off.', 'ifthenpay-pay-button' ),
+					'error'   => __( 'Could not change the code. Please try again.', 'ifthenpay-pay-button' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * AJAX: switches a code on or off from its card, without leaving the page.
+	 */
+	public function toggle(): void {
+		check_ajax_referer( self::TOGGLE_AJAX );
+
+		if ( ! current_user_can( Plugin::admin_cap() ) ) {
+			wp_send_json_error( array( 'message' => __( 'Sorry, you are not allowed to do that.', 'ifthenpay-pay-button' ) ), 403 );
+		}
+
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked by check_ajax_referer() above.
+		$id     = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+		$active = isset( $_POST['active'] ) && '1' === sanitize_key( wp_unslash( $_POST['active'] ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		if ( null === $this->coupons->find( $id ) ) {
+			wp_send_json_error( array( 'message' => __( 'That code no longer exists.', 'ifthenpay-pay-button' ) ), 404 );
+		}
+
+		$this->coupons->set_active( $id, $active );
+		wp_send_json_success( array( 'active' => $active ) );
 	}
 
 	/**
@@ -228,37 +276,37 @@ class CouponsPage {
 			}
 			?>
 
-			<section class="iftp-btn-panel" aria-labelledby="iftp-btn-codes-title">
-				<div class="iftp-btn-panel__intro">
-					<h2 id="iftp-btn-codes-title" class="iftp-btn-panel__title"><?php esc_html_e( 'Your codes', 'ifthenpay-pay-button' ); ?></h2>
-					<p class="iftp-btn-panel__description"><?php esc_html_e( 'A button\'s checkout shows a "Have a discount code?" link once a code can be used on it. A payment that fails or expires gives its use back.', 'ifthenpay-pay-button' ); ?></p>
-				</div>
-				<div class="iftp-btn-panel__body">
-					<?php if ( array() === $coupons ) : ?>
-						<p><?php esc_html_e( 'No codes yet. Add one and payers can use it right away.', 'ifthenpay-pay-button' ); ?></p>
-					<?php else : ?>
-						<div class="iftp-btn-table-wrap" role="region" aria-labelledby="iftp-btn-codes-title" tabindex="0">
-							<table class="iftp-btn-table">
-								<thead>
-									<tr>
-										<th class="iftp-btn-table__head" scope="col"><?php esc_html_e( 'Code', 'ifthenpay-pay-button' ); ?></th>
-										<th class="iftp-btn-table__head" scope="col"><?php esc_html_e( 'Takes off', 'ifthenpay-pay-button' ); ?></th>
-										<th class="iftp-btn-table__head" scope="col"><?php esc_html_e( 'Used', 'ifthenpay-pay-button' ); ?></th>
-										<th class="iftp-btn-table__head" scope="col"><?php esc_html_e( 'Valid', 'ifthenpay-pay-button' ); ?></th>
-										<th class="iftp-btn-table__head" scope="col"><?php esc_html_e( 'On', 'ifthenpay-pay-button' ); ?></th>
-										<th class="iftp-btn-table__head" scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'ifthenpay-pay-button' ); ?></span></th>
-									</tr>
-								</thead>
-								<tbody>
-									<?php foreach ( $coupons as $coupon ) : ?>
-										<?php $this->print_row( $coupon, $used[ $coupon['id'] ] ?? 0 ); ?>
-									<?php endforeach; ?>
-								</tbody>
-							</table>
+			<section class="iftp-btn-panel iftp-btn-panel--stack" aria-labelledby="iftp-btn-codes-title">
+				<div class="iftp-btn-panel__intro iftp-btn-codes__intro">
+					<div class="iftp-btn-codes__text">
+						<h2 id="iftp-btn-codes-title" class="iftp-btn-panel__title"><?php esc_html_e( 'Your codes', 'ifthenpay-pay-button' ); ?></h2>
+						<p class="iftp-btn-panel__description"><?php esc_html_e( 'A button\'s checkout shows a "Have a discount code?" link once a code can be used on it. A payment that fails or expires gives its use back.', 'ifthenpay-pay-button' ); ?></p>
+					</div>
+					<?php if ( array() !== $coupons ) : ?>
+					<div class="iftp-btn-ticketbar">
+						<div class="iftp-btn-bfilter iftp-btn-bview" role="group" aria-label="<?php esc_attr_e( 'Layout', 'ifthenpay-pay-button' ); ?>">
+							<button type="button" class="iftp-btn-bfilter__option" data-iftp-ticket-view="grid" aria-pressed="true" aria-label="<?php esc_attr_e( 'Grid view', 'ifthenpay-pay-button' ); ?>" data-iftp-tip="<?php esc_attr_e( 'Grid view', 'ifthenpay-pay-button' ); ?>"><?php echo ButtonsPage::icon( 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?></button>
+							<button type="button" class="iftp-btn-bfilter__option" data-iftp-ticket-view="list" aria-pressed="false" aria-label="<?php esc_attr_e( 'List view', 'ifthenpay-pay-button' ); ?>" data-iftp-tip="<?php esc_attr_e( 'List view', 'ifthenpay-pay-button' ); ?>"><?php echo ButtonsPage::icon( 'list' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?></button>
 						</div>
+					</div>
 					<?php endif; ?>
 				</div>
+				<?php if ( array() === $coupons ) : ?>
+					<div class="iftp-btn-panel__body">
+						<p><?php esc_html_e( 'No codes yet. Add one and payers can use it right away.', 'ifthenpay-pay-button' ); ?></p>
+					</div>
+				<?php endif; ?>
 			</section>
+
+			<?php if ( array() !== $coupons ) : ?>
+				<div class="iftp-btn-codes__list">
+					<ul class="iftp-btn-ticketlist" data-iftp-ticketlist>
+						<?php foreach ( $coupons as $coupon ) : ?>
+							<?php $this->print_card( $coupon, $used[ $coupon['id'] ] ?? 0 ); ?>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endif; ?>
 
 			<?php
 			if ( $form_on ) {
@@ -270,52 +318,86 @@ class CouponsPage {
 	}
 
 	/**
-	 * One row of the list.
+	 * One code of the list, drawn as a ticket: what it takes off on the left, then the code, who can use it and for how long.
 	 *
 	 * @param array<string, mixed> $coupon A code.
 	 * @param int                  $used   How many payments hold it.
 	 * @phpstan-param Coupon $coupon
 	 */
-	private function print_row( array $coupon, int $used ): void {
+	private function print_card( array $coupon, int $used ): void {
 		$format   = (string) get_option( 'date_format' );
-		$now      = time();
 		$off      = CouponStore::TYPE_PERCENT === $coupon['type'] ? rtrim( rtrim( number_format( $coupon['value'], 2, '.', '' ), '0' ), '.' ) . ' %' : CheckoutService::format_money( $coupon['value'] );
-		$ended    = $coupon['expires_at'] > 0 && $coupon['expires_at'] < $now;
-		$valid    = '';
-		$toggle   = wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ROW_ACTION . '&do=toggle&id=' . $coupon['id'] ), self::ROW_ACTION . '_toggle_' . $coupon['id'] );
+		$ended    = $coupon['expires_at'] > 0 && $coupon['expires_at'] < time();
 		$delete   = wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ROW_ACTION . '&do=delete&id=' . $coupon['id'] ), self::ROW_ACTION . '_delete_' . $coupon['id'] );
+		$share    = $coupon['max_uses'] > 0 ? min( 100, (int) round( $used / $coupon['max_uses'] * 100 ) ) : 0;
 		$only_for = array() === $coupon['button_ids'] ? __( 'All buttons', 'ifthenpay-pay-button' ) : sprintf(
 			/* translators: %d: how many buttons */
 			_n( '%d button', '%d buttons', count( $coupon['button_ids'] ), 'ifthenpay-pay-button' ),
 			count( $coupon['button_ids'] )
 		);
 
+		if ( $coupon['min_amount'] > 0 ) {
+			/* translators: %s: an amount */
+			$only_for .= ' · ' . sprintf( __( 'from %s', 'ifthenpay-pay-button' ), CheckoutService::format_money( $coupon['min_amount'] ) );
+		}
+
 		if ( $coupon['starts_at'] > 0 || $coupon['expires_at'] > 0 ) {
 			$valid = ( $coupon['starts_at'] > 0 ? Dates::local( $format, $coupon['starts_at'] ) : '…' ) . ' – ' . ( $coupon['expires_at'] > 0 ? Dates::local( $format, $coupon['expires_at'] ) : '…' );
 		} else {
 			$valid = __( 'No end date', 'ifthenpay-pay-button' );
 		}
+
+		$status = $ended ? __( 'Ended', 'ifthenpay-pay-button' ) : ( $coupon['active'] ? __( 'Active', 'ifthenpay-pay-button' ) : __( 'Off', 'ifthenpay-pay-button' ) );
 		?>
-		<tr class="iftp-btn-table__row">
-			<td>
-				<strong><?php echo esc_html( $coupon['code'] ); ?></strong>
-				<br /><span class="iftp-btn-field__help"><?php echo esc_html( $only_for ); ?><?php echo $coupon['min_amount'] > 0 ? esc_html( ' · ' . sprintf( /* translators: %s: an amount */ __( 'from %s', 'ifthenpay-pay-button' ), CheckoutService::format_money( $coupon['min_amount'] ) ) ) : ''; ?></span>
-			</td>
-			<td><?php echo esc_html( $off ); ?></td>
-			<td><?php echo esc_html( $coupon['max_uses'] > 0 ? $used . ' / ' . $coupon['max_uses'] : (string) $used ); ?></td>
-			<td>
-				<?php echo esc_html( $valid ); ?>
-				<?php if ( $ended ) : ?>
-					<br /><span class="iftp-btn-field__help"><?php esc_html_e( 'Ended', 'ifthenpay-pay-button' ); ?></span>
+		<li class="iftp-btn-ticket<?php echo $coupon['active'] && ! $ended ? '' : ' iftp-btn-ticket--off'; ?><?php echo $ended ? ' iftp-btn-ticket--ended' : ''; ?>" data-iftp-code-card>
+			<div class="iftp-btn-ticket__top">
+				<span class="iftp-btn-ticket__status" data-iftp-code-status><?php echo esc_html( $status ); ?></span>
+				<label class="iftp-btn-ticket__toggle">
+					<span class="screen-reader-text">
+						<?php
+						/* translators: %s: the discount code */
+						echo esc_html( sprintf( __( 'Let payers use %s', 'ifthenpay-pay-button' ), $coupon['code'] ) );
+						?>
+					</span>
+					<input type="checkbox" class="iftp-btn-switch" data-iftp-code-toggle="<?php echo esc_attr( (string) $coupon['id'] ); ?>" data-ended="<?php echo $ended ? '1' : '0'; ?>" <?php checked( $coupon['active'] ); ?> />
+				</label>
+			</div>
+			<button type="button" class="iftp-btn-ticket__chip" data-iftp-copy-code="<?php echo esc_attr( $coupon['code'] ); ?>" title="<?php esc_attr_e( 'Copy the code', 'ifthenpay-pay-button' ); ?>">
+				<span class="iftp-btn-ticket__code"><?php echo esc_html( $coupon['code'] ); ?></span>
+				<?php echo ButtonsPage::icon( 'copy' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?>
+				<span class="screen-reader-text">
+					<?php
+					/* translators: %s: the discount code */
+					echo esc_html( sprintf( __( 'Copy %s', 'ifthenpay-pay-button' ), $coupon['code'] ) );
+					?>
+				</span>
+			</button>
+			<p class="iftp-btn-ticket__off"><strong class="iftp-btn-ticket__amount"><?php echo esc_html( $off ); ?></strong> <span><?php esc_html_e( 'off', 'ifthenpay-pay-button' ); ?></span></p>
+			<div class="iftp-btn-ticket__uses">
+				<?php if ( $coupon['max_uses'] > 0 ) : ?>
+					<span class="iftp-btn-ticket__meter" aria-hidden="true"><i style="width:<?php echo esc_attr( (string) $share ); ?>%"></i></span>
 				<?php endif; ?>
-			</td>
-			<td><?php echo $coupon['active'] ? esc_html__( 'Yes', 'ifthenpay-pay-button' ) : esc_html__( 'No', 'ifthenpay-pay-button' ); ?></td>
-			<td>
-				<a class="iftp-btn-btn iftp-btn-btn--secondary" href="<?php echo esc_url( self::url( array( 'edit' => $coupon['id'] ) ) ); ?>"><?php esc_html_e( 'Edit', 'ifthenpay-pay-button' ); ?></a>
-				<a class="iftp-btn-btn iftp-btn-btn--secondary" href="<?php echo esc_url( $toggle ); ?>"><?php echo $coupon['active'] ? esc_html__( 'Switch off', 'ifthenpay-pay-button' ) : esc_html__( 'Switch on', 'ifthenpay-pay-button' ); ?></a>
-				<a class="iftp-btn-btn iftp-btn-btn--secondary" href="<?php echo esc_url( $delete ); ?>" onclick="return confirm( '<?php echo esc_js( __( 'Delete this code? Payments that used it keep what they paid.', 'ifthenpay-pay-button' ) ); ?>' );"><?php esc_html_e( 'Delete', 'ifthenpay-pay-button' ); ?></a>
-			</td>
-		</tr>
+				<span class="iftp-btn-ticket__count">
+					<?php
+					echo esc_html(
+						$coupon['max_uses'] > 0
+							/* translators: 1: times used, 2: the limit */
+							? sprintf( __( '%1$d of %2$d used', 'ifthenpay-pay-button' ), $used, $coupon['max_uses'] )
+							/* translators: %d: times used */
+							: sprintf( _n( 'Used %d time', 'Used %d times', $used, 'ifthenpay-pay-button' ), $used )
+					);
+					?>
+				</span>
+			</div>
+			<div class="iftp-btn-ticket__meta">
+				<span class="iftp-btn-ticket__scope"><?php echo esc_html( $only_for ); ?></span>
+				<span class="iftp-btn-ticket__valid"><?php echo esc_html( $valid ); ?></span>
+			</div>
+			<div class="iftp-btn-ticket__foot">
+				<a class="iftp-btn-btn iftp-btn-btn--primary" href="<?php echo esc_url( self::url( array( 'edit' => $coupon['id'] ) ) ); ?>"><?php echo ButtonsPage::icon( 'pencil' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?><?php esc_html_e( 'Edit', 'ifthenpay-pay-button' ); ?></a>
+				<a class="iftp-btn-btn iftp-btn-btn--secondary iftp-btn-ticket__delete" href="<?php echo esc_url( $delete ); ?>" onclick="return confirm( '<?php echo esc_js( __( 'Delete this code? Payments that used it keep what they paid.', 'ifthenpay-pay-button' ) ); ?>' );"><?php esc_html_e( 'Delete', 'ifthenpay-pay-button' ); ?></a>
+			</div>
+		</li>
 		<?php
 	}
 

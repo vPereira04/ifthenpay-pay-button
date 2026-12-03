@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Ifthenpay\PayButton\Repository;
 
+use Ifthenpay\PayButton\Buttons\FormFields;
 use Ifthenpay\PayButton\Checkout\TestMode;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -115,9 +116,18 @@ class TransactionStore {
         ) {$charset_collate};"
 		);
 
-		// Payments from before spots each took one, so a button that turns on a limit counts them.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade on the plugin's own table.
-		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET spots = 1 WHERE button_id > 0 AND spots = 0', $table ) );
+		// Payments from before spots each took one, so a button that turns on a limit counts them. Once only: a test
+		// payment takes none, and this ran on every release before, which handed old tests a spot each.
+		if ( '1' !== (string) get_option( 'iftp_btn_spots_backfilled', '' ) ) {
+			$test_refs = $wpdb->esc_like( TestMode::PREFIX ) . '%';
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade on the plugin's own table.
+			$wpdb->query( $wpdb->prepare( 'UPDATE %i SET spots = 1 WHERE button_id > 0 AND spots = 0 AND ref NOT LIKE %s', $table, $test_refs ) );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- gives back what that old upgrade took.
+			$wpdb->query( $wpdb->prepare( "UPDATE %i SET spots = 0, spot_option = '' WHERE ref LIKE %s AND spots > 0", $table, $test_refs ) );
+			update_option( 'iftp_btn_spots_backfilled', '1', false );
+		}
+
 		wp_cache_set( 'last_changed', microtime(), self::CACHE_GROUP );
 
 		// Autoloaded, since boot() reads it on every request.
@@ -165,6 +175,13 @@ class TransactionStore {
 	public function create_for_button( int $button_id, float $amount, string $gateway_key, array $snapshot, string $external_ref, string $source_url, array $spot, bool $test = false ): ?string {
 		$ref = $test ? $this->unique_ref( TestMode::PREFIX, 10 ) : $this->unique_ref( 'IFTP_', 10 );
 
+		// A test never holds a spot, whatever the caller passed.
+		if ( $test ) {
+			$spot['count']   = 0;
+			$spot['options'] = array();
+			$spot['extra']   = array();
+		}
+
 		$inserted = $this->insert(
 			array(
 				'ref'            => $ref,
@@ -189,9 +206,10 @@ class TransactionStore {
 	 * write or until the first of those holds runs out, whichever comes first, so the checkout never sees a stale count.
 	 *
 	 * @param array<int, int> $button_ids The buttons' post IDs.
+	 * @param bool            $fresh      Read the database, not the cache: for the count taken under the checkout lock.
 	 * @return array<int, array{total: int, options: array<string, int>}> Keyed by button ID; buttons with none are left out.
 	 */
-	public function spots_taken( array $button_ids ): array {
+	public function spots_taken( array $button_ids, bool $fresh = false ): array {
 		global $wpdb;
 
 		$button_ids = array_values( array_unique( array_filter( array_map( 'intval', $button_ids ) ) ) );
@@ -201,7 +219,7 @@ class TransactionStore {
 		}
 
 		$cache_key = 'spots_' . $this->last_changed() . '_' . md5( implode( ',', $button_ids ) );
-		$cached    = wp_cache_get( $cache_key, self::CACHE_GROUP );
+		$cached    = $fresh ? false : wp_cache_get( $cache_key, self::CACHE_GROUP );
 
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -211,7 +229,7 @@ class TransactionStore {
 		$placeholders = implode( ', ', array_fill( 0, count( $button_ids ), '%d' ) );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- custom plugin table, cached below; $placeholders is only %d markers, and the values go in as one array.
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT button_id, spot_option, SUM(spots) AS taken, MIN(CASE WHEN status <> %s THEN hold_until END) AS held_until FROM %i WHERE button_id IN ({$placeholders}) AND spots > 0 AND (status = %s OR (status <> %s AND hold_until >= %d)) GROUP BY button_id, spot_option", array_merge( array( self::STATUS_PAID, self::table_name() ), $button_ids, array( self::STATUS_PAID, self::STATUS_EXPIRED, $now ) ) ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT button_id, spot_option, SUM(spots) AS taken, MIN(CASE WHEN status <> %s THEN hold_until END) AS held_until FROM %i WHERE button_id IN ({$placeholders}) AND spots > 0 AND ref NOT LIKE %s AND (status = %s OR (status <> %s AND hold_until >= %d)) GROUP BY button_id, spot_option", array_merge( array( self::STATUS_PAID, self::table_name() ), $button_ids, array( $wpdb->esc_like( TestMode::PREFIX ) . '%', self::STATUS_PAID, self::STATUS_EXPIRED, $now ) ) ), ARRAY_A );
 
 		$taken = array();
 		// A hold counts up to and including its hold_until second, so the count changes the second after.
@@ -235,7 +253,7 @@ class TransactionStore {
 			$main = 0;
 
 			foreach ( explode( "\n", (string) $row['spot_option'] ) as $option ) {
-				if ( '@' !== substr( $option, 0, 1 ) ) {
+				if ( 1 !== preg_match( FormFields::SPOT_KEY_PATTERN, $option ) ) {
 					$taken[ $id ]['total'] += $count;
 					++$main;
 				}

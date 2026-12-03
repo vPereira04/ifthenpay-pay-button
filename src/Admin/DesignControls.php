@@ -440,9 +440,9 @@ class DesignControls {
 						<?php foreach ( $icons as $icon => $label ) : ?>
 							<label class="iftp-btn-seg__option">
 								<input type="radio" name="<?php echo esc_attr( $this->name( 'icon' ) ); ?>" value="<?php echo esc_attr( $icon ); ?>" <?php checked( $design['icon'], $icon ); ?> data-iftp-design="icon" />
-								<span>
+								<span title="<?php echo esc_attr( $label ); ?>">
 									<span class="iftp-btn-seg__icon" data-iftp-icon-svg="<?php echo esc_attr( $icon ); ?>"><?php echo ButtonDesign::icon( $icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG. ?></span>
-									<?php echo esc_html( $label ); ?>
+									<span class="screen-reader-text"><?php echo esc_html( $label ); ?></span>
 								</span>
 							</label>
 						<?php endforeach; ?>

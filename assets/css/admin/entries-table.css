@@ -478,31 +478,7 @@ body.iftp-btn-screen .iftp-btn-pagination__jump-input {
 	text-align: center;
 }
 
-/* Scroll to top + toast */
-body.iftp-btn-screen .iftp-btn-scroll-top {
-	position: fixed;
-	right: 28px;
-	bottom: 28px;
-	z-index: 9990;
-	display: grid;
-	place-items: center;
-	width: 46px;
-	height: 46px;
-	padding: 0;
-	border: 1px solid var(--iftp-line);
-	border-radius: 50%;
-	background: var(--iftp-raised);
-	color: var(--iftp-brand);
-	box-shadow: var(--iftp-shadow-3);
-	cursor: pointer;
-	transition: transform var(--iftp-mid) var(--iftp-spring), box-shadow var(--iftp-mid) var(--iftp-ease);
-}
-
-body.iftp-btn-screen .iftp-btn-scroll-top:hover {
-	box-shadow: var(--iftp-shadow-4);
-	transform: translateY(-3px);
-}
-
+/* Toast */
 /* A light card with a round status icon: green check, grey pause when something was turned off, red mark on errors. */
 body.iftp-btn-screen .iftp-btn-toast {
 	position: fixed;

@@ -583,8 +583,11 @@ class ButtonRenderer {
 		$total    = $per_spot && $range[0] < $range[1]
 			? CheckoutTexts::get( 'from', array( 'price' => CheckoutService::format_money( $range[0] ) ) )
 			: CheckoutService::format_money( (float) $shown );
-		$context  = array(
+		// With pages, the quantity and the total sit in a bar under them, so every page shows them.
+		$paged_bar = $count > 1 && ( $button->config['spots']['quantity'] || ( $locked && '' !== $shown ) );
+		$context   = array(
 			'id'      => $id,
+			'bar'     => $paged_bar,
 			'fields'  => $fields,
 			'amount'  => $amount,
 			'locked'  => $locked,
@@ -634,7 +637,7 @@ class ButtonRenderer {
 								<?php if ( '' !== $button->config['summary'] ) : ?>
 									<p class="iftp-btn-form__text"><?php echo esc_html( $button->config['summary'] ); ?></p>
 								<?php endif; ?>
-								<?php if ( $locked && '' !== $shown ) : ?>
+								<?php if ( $locked && '' !== $shown && ! $paged_bar ) : ?>
 									<p class="iftp-btn-form__amount" data-iftp-btn-total aria-live="polite"><?php echo esc_html( $total ); ?></p>
 								<?php endif; ?>
 								<?php $this->print_left( $button, $spots ); ?>
@@ -667,6 +670,22 @@ class ButtonRenderer {
 
 				<label class="iftp-btn-form__trap" aria-hidden="true"><?php esc_html_e( 'Website', 'ifthenpay-pay-button' ); ?><input type="text" name="<?php echo esc_attr( CheckoutService::HONEYPOT ); ?>" tabindex="-1" autocomplete="off" /></label>
 			</div>
+
+			<?php if ( $paged_bar ) : ?>
+				<div class="iftp-btn-form__bar">
+					<?php
+					if ( $button->config['spots']['quantity'] ) {
+						self::print_quantity( $id, $spots['max'] );
+					}
+					?>
+					<?php if ( $locked && '' !== $shown ) : ?>
+						<p class="iftp-btn-form__bar-total">
+							<span class="iftp-btn-form__bar-label"><?php echo esc_html( CheckoutTexts::get( 'total' ) ); ?></span>
+							<span class="iftp-btn-form__amount" data-iftp-btn-total aria-live="polite"><?php echo esc_html( $total ); ?></span>
+						</p>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 
 			<div class="iftp-btn-form__actions">
 				<p class="iftp-btn-form__error" role="alert" hidden data-iftp-btn-error></p>
@@ -711,7 +730,7 @@ class ButtonRenderer {
 	 * @param array<string, mixed> $item    The item.
 	 * @param array<string, mixed> $context The form's id, prefill and amount state.
 	 * @phpstan-param FormItem $item
-	 * @phpstan-param array{id: string, fields: array<string, mixed>, amount: string, locked: bool, shown: string, priced: bool, spots: SpotContext, visible: array<string, bool>} $context
+	 * @phpstan-param array{id: string, bar: bool, fields: array<string, mixed>, amount: string, locked: bool, shown: string, priced: bool, spots: SpotContext, visible: array<string, bool>} $context
 	 */
 	private function print_item( Button $button, array $item, array $context ): void {
 		$id   = $context['id'];
@@ -723,7 +742,7 @@ class ButtonRenderer {
 				$this->print_amount( $button, $id, $context['amount'] );
 			}
 
-			if ( $button->config['spots']['quantity'] ) {
+			if ( $button->config['spots']['quantity'] && ! $context['bar'] ) {
 				self::print_quantity( $id, $context['spots']['max'] );
 			}
 

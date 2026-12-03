@@ -356,7 +356,12 @@
 				return;
 			}
 
-			const scale = Math.min( 0.9, Math.max( 0.74, ( window.innerHeight - 200 ) / phoneSize.height ), ( frame.clientWidth - 48 ) / phoneSize.width );
+			// Where the studio fills the window, the phone is shrunk to the stage; where it can't, the stage grows around a comfortable size.
+			const fills = window.matchMedia( '(min-width: 1101px) and (min-height: 700px)' ).matches;
+			const room = Math.min( ( frame.clientHeight - 32 ) / phoneSize.height, ( frame.clientWidth - 32 ) / phoneSize.width );
+			const scale = fills
+				? Math.min( 0.9, Math.max( 0.3, room ) )
+				: Math.min( 0.9, Math.max( 0.74, ( window.innerHeight - 200 ) / phoneSize.height ), ( frame.clientWidth - 48 ) / phoneSize.width );
 
 			frame.style.setProperty( '--iftp-scale', scale.toFixed( 3 ) );
 		}

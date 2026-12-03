@@ -94,6 +94,10 @@ class Menu {
 		add_action( 'admin_menu', array( $this, 'add_pages' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_menu_icon' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
+		add_filter( 'admin_footer_text', array( $this, 'footer_text' ), 99 );
+		add_filter( 'update_footer', array( $this, 'footer_text' ), 99 );
+		add_action( 'in_admin_footer', array( $this, 'print_footer' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_back_to_top' ) );
 
 		$this->buttons_page->register();
 		$this->settings_page->register();
@@ -155,6 +159,80 @@ class Menu {
 		}
 
 		return $classes;
+	}
+
+	/**
+	 * Whether this is one of our screens.
+	 */
+	private function is_our_screen(): bool {
+		$screen = get_current_screen();
+
+		return null !== $screen && false !== strpos( $screen->id, 'page_' . self::SLUG );
+	}
+
+	/**
+	 * Empties WordPress's own footer lines on our screens; the credit row below replaces them.
+	 *
+	 * @param string $text What WordPress would print.
+	 */
+	public function footer_text( $text ) {
+		return $this->is_our_screen() ? '' : $text;
+	}
+
+	/**
+	 * Only the Buttons and Payments screens are long enough to want the back-to-top button.
+	 */
+	private function wants_back_to_top(): bool {
+		$screen = get_current_screen();
+
+		return null !== $screen && 1 === preg_match( '/page_(' . preg_quote( ButtonsPage::PAGE_SLUG, '/' ) . '|' . preg_quote( EntriesPage::PAGE_SLUG, '/' ) . ')$/', $screen->id );
+	}
+
+	/**
+	 * The script behind the back-to-top button, on our screens only.
+	 */
+	public function enqueue_back_to_top(): void {
+		if ( ! $this->wants_back_to_top() ) {
+			return;
+		}
+
+		$js = 'assets/js/backtotop.js';
+
+		wp_enqueue_script( 'iftp-btn-backtotop', Plugin::asset_url( $js ), array(), Plugin::asset_version( $js ), true );
+	}
+
+	/**
+	 * Rate us on the left, "Powered by ifthenpay" in the middle, our version on the right.
+	 */
+	public function print_footer(): void {
+		if ( ! $this->is_our_screen() ) {
+			return;
+		}
+		?>
+		<?php if ( $this->wants_back_to_top() ) : ?>
+		<button type="button" class="iftp-btn-totop" data-iftp-totop tabindex="-1" aria-label="<?php esc_attr_e( 'Back to top', 'ifthenpay-pay-button' ); ?>">
+			<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13V3m0 0L3.5 7.5M8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+		</button>
+		<?php endif; ?>
+		<div class="iftp-btn-credit">
+			<span class="iftp-btn-credit__rate">
+				<?php
+				printf(
+					/* translators: %s: link to the plugin's reviews, reads "give it 5 stars" */
+					esc_html__( 'Enjoying Pay Button? Please %s on WordPress.org. It helps a lot!', 'ifthenpay-pay-button' ),
+					'<a href="https://wordpress.org/support/plugin/ifthenpay-pay-button/reviews/#new-post" target="_blank" rel="noopener noreferrer">' . esc_html__( 'give it ★★★★★', 'ifthenpay-pay-button' ) . '</a>'
+				);
+				?>
+			</span>
+			<span class="iftp-btn-credit__by"><?php esc_html_e( 'Powered by ifthenpay', 'ifthenpay-pay-button' ); ?></span>
+			<span class="iftp-btn-credit__version">
+				<?php
+				/* translators: %s: plugin version */
+				echo esc_html( sprintf( __( 'Version %s', 'ifthenpay-pay-button' ), IFTP_BTN_VERSION ) );
+				?>
+			</span>
+		</div>
+		<?php
 	}
 
 	/**
