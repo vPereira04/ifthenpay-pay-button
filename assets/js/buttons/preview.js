@@ -123,23 +123,6 @@
 
 				node.appendChild( fake( '' ) );
 				node.appendChild( el( 'span', 'iftp-btn-form__help', amount.range ) );
-			} else if ( item.type === 'details' ) {
-				form.querySelectorAll( '[data-iftp-field]:checked' ).forEach( function ( radio ) {
-					if ( radio.value === 'off' ) {
-						return;
-					}
-
-					const row = radio.closest( '.iftp-btn-fields-list__row' );
-					const custom = row.querySelector( 'input[type="text"]' );
-					const name = custom ? custom.value || custom.placeholder : row.querySelector( '.iftp-btn-fields-list__name' ).textContent.trim();
-					const picked = form.querySelector( '[data-iftp-icon-field="' + radio.dataset.iftpField + '"]:checked' );
-					const detail = field( name, radio.value === 'required', false, picked ? picked.value : '' );
-
-					detail.appendChild( fake( '' ) );
-					step.appendChild( detail );
-				} );
-
-				return;
 			} else if ( item.type === 'content' ) {
 				node = el( 'div', 'iftp-btn-form__content' );
 				node.dataset.iftpPreviewItem = '';

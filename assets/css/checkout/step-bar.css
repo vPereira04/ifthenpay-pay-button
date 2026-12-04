@@ -843,7 +843,6 @@
 	font-variant-numeric: tabular-nums;
 }
 
-
 /* A page the answers skip leaves the step bar. */
 .iftp-btn-steps__bar[hidden] {
 	display: none !important;

@@ -52,12 +52,14 @@ class Discounts {
 	/**
 	 * Judges a code against a payment's total.
 	 *
-	 * @param string $code     What the payer typed.
-	 * @param Button $button   The button being paid.
-	 * @param float  $subtotal The total before the code.
+	 * @param string                   $code     What the payer typed.
+	 * @param Button                   $button   The button being paid.
+	 * @param float                    $subtotal The total before the code.
+	 * @param bool                     $test     A test from the demo page: it takes no use, so a used-up code doesn't stop it.
+	 * @param array<int|string, float> $lines What the total is made of, by product key (see Spots::lines()); empty when it isn't known.
 	 * @return array{coupon: Coupon, discount: float, total: float}|WP_Error
 	 */
-	public function apply( string $code, Button $button, float $subtotal ) {
+	public function apply( string $code, Button $button, float $subtotal, bool $test = false, array $lines = array() ) {
 		$invalid = new WP_Error( 'iftp_btn_code_invalid', CheckoutTexts::get( 'code_invalid' ), array( 'status' => 400 ) );
 		$coupon  = $this->coupons->find_by_code( $code );
 
@@ -83,11 +85,38 @@ class Discounts {
 			return new WP_Error( 'iftp_btn_code_minimum', CheckoutTexts::get( 'code_minimum', array( 'min' => CheckoutService::format_money( $coupon['min_amount'] ) ) ), array( 'status' => 400 ) );
 		}
 
-		if ( $coupon['max_uses'] > 0 && $this->coupons->used( $coupon['id'] ) >= $coupon['max_uses'] ) {
+		if ( ! $test && $coupon['max_uses'] > 0 && $this->coupons->used( $coupon['id'] ) >= $coupon['max_uses'] ) {
 			return new WP_Error( 'iftp_btn_code_used_up', CheckoutTexts::get( 'code_used_up' ), array( 'status' => 400 ) );
 		}
 
-		$discount = CouponStore::TYPE_PERCENT === $coupon['type'] ? round( $subtotal * $coupon['value'] / 100, 2 ) : $coupon['value'];
+		// A code limited to some products only works on those lines; without lines to tell them apart it takes the whole total.
+		$only     = $coupon['products'][ $button->id ] ?? array();
+		$eligible = $subtotal;
+		$taken    = null;
+
+		if ( array() !== $only && array() !== $lines ) {
+			$taken = array();
+
+			foreach ( $lines as $key => $amount ) {
+				if ( in_array( (string) $key, $only, true ) ) {
+					$taken[] = $amount;
+				}
+			}
+
+			$eligible = (float) array_sum( $taken );
+
+			if ( $eligible <= 0 ) {
+				return $invalid;
+			}
+		}
+
+		if ( CouponStore::TYPE_PERCENT === $coupon['type'] ) {
+			// Each product gets the percentage off its own price, which adds up to the same as the percentage off the lot.
+			$discount = null === $taken ? round( $subtotal * $coupon['value'] / 100, 2 ) : round( array_sum( array_map( static fn( float $amount ): float => round( $amount * $coupon['value'] / 100, 2 ), $taken ) ), 2 );
+		} else {
+			$discount = min( $coupon['value'], $eligible );
+		}
+
 		// ifthenpay won't take less than the smallest amount, so a code can't go below it.
 		$discount = round( min( $discount, $subtotal - Button::MIN_AMOUNT ), 2 );
 

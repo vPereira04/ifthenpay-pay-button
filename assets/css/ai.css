@@ -334,7 +334,7 @@ body.iftp-btn-screen .iftp-btn-btn--ai:hover {
 body.iftp-btn-screen .iftp-btn-studio__input {
 	flex: 1;
 	min-height: 36px;
-	max-height: 180px;
+	max-height: min(28vh, 200px);
 	margin: 0;
 	padding: 8px 0;
 	border: 0;
@@ -347,15 +347,19 @@ body.iftp-btn-screen .iftp-btn-studio__input {
 	resize: none;
 }
 
-/* Clean in every state, whatever the admin gives a textarea; it scrolls when it must, with no bar showing. */
+/* Clean in every state, whatever the admin gives a textarea. No bar: the edges fade where there is more text, set by ai.js. */
 body.iftp-btn-screen .wrap .iftp-btn-studio__composer textarea.iftp-btn-studio__input,
 body.iftp-btn-screen .wrap .iftp-btn-studio__composer textarea.iftp-btn-studio__input:is(:hover, :focus, :focus-visible) {
+	--iftp-fade-top: 0px;
+	--iftp-fade-bottom: 0px;
 	border: 0;
 	outline: none;
 	background: transparent;
 	box-shadow: none;
 	overflow-y: auto;
 	scrollbar-width: none;
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--iftp-fade-top), #000 calc(100% - var(--iftp-fade-bottom)), transparent 100%);
+	mask-image: linear-gradient(to bottom, transparent 0, #000 var(--iftp-fade-top), #000 calc(100% - var(--iftp-fade-bottom)), transparent 100%);
 }
 
 body.iftp-btn-screen .wrap .iftp-btn-studio__composer textarea.iftp-btn-studio__input::-webkit-scrollbar {

@@ -498,6 +498,11 @@
 	var menu = document.getElementById( 'iftp-btn-nav' );
 
 	if ( ! toggle || ! core || ! wrap ) {
+		// It is drawn from the first paint; with nothing to drive it, it goes.
+		if ( toggle ) {
+			toggle.hidden = true;
+		}
+
 		return;
 	}
 
@@ -519,8 +524,6 @@
 			}
 		}
 	}
-
-	toggle.hidden = false;
 
 	toggle.addEventListener( 'click', function () {
 		core.click();

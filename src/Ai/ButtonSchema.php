@@ -70,7 +70,7 @@ class ButtonSchema {
 		$schema['required'] = array( 'reply' );
 
 		// These sections are laid over the current ones key by key. The form and the spots' options are lists, so they stay whole.
-		foreach ( array( 'payer', 'spots', 'button', 'checkout' ) as $section ) {
+		foreach ( array( 'spots', 'button', 'checkout' ) as $section ) {
 			unset( $schema['properties'][ $section ]['required'] );
 		}
 
@@ -145,23 +145,18 @@ class ButtonSchema {
 				'show_amount' => self::flag( 'Show the price on the button, e.g. "Order flowers · 25,00 €".' ),
 				'min'         => self::number( 'Lowest amount the payer may type in payer mode, in euros. At least 0.01.' ),
 				'max'         => self::number( 'Highest amount the payer may type in payer mode, in euros.' ),
-				'presets'     => self::listing( self::number( 'An amount in euros.' ), 'Up to 6 quick-pick amounts for payer mode, lowest first, or [].' ),
-				'payer'       => self::shape(
-					array_fill_keys( Button::FIELDS, self::choice( Button::FIELD_STATES, '' ) ),
-					'Built-in payer details: name, email, phone, nif (the Portuguese tax number, for invoices) and note (a free-text message). Each off, optional or required. Email lets the payer get the payment details by email.'
-				),
-				'note_label'  => self::text( 'The label of the note field when it is on, e.g. "Message for the card", or "" for the default.' ),
+				'presets'     => self::listing( self::number( 'An amount in euros.' ), 'Up to 6 quick-pick amounts for payer mode, lowest first, or []. Make them the amounts payers really give or pay for this business (donation: 5, 10, 25, 50, 100; a tip: 2, 5, 10), round numbers that step up in a pleasing way, with the popular one in the middle.' ),
 				'first_step'  => self::text( 'The first step\'s title when page breaks split the form into steps, or "" for the default.' ),
 				'form'        => self::listing(
 					self::shape(
 						array(
-							'id'             => self::text( 'Unique id: lowercase letters, digits and _ (e.g. "bouquet"). Keep the id of a field that already exists, even when you rename it. For the two fixed blocks it is "amount" or "details".' ),
-							'type'           => self::choice( array_merge( FormFields::ANCHORS, FormFields::INPUT_TYPES, array( FormFields::TYPE_CONTENT, FormFields::TYPE_PAGE ) ), 'amount: where the amount shows (fixed block, exactly once). details: where the payer details go (fixed block, exactly once). text, textarea, email, tel, number, date: inputs. select (dropdown), radio (single choice), checkboxes (multiple choice): pick from options. checkbox: one tick box to agree to something. content: a text block for the payer to read. page: a page break that starts a new step titled by its label.' ),
-							'label'          => self::text( 'The question, the text block\'s text, or the new step\'s title. "" for amount and details.' ),
+							'id'             => self::text( 'Unique id: lowercase letters, digits and _ (e.g. "bouquet"). Keep the id of a field that already exists, even when you rename it. For the fixed amount block it is "amount". Name, email and phone are ordinary fields with the ids "name", "email" and "phone"; keep those ids, they are what the payment and receipt use for the payer.' ),
+							'type'           => self::choice( array_merge( FormFields::ANCHORS, FormFields::INPUT_TYPES, array( FormFields::TYPE_CONTENT, FormFields::TYPE_PAGE ) ), 'amount: where the amount shows (fixed block, exactly once). text, textarea, email, tel, number, date: inputs. select (dropdown), radio (single choice), checkboxes (multiple choice): pick from options. checkbox: one tick box to agree to something. content: a text block for the payer to read. page: a page break that starts a new step titled by its label.' ),
+							'label'          => self::text( 'The question, the text block\'s text, or the new step\'s title. "" for amount.' ),
 							'required'       => self::flag( 'The payer must answer it. Only for inputs.' ),
-							'placeholder'    => self::text( 'Hint inside an empty text, textarea, email, tel, number or select field, or "".' ),
-							'help'           => self::text( 'A short line under the field, or "".' ),
-							'icon'           => self::choice( array_merge( array( '' ), FieldIcons::names() ), 'A small icon before the field\'s title (user for a name, mail for an email, phone, calendar or clock for dates and times, pin or home for addresses, note for messages, and so on), or "" for none. Only for inputs other than a single checkbox; use sparingly and consistently.' ),
+							'placeholder'    => self::text( 'Hint inside an empty text, textarea, email, tel, number or select field, or "". A real example for this business ("Ana Ferreira", "Table by the window, please", "Which flowers do they love?"), never "Enter text".' ),
+							'help'           => self::text( 'A short, useful line under the field, or "". Say why it is asked or what happens with the answer ("We only call if the delivery is late"); skip it when the label is enough.' ),
+							'icon'           => self::choice( array_merge( array( '' ), FieldIcons::names() ), 'A small icon before the field\'s title (user for a name, mail for an email, phone, calendar or clock for dates and times, pin or home for addresses, note for messages, and so on), or "" for none. Give every input field a fitting icon (pick the most specific one the list offers), and do it on all of them, so the form reads as one set. Only for inputs other than a single checkbox.' ),
 							'options'        => self::listing( self::text( 'An option, up to 100 characters.' ), 'The choices of a select, radio or checkboxes field (up to 30), otherwise [].' ),
 							'pictures'       => self::flag( 'Radio or checkboxes only: show the options as picture cards. An option with no picture gets a coloured tile, so turn it on only when most options have one.' ),
 							'option_details' => self::listing(
@@ -183,7 +178,7 @@ class ButtonSchema {
 									'op'     => self::choice( FormFields::CONDITION_OPS, 'is / not: the answer is one of values, or none of them (select, radio, checkboxes, checkbox; also a number equal to the value). gt / lt: a number field is more than / less than the one number in values. contains: a typed text has these words in it, ignoring capitals (e.g. show a field when a text says "wow"). On text, textarea, email, tel and date fields is / not mean exactly that text, ignoring capitals. filled / empty: the field has any answer, or none (values []).' ),
 									'values' => self::listing( self::text( 'For is / not on a choice: one of that field\'s options exactly, or "1" for a ticked checkbox. For gt / lt (and is / not on a number): one number as text, e.g. "10". For is / not / contains on a text field: the one text to compare with. For filled / empty: none.' ), '' ),
 								),
-								'Show this item (or page) only for some answers to an earlier field. field "" means it always shows. The amount and details items, and the page that holds them, can never be hidden.'
+								'Show this item (or page) only for some answers to an earlier field. field "" means it always shows. The amount item, and the page that holds it, can never be hidden.'
 							),
 							'rules'          => self::shape(
 								array(
@@ -198,7 +193,7 @@ class ButtonSchema {
 						),
 						''
 					),
-					'The checkout, top to bottom. Must hold exactly one "amount" and one "details" item. Up to 40 items.'
+					'The checkout, top to bottom. Must hold exactly one "amount" item. Up to 40 items.'
 				),
 				'spots'       => self::shape(
 					array(
@@ -326,8 +321,6 @@ class ButtonSchema {
 			'min'         => $config['min'],
 			'max'         => $config['max'],
 			'presets'     => $config['presets'],
-			'payer'       => $config['fields'],
-			'note_label'  => $config['note_label'],
 			'first_step'  => $config['first_step'],
 			'form'        => array_map(
 				static fn( array $item ): array => array_intersect_key( $item, array_flip( array( 'id', 'type', 'label', 'required', 'placeholder', 'help', 'icon', 'options', 'width', 'when', 'rules' ) ) ) + array(
@@ -569,7 +562,7 @@ class ButtonSchema {
 			$answer = self::without_prices( $answer, $base );
 		}
 
-		foreach ( array( 'summary', 'label', 'amount_mode', 'amount', 'show_amount', 'min', 'max', 'presets', 'note_label', 'first_step' ) as $key ) {
+		foreach ( array( 'summary', 'label', 'amount_mode', 'amount', 'show_amount', 'min', 'max', 'presets', 'first_step' ) as $key ) {
 			if ( array_key_exists( $key, $answer ) ) {
 				$config[ $key ] = $answer[ $key ];
 			}
@@ -582,10 +575,9 @@ class ButtonSchema {
 		$look   = self::matched( $look, $design, $base );
 		$design = self::followed( $look, $design, $base );
 
-		$config['fields'] = array_intersect_key( $pick( 'payer', $answer ), array_flip( Button::FIELDS ) ) + $base['fields'];
-		$config['form']   = array_key_exists( 'form', $answer ) ? $pick( 'form', $answer ) : $base['form'];
-		$config['form']   = self::with_option_details( is_array( $config['form'] ) ? $config['form'] : array(), $base['form'], $prices );
-		$config['spots']  = array_intersect_key( $pick( 'spots', $answer ), array_flip( array_merge( self::SPOT_KEYS, array( 'options' ) ) ) ) + $base['spots'];
+		$config['form']  = array_key_exists( 'form', $answer ) ? $pick( 'form', $answer ) : $base['form'];
+		$config['form']  = self::with_option_details( is_array( $config['form'] ) ? $config['form'] : array(), $base['form'], $prices );
+		$config['spots'] = array_intersect_key( $pick( 'spots', $answer ), array_flip( array_merge( self::SPOT_KEYS, array( 'options' ) ) ) ) + $base['spots'];
 		// "Auto" follows what ends up set: a colour the answer left out keeps the one the button already has, instead of dropping to auto.
 		$config['design'] = $design + array(
 			'text_auto'         => '' === ( $design['text'] ?? $base['design']['text'] ?? '' ),
@@ -757,24 +749,6 @@ class ButtonSchema {
 		}
 
 		self::form_changes( $before, $after, $add );
-
-		if ( $before['payer'] !== $after['payer'] ) {
-			$asked = array_keys( array_filter( $after['payer'], static fn( string $state ): bool => Button::FIELD_OFF !== $state ) );
-			$names = array(
-				'name'  => __( 'name', 'ifthenpay-pay-button' ),
-				'email' => __( 'email', 'ifthenpay-pay-button' ),
-				'phone' => __( 'phone', 'ifthenpay-pay-button' ),
-				'nif'   => __( 'NIF', 'ifthenpay-pay-button' ),
-				'note'  => __( 'note', 'ifthenpay-pay-button' ),
-			);
-
-			$add(
-				array() !== $asked
-					/* translators: %s: the payer details asked for, e.g. "name, email" */
-					? sprintf( __( 'Asks for %s', 'ifthenpay-pay-button' ), implode( ', ', array_map( static fn( string $field ): string => $names[ $field ], $asked ) ) )
-					: __( 'Asks for no payer details', 'ifthenpay-pay-button' )
-			);
-		}
 
 		foreach ( self::spot_lines( $before, $after ) as $line ) {
 			$add( $line[0], $line[1] );

@@ -123,7 +123,7 @@ class ConfigurationPage {
 		// The tabs, the merge tag chips and the checkout preview.
 		wp_enqueue_style( 'iftp-btn-buttons' );
 		wp_enqueue_style( ButtonRenderer::STYLE_HANDLE );
-		Plugin::enqueue_split_script( 'iftp-btn-buttons', 'assets/js/buttons', Plugin::BUTTONS_SCRIPT_PARTS, array( Plugin::UI_SCRIPT_HANDLE, Plugin::METHOD_LOGOS_HANDLE, Plugin::VIDEO_LOOP_HANDLE, Plugin::OPEN_FX_HANDLE ) );
+		Plugin::enqueue_buttons_script();
 		wp_enqueue_script( 'iftp-btn-settings', Plugin::asset_url( $settings_js ), array( Plugin::METHOD_LOGOS_HANDLE, Plugin::UI_SCRIPT_HANDLE ), Plugin::asset_version( $settings_js ), true );
 
 		// The preview draws the site's look, which is set in Default Design.

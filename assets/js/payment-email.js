@@ -178,7 +178,7 @@
 	}
 
 	// WP's CodeMirror for the body, when the admin has syntax highlighting on; the plain textarea otherwise.
-	if ( config.editor && window.wp && window.wp.codeEditor ) {
+	function startEditor() {
 		editor = window.wp.codeEditor.initialize( bodyArea, config.editor ).codemirror;
 		editor.on( 'change', schedulePreview );
 		editor.on( 'focus', function () {
@@ -207,6 +207,15 @@
 					}
 				}, 300 );
 			} );
+		}
+	}
+
+	// WP asks for CodeMirror to start once the page is parsed.
+	if ( config.editor && window.wp && window.wp.codeEditor ) {
+		if ( 'loading' === document.readyState ) {
+			document.addEventListener( 'DOMContentLoaded', startEditor );
+		} else {
+			startEditor();
 		}
 	}
 

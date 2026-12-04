@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class ExtrasSchema {
 
-	private const VERSION        = '1';
+	private const VERSION        = '3';
 	private const VERSION_OPTION = 'iftp_btn_extras_db';
 
 	/**
@@ -75,11 +75,13 @@ final class ExtrasSchema {
 			"CREATE TABLE {$coupons} (
             id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
             code VARCHAR(40) NOT NULL,
+            name VARCHAR(80) NOT NULL DEFAULT '',
             type VARCHAR(10) NOT NULL DEFAULT 'percent',
             value DECIMAL(10,2) NOT NULL DEFAULT 0,
             min_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
             max_uses INT UNSIGNED NOT NULL DEFAULT 0,
             button_ids VARCHAR(500) NOT NULL DEFAULT '',
+            products TEXT NULL,
             starts_at BIGINT UNSIGNED NOT NULL DEFAULT 0,
             expires_at BIGINT UNSIGNED NOT NULL DEFAULT 0,
             active TINYINT(1) NOT NULL DEFAULT 1,

@@ -50,15 +50,50 @@ class ReturnHandler {
 	 */
 	public function register(): void {
 		add_action( 'template_redirect', array( $this, 'handle' ) );
+		add_action( 'send_headers', array( $this, 'no_referrer' ) );
 	}
 
 	/**
-	 * Signs a result ref, so only a payer I sent back can ask for its status.
+	 * The proof in a result link: "expiry.hash", so the link stops working on its own and the expiry can't be moved.
 	 *
-	 * @param string $ref The transaction reference.
+	 * @param string   $ref     The transaction reference.
+	 * @param int|null $expires Unix time the link stops working; null for one lifetime from now.
 	 */
-	public static function result_signature( string $ref ): string {
-		return wp_hash( 'iftp_btn_result|' . $ref );
+	public static function result_signature( string $ref, ?int $expires = null ): string {
+		/**
+		 * Filters how long a payer's result link keeps working, in seconds.
+		 *
+		 * @param int $seconds Lifetime, a day by default.
+		 */
+		$expires ??= time() + max( 60, (int) apply_filters( 'iftp_btn_result_link_lifetime', DAY_IN_SECONDS ) );
+
+		return $expires . '.' . wp_hash( 'iftp_btn_result|' . $ref . '|' . $expires );
+	}
+
+	/**
+	 * Whether a result link's proof is genuine and still in date.
+	 *
+	 * @param string $ref       The transaction reference.
+	 * @param string $signature What the link carried.
+	 */
+	public static function result_signature_valid( string $ref, string $signature ): bool {
+		$parts = explode( '.', $signature, 2 );
+
+		if ( 2 !== count( $parts ) || ! ctype_digit( $parts[0] ) || (int) $parts[0] < time() ) {
+			return false;
+		}
+
+		return hash_equals( self::result_signature( $ref, (int) $parts[0] ), $signature );
+	}
+
+	/**
+	 * Keeps the link out of Referer headers while the landing page loads, before the script tidies the address bar.
+	 */
+	public function no_referrer(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only sets a privacy header.
+		if ( isset( $_GET[ self::RESULT_VAR ] ) ) {
+			header( 'Referrer-Policy: no-referrer' );
+		}
 	}
 
 	/**
@@ -120,7 +155,8 @@ class ReturnHandler {
 	 */
 	private function record_outcome( string $ref, string $status, string $outcome, string $stored_txn, string $txn_id ): void {
 		// The placeholder comes back unreplaced when ifthenpay has no id to give.
-		if ( 'success' === $outcome && '' !== $txn_id && '[TRANSACTIONID]' !== $txn_id && '' === $stored_txn ) {
+		// It only labels the entry; nothing trusts it. Anything that isn't shaped like an id is dropped.
+		if ( 'success' === $outcome && 1 === preg_match( '/^[A-Za-z0-9_-]{1,100}$/', $txn_id ) && '' === $stored_txn ) {
 			$this->transactions->record_transaction_id( $ref, $txn_id );
 		}
 

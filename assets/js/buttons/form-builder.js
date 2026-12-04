@@ -15,7 +15,6 @@
 
 	const fbIcons = {
 		amount: '<circle cx="12" cy="12" r="8.5"/><path d="M15 8.8a3.6 3.6 0 1 0 0 6.4M7.5 11h6M7.5 13.2h6"/>',
-		details: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
 		text: '<path d="M5 7h14M5 12h10M5 17h7"/>',
 		textarea: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/>',
 		email: '<rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/>',
@@ -101,13 +100,13 @@
 			}
 		} );
 
-		// A page that holds the amount or the payer details can't be hidden.
+		// A page that holds the amount can't be hidden.
 		let page = null;
 
 		items.forEach( function ( item ) {
 			if ( item.type === 'page' ) {
 				page = item;
-			} else if ( page && ( item.type === 'amount' || item.type === 'details' ) ) {
+			} else if ( page && ( item.type === 'amount' ) ) {
 				page.when = noCondition();
 			}
 		} );
@@ -331,7 +330,7 @@
 		};
 
 		const isAnchor = function ( item ) {
-			return item.type === 'amount' || item.type === 'details';
+			return item.type === 'amount';
 		};
 
 		const uniqueId = function ( wanted, self ) {
@@ -340,7 +339,7 @@
 			let n = 2;
 
 			const taken = function ( candidate ) {
-				return candidate === 'amount' || candidate === 'details' || items.some( function ( other ) {
+				return candidate === 'amount' || items.some( function ( other ) {
 					return other !== self && other.id === candidate;
 				} );
 			};
@@ -447,7 +446,7 @@
 			const from = items.indexOf( item );
 
 			for ( let i = from + 1; i < items.length && items[ i ].type !== 'page'; i++ ) {
-				if ( items[ i ].type === 'amount' || items[ i ].type === 'details' ) {
+				if ( items[ i ].type === 'amount' ) {
 					return fb.whenPageAnchors;
 				}
 
@@ -471,7 +470,7 @@
 
 			box.appendChild( el( 'span', 'iftp-btn-field__label', isPage ? fb.showPage : fb.showWhen ) );
 
-			// The field the spots are split by, and the amount or details, have to be answered, so they can't be hidden.
+			// The field the spots are split by, and the amount, have to be answered, so they can't be hidden.
 			const why = lockedWhy( item );
 
 			if ( why ) {
@@ -882,8 +881,8 @@
 
 					const name = el( 'span', 'iftp-btn-fb__name' );
 
-					name.appendChild( el( 'strong', '', item.type === 'amount' ? fb.amount : fb.details ) );
-					name.appendChild( el( 'span', 'iftp-btn-fb__meta', item.type === 'amount' ? fb.amountHint : fb.detailsHint ) );
+					name.appendChild( el( 'strong', '', fb.amount ) );
+					name.appendChild( el( 'span', 'iftp-btn-fb__meta', fb.amountHint ) );
 					row.appendChild( name );
 				} else {
 					const name = el( 'button', 'iftp-btn-fb__name' );
@@ -895,6 +894,22 @@
 					name.appendChild( el( 'span', 'iftp-btn-fb__meta', meta( item ) ) );
 					row.appendChild( name );
 					li.classList.toggle( 'is-open', state.open );
+
+					const edit = toolButton( 'toggle', fb.edit, '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>' );
+
+					edit.setAttribute( 'aria-expanded', state.open ? 'true' : 'false' );
+					tools.appendChild( edit );
+
+					if ( fbInputs.indexOf( item.type ) !== -1 ) {
+						const spotsField = !! ( form.iftpSpotsField && form.iftpSpotsField() === item.id );
+						const req = toolButton( 'required', item.required ? fb.markOptional : fb.markRequired, '<path d="M12 5v14M5.5 8.5l13 7M18.5 8.5l-13 7"/>', spotsField );
+
+						req.classList.toggle( 'is-on', !! item.required || spotsField );
+						req.setAttribute( 'aria-pressed', item.required || spotsField ? 'true' : 'false' );
+						tools.appendChild( req );
+					}
+
+					tools.appendChild( toolButton( 'duplicate', fb.duplicate, '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>', items.length >= fbMax + 2 ) );
 				}
 
 				tools.appendChild( toolButton( 'up', fb.up, '<path d="m6 15 6-6 6 6"/>', index === 0 ) );
@@ -1030,6 +1045,32 @@
 			if ( action === 'toggle' ) {
 				flag( item ).open = ! flag( item ).open;
 				render( '[data-index="' + index + '"] [data-iftp-fb-action="toggle"]' );
+
+				return;
+			}
+
+			if ( action === 'required' ) {
+				item.required = ! item.required;
+				render( '[data-index="' + index + '"] [data-iftp-fb-action="required"]' );
+				save();
+
+				return;
+			}
+
+			if ( action === 'duplicate' ) {
+				if ( items.length >= fbMax + 2 ) {
+					return;
+				}
+
+				const copy = JSON.parse( JSON.stringify( item ) );
+
+				copy.id = uniqueId( slug( ( item.label || item.id ) + ' copy' ), copy );
+				copy.label = ( item.label || types[ item.type ] ) + ' (copy)';
+				items.splice( index + 1, 0, copy );
+				flag( copy ).open = true;
+				flag( copy ).fresh = true;
+				render( '[data-index="' + ( index + 1 ) + '"] [data-iftp-fb-key="label"]' );
+				save();
 
 				return;
 			}

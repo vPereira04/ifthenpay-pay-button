@@ -257,12 +257,13 @@ body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__activate.iftp-btn-btn--prim
 body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__edit.iftp-btn-btn--primary:hover:not(:disabled),
 body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__activate.iftp-btn-btn--primary:hover:not(:disabled) {
 	background: var(--s-brand-fill);
-	box-shadow: 0 8px 18px -8px rgb(0 40 80 / 55%);
+	box-shadow: var(--s-raise-b);
 }
 
 body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__edit.iftp-btn-btn--primary:active:not(:disabled),
 body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__activate.iftp-btn-btn--primary:active:not(:disabled) {
-	box-shadow: inset 2px 2px 6px rgb(0 20 50 / 45%), inset -1px -1px 3px rgb(110 185 255 / 50%);
+	box-shadow: inset 1.5px 2.5px 5px rgb(0 20 50 / 33%), inset -1px -1px 2px rgb(255 255 255 / 14%), 1px 1px 2px var(--s-hi);
+	background-clip: padding-box;
 }
 
 body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__paylink.is-done {
@@ -300,7 +301,6 @@ body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__paylink.is-done {
 .iftp-btn-soft .iftp-btn-more__toggle::-webkit-details-marker {
 	display: none;
 }
-
 
 .iftp-btn-soft .iftp-btn-more__toggle:hover {
 	border-color: var(--s-line);
@@ -505,7 +505,8 @@ body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bbatch__link {
 
 .iftp-btn-soft .iftp-btn-bcards--batch .iftp-btn-bcard.is-selected::after {
 	border-radius: inherit;
-	background: transparent;
+	background: rgb(0 96 156 / 14%);
+	background: linear-gradient(180deg, color-mix(in srgb, var(--s-brand) 22%, transparent), color-mix(in srgb, var(--s-brand) 9%, transparent));
 }
 
 /* Empty and no-match states */

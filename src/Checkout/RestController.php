@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 namespace Ifthenpay\PayButton\Checkout;
 
-use Ifthenpay\PayButton\Api\IfthenpayClient;
 use Ifthenpay\PayButton\Api\ReturnHandler;
 use Ifthenpay\PayButton\Buttons\ButtonRepository;
 use Ifthenpay\PayButton\Reports\CheckoutOpens;
 use Ifthenpay\PayButton\Repository\CheckoutSettings;
 use Ifthenpay\PayButton\Repository\TransactionStore;
 use WP_Error;
+use Ifthenpay\PayButton\Security\RateLimiter;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
@@ -181,7 +181,7 @@ class RestController {
 		$ref       = (string) $request->get_param( 'ref' );
 		$signature = (string) $request->get_param( 'sig' );
 
-		if ( ! hash_equals( ReturnHandler::result_signature( $ref ), $signature ) ) {
+		if ( ! ReturnHandler::result_signature_valid( $ref, $signature ) ) {
 			return new WP_Error( 'iftp_btn_unknown_payment', __( 'No payment found.', 'ifthenpay-pay-button' ), array( 'status' => 404 ) );
 		}
 
@@ -202,8 +202,7 @@ class RestController {
 		}
 
 		// The route is public, so one address counts once per button every half hour; a script can't inflate the stats.
-		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$key = 'iftp_btn_open_' . md5( wp_salt() . $ip . '|' . $button->id );
+		$key = 'iftp_btn_open_' . md5( wp_salt() . RateLimiter::client_ip() . '|' . $button->id );
 
 		if ( false === get_transient( $key ) ) {
 			set_transient( $key, 1, 30 * MINUTE_IN_SECONDS );
@@ -300,11 +299,7 @@ class RestController {
 
 		$status = $record['status'];
 
-		// Report-only: the transaction id came from the browser, so only the webhook ever stores "paid".
-		if ( TransactionStore::STATUS_PENDING === $status && $request->get_param( 'check' ) && '' !== $record['transaction_id'] ) {
-			$live   = ( new IfthenpayClient() )->get_transaction_status( $record['transaction_id'] );
-			$status = 'paid' === $live ? TransactionStore::STATUS_PAID : $status;
-		}
+		// Only the webhook says "paid". The transaction id in the return URL comes from the browser, so asking ifthenpay about it would let a payer borrow another payment's id.
 
 		// The popup's words, with this payment's merge tags filled in. Expired reads as failed, like the popup does.
 		$outcome      = in_array( $status, CheckoutSettings::OUTCOMES, true ) ? $status : 'failed';

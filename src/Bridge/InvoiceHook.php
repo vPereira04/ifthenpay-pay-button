@@ -372,7 +372,7 @@ class InvoiceHook {
 
 		if ( is_wp_error( $response ) ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- a failed delivery is worth a line in the log for whoever debugs the invoicing side.
-			error_log( 'ifthenpay Pay Button: invoicing request to ' . $hook['url'] . ' failed - ' . $response->get_error_message() );
+			error_log( 'ifthenpay Pay Button: invoicing request to ' . (string) wp_parse_url( $hook['url'], PHP_URL_HOST ) . ' failed - ' . $response->get_error_message() );
 
 			return array(
 				'ok'      => false,

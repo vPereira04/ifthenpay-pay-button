@@ -756,15 +756,13 @@ class CheckoutLook {
 		);
 
 		foreach ( $dark as $key => $colors ) {
-			if ( isset( $presets[ $key ] ) ) {
-				$presets[ $key ] += array(
-					'dark'         => 'auto',
-					'dark_surface' => $colors[0],
-					'dark_ink'     => $colors[1],
-					'dark_accent'  => $colors[2],
-					'dark_page'    => $colors[3] ?? '',
-				);
-			}
+			$presets[ $key ] += array(
+				'dark'         => 'auto',
+				'dark_surface' => $colors[0],
+				'dark_ink'     => $colors[1],
+				'dark_accent'  => $colors[2],
+				'dark_page'    => $colors[3] ?? '',
+			);
 		}
 
 		return ButtonDesign::by_colour( array_map( static fn( array $preset ): array => $preset + $base, $presets ), 'accent' );

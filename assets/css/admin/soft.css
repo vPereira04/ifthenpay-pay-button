@@ -27,7 +27,7 @@ body.iftp-btn-screen {
 	--s-ai: #5b2fc0;
 	--s-ai-bg: #e3def4;
 	--s-scrim: rgb(22 33 58 / 45%);
-	--s-raise-1: 2px 3px 7px var(--s-lo), -1px -1px 4px var(--s-hi);
+	--s-raise-1: 2px 3px 7px var(--s-lo), -1px -1px 4px var(--s-hi);--s-raise-b:2px 3px 7px rgb(0 40 80 / 38%),-1px -1px 4px var(--s-hi);
 	--s-raise-2: 3px 6px 16px var(--s-lo), -2px -2px 6px var(--s-hi);
 	--s-raise-up: 5px 10px 22px var(--s-lo), -2px -2px 6px var(--s-hi);
 	--s-press: inset 2px 2px 5px var(--s-lo), inset -1px -1px 3px var(--s-hi);
@@ -120,7 +120,7 @@ html[data-theme="dark"] body.iftp-btn-screen {
 		--s-line: rgb(22 33 58 / 70%);
 		--s-line-strong: rgb(22 33 58 / 85%);
 		--s-muted: #3f4a66;
-		--s-raise-1: none;
+		--s-raise-1: none;--s-raise-b:none;
 		--s-raise-2: none;
 		--s-raise-up: none;
 		--s-press: none;
@@ -149,7 +149,7 @@ html:has(body.iftp-btn-screen) {
 /* The wash is the page's own background, fixed to the window. On the root that costs no layer of its own; a fixed ::before layer made every card
    above it a layer too (90 of them), and a repaint of that many (a screenshot, an open dropdown) flashed the page white for a moment. */
 html:has(body.iftp-btn-screen) {
-	background: linear-gradient(120deg, #b8dbff 0%, #dbe7f7 50%, #d8d2fb 100%) fixed;
+	background: linear-gradient(120deg, #b8dbff 0%, #dbe7f7 50%, #d8d2fb 100%) fixed #d8d2fb;
 }
 
 html[data-theme="dark"]:has(body.iftp-btn-screen) {
@@ -546,7 +546,7 @@ body.iftp-btn-screen .iftp-btn-btn--primary:hover:not(:disabled),
 body.iftp-btn-screen .iftp-btn-btn--primary:active:not(:disabled) {
 	border: 1px solid transparent;
 	background: var(--s-brand-fill);
-	box-shadow: 0 8px 18px -8px rgb(0 40 80 / 55%);
+	box-shadow: var(--s-raise-b);
 	color: var(--s-brand-ink);
 	transition: box-shadow 0.18s, transform 0.18s, filter 0.18s;
 }
@@ -557,7 +557,8 @@ body.iftp-btn-screen .iftp-btn-btn--primary:hover:not(:disabled) {
 }
 
 body.iftp-btn-screen .iftp-btn-btn--primary:active:not(:disabled) {
-	box-shadow: inset 2px 2px 6px rgb(0 20 50 / 45%), inset -1px -1px 3px rgb(110 185 255 / 50%);
+	box-shadow: inset 1.5px 2.5px 5px rgb(0 20 50 / 33%), inset -1px -1px 2px rgb(255 255 255 / 14%), 1px 1px 2px var(--s-hi);
+	background-clip: padding-box;
 	transform: none;
 }
 
@@ -789,7 +790,6 @@ body.iftp-btn-screen .iftp-btn-np__toggle {
 	box-shadow: var(--s-raise-1);
 }
 
-
 body.iftp-btn-screen .iftp-btn-segment__option:hover {
 	border-color: var(--s-line);
 }
@@ -893,9 +893,8 @@ body.iftp-btn-screen .iftp-btn-soft .iftp-btn-bcard__toggle input.iftp-btn-bcard
 /* A modal is open: the page behind stays put, and the dialog's own scrolling doesn't leak into it. */
 html:has(body.iftp-btn-screen dialog[open]) {
 	overflow: hidden;
-}
 
-html:has(body.iftp-btn-screen) {
+	/* Hiding the page's scrollbar would shift it sideways; the space is held only while the modal is open, so a short page doesn't carry an empty strip. */
 	scrollbar-gutter: stable;
 }
 
@@ -903,7 +902,19 @@ body.iftp-btn-screen dialog {
 	overscroll-behavior: contain;
 }
 
-/* Scroll bars: a slim pill that matches the canvas, instead of the browser's own. */
+/* Scroll bars: a slim pill that matches the canvas, instead of the browser's own. The tokens live on <body>, so the page's own (<html>) scrollbar gets its own copies. */
+html:has(body.iftp-btn-screen) {
+	--s-thumb: rgb(22 33 58 / 30%);
+	--s-thumb-hover: rgb(0 96 156 / 60%);
+	--s-track: #d8d2fb;
+}
+
+html[data-theme="dark"]:has(body.iftp-btn-screen) {
+	--s-thumb: rgb(255 255 255 / 28%);
+	--s-thumb-hover: rgb(127 208 255 / 70%);
+	--s-track: #1c2438;
+}
+
 @supports (-moz-appearance: none) {
 
 	html:has(body.iftp-btn-screen),
@@ -928,7 +939,11 @@ body.iftp-btn-screen dialog {
 		height: 14px;
 	}
 
-	html:has(body.iftp-btn-screen)::-webkit-scrollbar-track,
+	/* The page's track is solid: a fixed gradient on <html> isn't painted under it, which left a white stripe. */
+	html:has(body.iftp-btn-screen)::-webkit-scrollbar-track {
+		background: var(--s-track);
+	}
+
 	body.iftp-btn-screen *::-webkit-scrollbar-track {
 		background: transparent;
 	}
@@ -953,7 +968,6 @@ body.iftp-btn-screen dialog {
 }
 
 /* The back links ("All buttons", "Back to the editor", "Back to payments") are real buttons, so they're easy to spot. */
-body.iftp-btn-screen .iftp-btn-editor__back a,
 body.iftp-btn-screen .iftp-btn-entry__back {
 	display: inline-flex;
 	align-items: center;
@@ -970,7 +984,6 @@ body.iftp-btn-screen .iftp-btn-entry__back {
 	transition: box-shadow 0.15s, transform 0.15s;
 }
 
-body.iftp-btn-screen .iftp-btn-editor__back a svg,
 body.iftp-btn-screen .iftp-btn-entry__back svg {
 	box-sizing: content-box;
 	padding: 5px;
@@ -979,12 +992,10 @@ body.iftp-btn-screen .iftp-btn-entry__back svg {
 	color: #fff;
 }
 
-body.iftp-btn-screen .iftp-btn-editor__back a:hover,
 body.iftp-btn-screen .iftp-btn-entry__back:hover {
 	transform: translateX(-3px);
 }
 
-body.iftp-btn-screen .iftp-btn-editor__back a:active,
 body.iftp-btn-screen .iftp-btn-entry__back:active {
 	box-shadow: var(--s-press-sm);
 }
@@ -1165,14 +1176,13 @@ html[data-theme="dark"] body.iftp-btn-screen a:not([class]) {
 
 @media (prefers-reduced-motion: reduce) {
 
-	body.iftp-btn-screen :is(.iftp-btn-btn, .iftp-btn-bcard, .iftp-btn-slider, .iftp-btn-more__toggle, .iftp-btn-tabs__tab, .iftp-btn-editor__back a, .iftp-btn-entry__back, .iftp-btn-menutoggle, .iftp-btn-navtoggle),
+	body.iftp-btn-screen :is(.iftp-btn-btn, .iftp-btn-bcard, .iftp-btn-slider, .iftp-btn-more__toggle, .iftp-btn-tabs__tab, .iftp-btn-entry__back, .iftp-btn-menutoggle, .iftp-btn-navtoggle),
 	body.iftp-btn-screen :is(input.iftp-btn-switch, input.iftp-btn-bcard__check),
 	body.iftp-btn-screen :is(input.iftp-btn-switch, input.iftp-btn-bcard__check)::before {
 		transition: none;
 	}
 
 	body.iftp-btn-screen .iftp-btn-btn:hover,
-	body.iftp-btn-screen .iftp-btn-editor__back a:hover,
 	body.iftp-btn-screen .iftp-btn-entry__back:hover {
 		transform: none;
 	}
@@ -1337,7 +1347,6 @@ html body.iftp-btn-screen .iftp-btn-welcome__starter:hover,
 html body.iftp-btn-screen .iftp-btn-welcome__starter:focus-visible,
 html body.iftp-btn-screen .iftp-btn-dialog__actions > .iftp-btn-btn:not(.iftp-btn-btn--primary):not(.iftp-btn-btn--danger):not(.iftp-btn-btn--ai):hover:not(:disabled),
 html body.iftp-btn-screen .iftp-btn-dialog__actions > .iftp-btn-btn--ai:hover:not(:disabled),
-html body.iftp-btn-screen .iftp-btn-editor__back a:active,
 html body.iftp-btn-screen .iftp-btn-entry__back:active {
 	border-color: transparent;
 }
@@ -1346,4 +1355,26 @@ html body.iftp-btn-screen .iftp-btn-entry__back:active {
 html body.iftp-btn-screen .iftp-btn-btn--ai:active:not(:disabled) {
 	box-shadow: inset 2px 3px 7px rgb(70 40 150 / 38%), inset -1px -1px 3px rgb(255 255 255 / 90%);
 	transform: translateY(1px);
+}
+
+/* Ticked boxes in a label: the brand fill with one white tick. WordPress draws its own tick on ::before and a generic rule above repaints the fill, which left them transparent with two ticks. */
+html body.iftp-btn-screen .wrap .iftp-btn-check input[type="checkbox"]::before {
+	content: none;
+}
+
+html body.iftp-btn-screen .wrap .iftp-btn-check input[type="checkbox"] {
+	border: 1px solid var(--s-line-strong);
+	background: var(--s-canvas);
+	box-shadow: var(--s-press-sm);
+}
+
+html body.iftp-btn-screen .wrap .iftp-btn-check input[type="checkbox"]:checked {
+	border-color: transparent;
+	background: var(--s-brand-fill);
+	box-shadow: none;
+}
+
+html body.iftp-btn-screen .wrap .iftp-btn-check input[type="checkbox"]:focus-visible {
+	box-shadow: var(--s-press-sm), 0 0 0 var(--s-focus-w) var(--s-focus-c);
+	outline: none;
 }

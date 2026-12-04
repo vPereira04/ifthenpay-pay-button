@@ -322,7 +322,6 @@ body.iftp-btn-screen .iftp-btn-fb__chip--page {
 	height: 16px;
 }
 
-
 /* --------------------------------------------------------------------------
    Option pictures: one row per option, a thumbnail to pick or change.
    -------------------------------------------------------------------------- */
@@ -467,4 +466,10 @@ body.iftp-btn-screen .iftp-btn-fb__chip--page {
 	height: 14px;
 	border: 1.5px dashed currentcolor;
 	border-radius: 50%;
+}
+
+/* Edit, required and duplicate sit right before the move and remove buttons. */
+body.iftp-btn-screen .iftp-btn-fb__tools .iftp-btn-tool.is-on {
+	background: var(--iftp-brand-tint);
+	color: var(--iftp-brand);
 }

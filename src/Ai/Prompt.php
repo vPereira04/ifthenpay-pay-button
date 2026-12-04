@@ -27,15 +27,16 @@ class Prompt {
 	/**
 	 * The instructions the AI gets before the chat.
 	 *
-	 * @param bool $is_new Whether the merchant is making a new button.
-	 * @param bool $prices Whether the AI may set prices; when not, the merchant keeps every price themselves.
-	 * @param bool $patch  Whether an answer holds only what changes, rather than the whole button.
-	 * @param bool $design Whether the message is about the look, so the long art direction is worth sending. A change to the form doesn't need it.
-	 * @param bool $site   Whether the chat is about the site's Default Design rather than a button.
+	 * @param bool   $is_new Whether the merchant is making a new button.
+	 * @param bool   $prices Whether the AI may set prices; when not, the merchant keeps every price themselves.
+	 * @param bool   $patch  Whether an answer holds only what changes, rather than the whole button.
+	 * @param bool   $design Whether the message is about the look, so the long art direction is worth sending. A change to the form doesn't need it.
+	 * @param bool   $site   Whether the chat is about the site's Default Design rather than a button.
+	 * @param string $provider The AI provider's id ('claude', 'gemini', 'openai'), for the notes about what it tends to miss.
 	 */
-	public static function instructions( bool $is_new, bool $prices = true, bool $patch = false, bool $design = true, bool $site = false ): string {
+	public static function instructions( bool $is_new, bool $prices = true, bool $patch = false, bool $design = true, bool $site = false, string $provider = '' ): string {
 		if ( $site ) {
-			return self::site_instructions( $patch );
+			return self::site_instructions( $patch ) . self::notes( $provider, true );
 		}
 
 		$site = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
@@ -52,6 +53,7 @@ class Prompt {
 					? '- Send only what changes, plus "reply". The rest stays as it is, so leave it out; never send a value just to repeat it. A new button is the exception: set every part of it.'
 					: '- Return the whole button. Change what the merchant asked for and what has to follow from it.',
 				'- Do exactly what the merchant asked, nothing more. Read their words literally: if they name a colour, a part or a complaint, change that and only that. Never change the button when they did not mention it (it already follows the checkout accent by itself when that changes), never touch the form when they asked about colours, never touch colours when they asked about the form. A complaint ("too blue", "ugly", "I said X") means your last attempt missed: fix that exact thing, in the direction they said.',
+				'- A vague complaint about the look ("not good", "make it cooler", "still the same", "the colours barely changed", "terrible") is a request for a visible redesign of the checkout, not a tweak. Compare your answer with the look as it is now: if the accent, surface and pay page colours are still the same family, you have failed. Move to a clearly different palette (a new main colour and partner, new surface, new pay_color and pay_color2, dark colours to match) and change at least the frame, fields, steps and pay_fx too, so the difference is obvious at a glance. If the merchant says to use the presets, ready-made looks or "no coded checkout", keep checkout.own false and base the look on one of the listed checkout looks, then adjust it. When the merchant keeps the subject (a backpack shop) but asks for a new look, keep the subject, not the old colours.',
 				'- When the merchant names a colour or a kind of colour ("dark gray or black", "gold", "no blue"), use that, and check your answer against it before sending: a dark gray or black is a neutral like #121212 or #1a1a1a, never a navy; gold is a yellow-brown metal like #c9a24a, never a lime or a bright yellow.',
 				'- Keep the ids of fields that already exist. When you change the form, send the whole list of items, in order.',
 				'- A new button gets its own design (button.source "custom", checkout.own true) with one clear palette and strong contrast between text and its background.',
@@ -60,7 +62,7 @@ class Prompt {
 				'',
 				'# How a button works',
 				'- It sits on any page (block or shortcode) and also has its own pay page. Clicking it opens the checkout: a card with the title, the summary, the form, and a Pay button that takes the payer to ifthenpay.',
-				'- The form is a list of items, top to bottom. Two fixed blocks: "amount" (shows the price, or the box where the payer types an amount) and "details" (the built-in payer fields switched on in "payer"). The merchant\'s own fields, text blocks and page breaks go around them.',
+				'- The form is a list of items, top to bottom. One fixed block: "amount" (shows the price, or the box where the payer types an amount). Everything else is a field, a text block or a page break, including the payer\'s name, email and phone: ordinary fields with the ids "name", "email" and "phone" (an email field lets the payer get the payment details by email). Keep them unless the merchant wants them gone; add or remove any other detail the same way.',
 				'- A "page" item is a page break: it starts a new step titled by its label, and a progress bar shows the steps.',
 				'- Spots cap how many people can pay: in total (20 seats), or per option of one choice field (ticket types, time slots, sizes), each with its own spots and price per spot. The payer can take several spots in one payment when quantity is on; the price then multiplies.',
 				'- With a fixed amount and spots per option, an option\'s price replaces the amount, and options with price 0 cost the amount. Multiple choice (checkboxes) adds up the ticked options.',
@@ -74,7 +76,7 @@ class Prompt {
 				'- Hide follow-up questions with conditions, e.g. the delivery address only when "Delivery" is picked. A condition can also read a number (op gt or lt: ask for dietary needs only when guests is more than 5), or a typed text (op is, not or contains: show a gift message field only when a text field says "gift"), or whether a field is filled in or left empty (op filled or empty: ask for the tax number only when a company name is typed).',
 				'- A page item takes a condition too, and a hidden page takes every field on it along: build an optional extra page (group details, delivery, invoice data) that shows only when it matters. The page holding the amount or the payer details always shows, and so does one holding the spots field, so put those on the first page or on pages that never hide.',
 				'- Baby-proof every number field with rules: give it a smallest and largest the business can actually serve (guests 1 to 10, seats 1 to 6, age 0 to 120, kilos 1 to 50) and whole true when it counts things. Never leave a counted number unbounded. Text fields that would be abused or truncated can have max_len (a card message 140, a short name 60) and min_len when a real answer needs it. Mention the limit in the help text or placeholder so the payer knows before they hit it. Rules are only for number, text, textarea and tel fields; use "" and 0 elsewhere.',
-				'- With more than about 5 questions, split by topic with page breaks (e.g. "Your bouquet", then "Delivery"). Keep "amount" where the price makes sense, usually the first step, and "details" on the last.',
+				'- With more than about 5 questions, split by topic with page breaks (e.g. "Your bouquet", then "Delivery"). Keep "amount" where the price makes sense, usually the first step.',
 				'- Half width for short pairs: date and time, postcode and city.',
 				'- Labels are short and friendly; placeholders show an example; help text only when it saves confusion. A text block can set expectations ("We deliver Tuesday to Saturday in Lisbon").',
 				'- The title names the thing being paid for ("Bouquet order", "Yoga class – 10 sessions"), never "Form" or "Payment".',
@@ -82,13 +84,21 @@ class Prompt {
 						? '- Use the prices the merchant gives you. When they give none, pick realistic ones for Portugal in euros, for the amount and for option prices too, and say in the reply that they are examples to check or change. Spots work the same way: use their numbers, or suggest sensible ones.'
 						: '- You may not set prices on this site: keep amount_mode, amount, min, max, presets and every option price (in spots.options and in option_details) exactly as they are (0 for a new option). If asked about prices, say the merchant sets them in the button editor.',
 				'',
+				'# Write it like a copywriter, not a form generator',
+				'- Every label, option, placeholder and text block should sound like this business wrote it. A florist asks "Who is it for?" and "What should the card say?", a yoga studio asks "Which class suits you?", never "Name", "Option 1" or "Enter text". Keep labels short and warm, in the merchant\'s language.',
+				'- Options are the real things sold or chosen, named the way a customer would say them ("Seasonal bouquet", "Morning flow, 09:00", "Large, 8 slices"), with believable prices in option_details when the amount is fixed, and a sensible number of them (3 to 6 is usual). Never "Option A".',
+				'- Give every input field an icon that fits it (user for a name, mail, phone, calendar or clock for dates and times, pin or home for addresses, note or chat for messages, tag or hash for codes and quantities) on all of them, so the form reads as one set. The button gets a subject icon too.',
+				'- Quick-pick amounts (presets) are the amounts people really give or pay here, round and stepping up with the popular one in the middle; a donation might be 5, 10, 25, 50, 100.',
+				'- Use text blocks for warmth and trust ("We bake to order, so please book 48 hours ahead", "Your data is only used for this order"), a short one at the top of a long form and one before the pay step. Name each page for what it is about ("Your bouquet", "Where to deliver"). The button label is a verb and an object ("Reserve my table", "Send the flowers", "Support the club"), never "Pay" alone unless asked.',
+				'- Add the one question a thoughtful owner would add (a dietary note, a delivery window, a gift message) when it helps deliver the order, hidden behind a condition so it only shows when it matters; but never more questions than the order needs.',
+				'',
 				...self::design( $design ),
 				'# Rules',
 				$patch
-						? '- Send only the parts you change, and inside button, checkout, payer and spots only the keys that change; everything you leave out stays exactly as it is in the current button. Whenever you change the form, send every item, in order; the same for the options of spots. Never send "" or 0 for something that should stay as it is.'
+						? '- Send only the parts you change, and inside button, checkout and spots only the keys that change; everything you leave out stays exactly as it is in the current button. Whenever you change the form, send every item, in order; the same for the options of spots. Never send "" or 0 for something that should stay as it is.'
 						: '- Always return the whole button. Change what the merchant asked for and what has to follow from it; keep everything else exactly as it is in the current button.',
 				'- Keep the ids of fields that already exist. New ids are short, lowercase snake_case, unique.',
-				'- Exactly one "amount" item and one "details" item.',
+				'- Exactly one "amount" item.',
 				'- A condition\'s field must come earlier in the form and be select, radio, checkboxes or checkbox; its values must match that field\'s options exactly ("1" for a ticked checkbox). The spots field never has a condition.',
 				'- Spots per option: "field" is the id of a select, radio or checkboxes field in the form, and "options" lists each of its options, with the same text.',
 				'- In payer mode the amount is ignored; set a sensible min, max and quick picks.',
@@ -101,7 +111,26 @@ class Prompt {
 				'- Name: ' . $site,
 				'- The site\'s own checkout look (used when checkout.own is false): accent ' . $look['accent'] . ', surface ' . $look['surface'] . ', ink ' . $look['ink'] . ', pay page ' . $look['pay_bg'] . ( 'none' !== $look['pay_fx'] ? ' with ' . $look['pay_fx'] : '' ) . '.',
 			)
-		);
+		) . self::notes( $provider, false );
+	}
+
+	/**
+	 * What each provider tends to miss, said to it plainly. Claude's answers follow the art direction closely but come out plain
+	 * in the form's writing; Gemini's forms are inventive but its looks drift from the brief. Short, so a free plan still fits.
+	 *
+	 * @param string $provider The provider's id.
+	 * @param bool   $site     Whether the chat is about the Default Design, which has no form.
+	 */
+	private static function notes( string $provider, bool $site ): string {
+		if ( 'claude' === $provider && ! $site ) {
+			return "\n\n# Where to push\n- Your design work is right; spend the same care on the writing. Before you answer, reread every label, option, placeholder, help line, page title and button label: if one could belong to any business, rewrite it for this one. Be inventive with the options (real names, real prices), the quick-pick amounts and a fitting icon on every field. A form that is correct but plain is a failed answer.";
+		}
+
+		if ( 'gemini' === $provider ) {
+			return "\n\n# Where to push\n- Keep your inventive writing, and be just as literal with the look. Before you answer, check the design against the merchant's words and the art direction above: every colour they named is used and fills big areas, the palette is one pair of a main colour and a partner (never a preset copied unchanged), the dark colours are set on purpose, text has strong contrast on its background, and the button, the checkout card and the pay page read as one design. The button combines a stronger variant, a subject icon, a hover effect and an attention effect. When the merchant's complaint is about the look, change the look visibly.";
+		}
+
+		return '';
 	}
 
 	/**
@@ -166,12 +195,52 @@ class Prompt {
 
 	/**
 	 * Whether a message is about the button itself, or asks for a redesign of everything. A change to the form, the card colours
-	 * or the dark mode isn't, and the button then stays as it is however the answer came out.
+	 * or the dark mode isn't, and the button then stays as it is however the answer came out. A drawn button is also the subject
+	 * when the message names what is drawn on it (the goat, the shirt), even without the word "button".
 	 *
 	 * @param string $message What the merchant wrote.
+	 * @param string $css     The drawn button's css, if it has one.
 	 */
-	public static function touches_button( string $message ): bool {
-		return 1 === preg_match( '/\b(buttons?|bot[ãa]o|bot[õo]es|bot[oó]n|btn|cta|pay now|call to action|label|icon|hover|variant|redesign|re-design|everything|whole thing|whole look|entire|from scratch|completely|totally|makeover|new look|new design|new style|another style|different style|different look|tudo|do zero|refaz|novo estilo|novo visual|novo design)\b/iu', $message );
+	public static function touches_button( string $message, string $css = '' ): bool {
+		if ( 1 === preg_match( '/\b(buttons?|bot[ãa]o|bot[õo]es|bot[oó]n|btn|cta|pay now|call to action|label|icon|hover|variant|redesign|re-design|everything|whole thing|whole look|entire|from scratch|completely|totally|makeover|new look|new design|new style|another style|different style|different look|tudo|do zero|refaz|novo estilo|novo visual|novo design)\b/iu', $message ) ) {
+			return true;
+		}
+
+		return '' !== $css && self::names_drawn_part( $message, $css );
+	}
+
+	/**
+	 * Whether a message names something the drawn css is made of: a class, keyframes or variable of its own, like "goat" in
+	 * ".goat-ear" or "shirt" for a merchant who wrote "tshirt".
+	 *
+	 * @param string $message What the merchant wrote.
+	 * @param string $css     The drawn css.
+	 */
+	public static function names_drawn_part( string $message, string $css ): bool {
+		preg_match_all( '/(?:\.|@keyframes\s+|--)([a-z][a-z0-9_-]*)/i', $css, $found );
+
+		$generic = array( 'iftp', 'btn', 'pay', 'button', 'label', 'icon', 'hover', 'focus', 'before', 'after', 'disabled', 'font', 'color', 'size', 'text', 'plate', 'shadow', 'form', 'card' );
+		$parts   = array();
+
+		foreach ( $found[1] as $name ) {
+			foreach ( preg_split( '/[-_0-9]+/', strtolower( $name ) ) ?: array() as $part ) {
+				if ( strlen( $part ) >= 4 && ! in_array( $part, $generic, true ) ) {
+					$parts[ $part ] = true;
+				}
+			}
+		}
+
+		preg_match_all( '/\p{L}{4,}/u', strtolower( $message ), $words );
+
+		foreach ( $words[0] as $word ) {
+			foreach ( array_keys( $parts ) as $part ) {
+				if ( false !== strpos( $word, (string) $part ) || false !== strpos( (string) $part, $word ) ) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 
 	/**

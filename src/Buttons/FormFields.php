@@ -14,8 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The checkout as an ordered list of items: the two built-in blocks (the amount, and the payer details the
- * Payer details card switches on), the merchant's own fields, text blocks, and page breaks that split it into steps.
+ * The checkout as an ordered list of items: the built-in amount block, the merchant's own fields (the payer's name,
+ * email and phone among them), text blocks, and page breaks that split it into steps.
  *
  * Any field, text block or page can show only when an earlier answer meets a rule: a choice is (or isn't) one of some
  * options, a number is more or less than something, a field is filled in or left empty. A hidden page takes its fields with it.
@@ -28,10 +28,41 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class FormFields {
 
-	// The two blocks every checkout has. They move, but can't be removed.
-	public const ANCHOR_AMOUNT  = 'amount';
-	public const ANCHOR_DETAILS = 'details';
-	public const ANCHORS        = array( self::ANCHOR_AMOUNT, self::ANCHOR_DETAILS );
+	// The block every checkout has. It moves, but can't be removed.
+	public const ANCHOR_AMOUNT = 'amount';
+	public const ANCHORS       = array( self::ANCHOR_AMOUNT );
+
+	// What a button saved before the checkout form held the payer's details called them: one block, switched on field by field.
+	private const LEGACY_DETAILS = 'details';
+
+	/**
+	 * The fields a payment keeps as the payer: a field with one of these ids and its type is stored under the key
+	 * receipts, the webhook and the entries read, whatever the merchant calls it.
+	 *
+	 * @var array<string, array{type: string, key: string}>
+	 */
+	public const PAYER_FIELDS = array(
+		'name'  => array(
+			'type' => 'text',
+			'key'  => 'customer_name',
+		),
+		'email' => array(
+			'type' => 'email',
+			'key'  => 'customer_email',
+		),
+		'phone' => array(
+			'type' => 'tel',
+			'key'  => 'phone',
+		),
+		'nif'   => array(
+			'type' => 'text',
+			'key'  => 'nif',
+		),
+		'note'  => array(
+			'type' => 'textarea',
+			'key'  => 'note',
+		),
+	);
 
 	public const TYPE_CONTENT = 'content';
 	public const TYPE_PAGE    = 'page';
@@ -78,12 +109,98 @@ class FormFields {
 	public const MULTI_SEPARATOR = "\n";
 
 	/**
-	 * A new button's form: the amount, then the payer's details.
+	 * A new button's form: the amount, then the name and email the payer must give and a phone they may.
 	 *
 	 * @return array<int, FormItem>
 	 */
 	public static function defaults(): array {
-		return array( self::anchor( self::ANCHOR_AMOUNT ), self::anchor( self::ANCHOR_DETAILS ) );
+		return array(
+			self::anchor( self::ANCHOR_AMOUNT ),
+			self::payer_item( 'name', __( 'Name', 'ifthenpay-pay-button' ), true, '' ),
+			self::payer_item( 'email', __( 'Email', 'ifthenpay-pay-button' ), true, '' ),
+			self::payer_item( 'phone', __( 'Phone', 'ifthenpay-pay-button' ), false, '' ),
+		);
+	}
+
+	/**
+	 * The key a payment stores a field's answer under when the field is one of the payer's own (name, email, phone…).
+	 *
+	 * @param array<string, mixed> $item The field.
+	 * @phpstan-param FormItem $item
+	 * @return string|null The key, or null for any other field.
+	 */
+	public static function payer_key( array $item ): ?string {
+		$payer = self::PAYER_FIELDS[ $item['id'] ] ?? null;
+
+		return null !== $payer && $payer['type'] === $item['type'] ? $payer['key'] : null;
+	}
+
+	/**
+	 * A button's form as it was before the payer's details became ordinary fields: the one "details" block becomes a
+	 * field for each detail that was on, in the old order, with the icon and the required flag it had.
+	 *
+	 * @param mixed                 $input      The raw form, or its JSON. Empty means a button that never saved one.
+	 * @param array<string, string> $states     Each detail's state: off, optional or required.
+	 * @param array<string, string> $icons      The icon picked for each detail.
+	 * @param string                $note_label The title the note had, or '' for the default.
+	 * @return mixed The form, with the block replaced; anything else comes back as it was.
+	 */
+	public static function expand_details( $input, array $states, array $icons, string $note_label ) {
+		if ( is_string( $input ) ) {
+			$input = json_decode( $input, true );
+		}
+
+		if ( ! is_array( $input ) || array() === $input ) {
+			$input = array( array( 'type' => self::ANCHOR_AMOUNT ), array( 'type' => self::LEGACY_DETAILS ) );
+		}
+
+		$out    = array();
+		$titles = array(
+			'name'  => __( 'Name', 'ifthenpay-pay-button' ),
+			'email' => __( 'Email', 'ifthenpay-pay-button' ),
+			'phone' => __( 'Phone', 'ifthenpay-pay-button' ),
+			'nif'   => __( 'Tax number (NIF)', 'ifthenpay-pay-button' ),
+			'note'  => '' !== $note_label ? $note_label : __( 'Note', 'ifthenpay-pay-button' ),
+		);
+
+		foreach ( $input as $raw ) {
+			if ( ! is_array( $raw ) || self::LEGACY_DETAILS !== ( $raw['type'] ?? '' ) ) {
+				$out[] = $raw;
+
+				continue;
+			}
+
+			foreach ( array_keys( self::PAYER_FIELDS ) as $field ) {
+				$state = $states[ $field ] ?? 'off';
+
+				if ( 'off' !== $state ) {
+					$out[] = self::payer_item( $field, $titles[ $field ] ?? $field, 'required' === $state, $icons[ $field ] ?? '' );
+				}
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * One of the payer's own fields.
+	 *
+	 * @param string $field    A key of PAYER_FIELDS, which is also the field's id.
+	 * @param string $label    Its title.
+	 * @param bool   $required Whether the payer must fill it in.
+	 * @param string $icon     The icon before the title, or ''.
+	 * @return FormItem
+	 */
+	private static function payer_item( string $field, string $label, bool $required, string $icon ): array {
+		return array_merge(
+			self::anchor( $field ),
+			array(
+				'type'     => self::PAYER_FIELDS[ $field ]['type'],
+				'label'    => $label,
+				'required' => $required,
+				'icon'     => $icon,
+			)
+		);
 	}
 
 	/**
@@ -109,7 +226,7 @@ class FormFields {
 	}
 
 	/**
-	 * Cleans a form from anywhere: the editor's JSON, or the database. Always comes back with both anchors,
+	 * Cleans a form from anywhere: the editor's JSON, or the database. Always comes back with the amount anchor,
 	 * unique ids, and page breaks only where they split something.
 	 *
 	 * @param mixed $input The raw list, or its JSON.
@@ -148,10 +265,6 @@ class FormFields {
 		// An old or broken form gets back whichever anchor it lost, where a new one would have it.
 		if ( ! isset( $anchors[ self::ANCHOR_AMOUNT ] ) ) {
 			array_unshift( $items, self::anchor( self::ANCHOR_AMOUNT ) );
-		}
-
-		if ( ! isset( $anchors[ self::ANCHOR_DETAILS ] ) ) {
-			array_splice( $items, (int) array_search( self::ANCHOR_AMOUNT, array_column( $items, 'type' ), true ) + 1, 0, array( self::anchor( self::ANCHOR_DETAILS ) ) );
 		}
 
 		return self::tidy_conditions( self::tidy_pages( $items ) );
@@ -694,7 +807,7 @@ class FormFields {
 	}
 
 	/**
-	 * Takes the condition off a page break whose page holds the amount or the payer details.
+	 * Takes the condition off a page break whose page holds the amount.
 	 *
 	 * @param array<int, FormItem> $items The items.
 	 * @return array<int, FormItem>

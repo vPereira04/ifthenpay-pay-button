@@ -2006,7 +2006,6 @@
 	text-transform: uppercase;
 }
 
-
 /* Icon styles. The icons are drawn as outlines; filled fills their shapes with the icon's colour (inner detail lines melt
    into it) and duotone lays a soft fill under the outline. It covers the button's icon and the icons before field titles. */
 .iftp-btn-icon--filled :is(path, rect, circle, ellipse),

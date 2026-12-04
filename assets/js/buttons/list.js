@@ -94,6 +94,8 @@
 			const visible = status && ( ! type || card.dataset.mode === type ) && ( ! look[ 0 ] || card.dataset[ look[ 0 ] ] === look[ 1 ] ) && ( ! term || card.dataset.search.indexOf( term ) !== -1 );
 
 			card.hidden = true;
+			// Told apart from a card that is only on another page: the pick of the first survives paging.
+			card.iftpOutOfFilter = ! visible;
 
 			if ( visible ) {
 				matches.push( card );
@@ -358,14 +360,15 @@
 		syncBatch();
 	}
 
-	// A card the filter hides can't stay picked, or Apply would reach buttons nobody can see.
+	// A card the filter rules out can't stay picked, or Apply would reach buttons nobody can see. One that is just on another
+	// page stays picked, so a selection can be built up across the pages.
 	function syncBatch() {
 		if ( ! batchBar ) {
 			return;
 		}
 
 		cards.forEach( function ( card ) {
-			if ( card.hidden && card.classList.contains( 'is-selected' ) ) {
+			if ( card.iftpOutOfFilter && card.classList.contains( 'is-selected' ) ) {
 				card.classList.remove( 'is-selected' );
 				card.setAttribute( 'aria-checked', 'false' );
 			}

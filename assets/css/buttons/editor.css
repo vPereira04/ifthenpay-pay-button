@@ -527,36 +527,6 @@ body.iftp-btn-screen .iftp-btn-spots__grid .iftp-btn-field__control {
 	min-width: 0;
 }
 
-/* The payer-details table: one field per row, Off / Optional / Required pills. */
-.iftp-btn-fields-list__row {
-	display: grid;
-	grid-template-columns: 40% minmax(0, 1fr);
-	align-items: center;
-	padding: 8px 0;
-	border-bottom: 1px solid var(--iftp-line);
-}
-
-.iftp-btn-fields-list__row:last-child {
-	border-bottom: 0;
-}
-
-.iftp-btn-fields-list__name {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	padding-right: 14px;
-	color: var(--iftp-ink);
-	font-weight: 600;
-}
-
-body.iftp-btn-screen .iftp-btn-fields-list__label {
-	min-height: 34px;
-}
-
-.iftp-btn-fields-list__value {
-	text-align: right;
-}
-
 .iftp-btn-pills {
 	display: inline-flex;
 	margin: 0;

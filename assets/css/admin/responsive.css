@@ -80,11 +80,6 @@
 		width: 100%;
 	}
 
-	/* Logo on its own line, then the title with its help button beside it. */
-	.iftp-btn-masthead__home {
-		flex: 0 0 100%;
-	}
-
 	/* Actions share the width instead of leaving one pill full and the other short. */
 	.iftp-btn-masthead__actions {
 		flex-wrap: wrap;
@@ -94,10 +89,6 @@
 	.iftp-btn-masthead__actions > .iftp-btn-btn {
 		flex: 1 1 140px;
 		justify-content: center;
-	}
-
-	.iftp-btn-masthead__divider {
-		display: none;
 	}
 
 	.iftp-btn-panel,
@@ -133,11 +124,6 @@
 
 	.iftp-btn-hero__amount {
 		font-size: 36px;
-	}
-
-	.iftp-btn-settings__actions {
-		width: 100%;
-		justify-content: space-between;
 	}
 
 	body.iftp-btn-screen .iftp-btn-btn {

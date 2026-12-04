@@ -8,6 +8,9 @@ Initial public release.
 
 ### Added
 
+- **Discount codes.** A Discount codes screen to add, edit, duplicate, switch on or off and delete codes: a percentage or an amount off, a smallest total, a limit on uses, a first and last day (the last day counts to its end), and the buttons, or even the products of a button, a code works on. Each code is a ticket card you can copy from, with search, filters, sorting, pages and a select mode for bulk changes. A button's checkout shows "Have a discount code?" under its last step once a code can be used on it, and a payment that fails or expires gives its use back. Payments made from a preview are test payments and never take a use.
+- **Build and edit discount codes with AI.** A chat page like the button studio, with your saved chats in a rail: say what you need ("25 codes for Christmas, one per day, 10% rising to 25%, the first ten for my cheaper buttons") and review the proposed codes as tickets before anything is saved. The AI sees your buttons and their prices, so it can pick them by size, and it names every code and works out its dates. An edit shows each change as old → new. Apply saves the codes, deletes the chat and takes you back to the list. Build with AI is on the screen's header, on its last card and in each code's menu; Edit with AI is in each code's menu and in its form.
+- Picking codes (and buttons) in select mode now carries across pages, and a picked card is tinted so you can see it at a glance.
 - **Edit with AI on the Default Design.** The same chat that builds buttons can now change the site-wide look: the checkout, the pay page and the default button. It opens a chat with a few starting ideas, and its version comes back to the Default Design screen as a draft to check and save. Nothing goes live until you save, and it only shows when ifthenpay is connected.
 - **Rules for pages and fields.** A page break can now show only for some answers, and hides every field on it with it. A condition can read a choice, a number (more or less than), or whether a field is filled in or left empty.
 - **Limits on fields.** A Number takes a smallest, a largest and whole-numbers-only; Short text, Paragraph and Phone take a fewest and most characters. The checkout says so as the payer types, and the server holds them to it too.
@@ -19,6 +22,7 @@ Initial public release.
 
 ### Changed
 
+- The discount code box is shown on a button only while a payer could really use a code on it: not for codes that have not started yet, or that are used up.
 - The Default Design chat sends the AI only the look and the button's design, not the whole button, so its requests are much smaller and cheaper on every provider.
 - When an AI provider says a request is too big for the limit of the model on your plan, the chat says so in plain words and tries another model, instead of stopping with the provider's raw error.
 - Payment links always stay open for Gateway Configuration › **Expiry days**; the per-button "Link stays open (days)" setting is gone.

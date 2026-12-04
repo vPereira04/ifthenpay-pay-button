@@ -17,6 +17,7 @@ use Ifthenpay\PayButton\Buttons\Spots;
 use Ifthenpay\PayButton\Repository\CouponStore;
 use Ifthenpay\PayButton\Repository\SettingsRepository;
 use Ifthenpay\PayButton\Repository\TransactionStore;
+use Ifthenpay\PayButton\Security\RateLimiter;
 use WP_Error;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -142,7 +143,8 @@ class CheckoutService {
 			return $subtotal;
 		}
 
-		$applied = $this->discounts->apply( $code, $button, $subtotal );
+		$test    = is_scalar( $input[ TestMode::FIELD ] ?? null ) && TestMode::verify( $button->id, (string) $input[ TestMode::FIELD ] );
+		$applied = $this->discounts->apply( $code, $button, $subtotal, $test, Spots::lines( $button, $spot['options'], $spot['count'], $input ) );
 
 		if ( is_wp_error( $applied ) ) {
 			return $applied;
@@ -243,7 +245,7 @@ class CheckoutService {
 		$applied = null;
 
 		if ( '' !== $code ) {
-			$applied = $link['signed'] ? new WP_Error( 'iftp_btn_code_invalid', CheckoutTexts::get( 'code_invalid' ), array( 'status' => 400 ) ) : $this->discounts->apply( $code, $button, $amount );
+			$applied = $link['signed'] ? new WP_Error( 'iftp_btn_code_invalid', CheckoutTexts::get( 'code_invalid' ), array( 'status' => 400 ) ) : $this->discounts->apply( $code, $button, $amount, $test, Spots::lines( $button, $spot['options'], $spot['count'], $input ) );
 
 			if ( is_wp_error( $applied ) ) {
 				return $applied;
@@ -301,7 +303,8 @@ class CheckoutService {
 		}
 
 		// Two payers can race for the last use of a code; whoever comes second gives the payment up.
-		if ( null !== $applied && ! $this->discounts->claim( $applied, $record['ref'] ) ) {
+		// A test never uses up a code, so it claims nothing.
+		if ( null !== $applied && ! $test && ! $this->discounts->claim( $applied, $record['ref'] ) ) {
 			$this->transactions->mark_failed( $record['ref'] );
 			$this->transactions->release_spots( $record['ref'] );
 
@@ -333,17 +336,7 @@ class CheckoutService {
 	 * Whether this address has tried codes too often this minute, so a script can't walk through guesses.
 	 */
 	private function code_tries_exceeded(): bool {
-		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$key = 'iftp_btn_rlc_' . md5( wp_salt() . $ip ) . '_' . (int) floor( time() / MINUTE_IN_SECONDS );
-		$n   = (int) get_transient( $key );
-
-		if ( $n >= self::CODE_TRIES_PER_MINUTE ) {
-			return true;
-		}
-
-		set_transient( $key, $n + 1, 2 * MINUTE_IN_SECONDS );
-
-		return false;
+		return RateLimiter::exceeded( RateLimiter::client_key( 'rlc' ) . '_' . (int) floor( time() / MINUTE_IN_SECONDS ), self::CODE_TRIES_PER_MINUTE, 2 * MINUTE_IN_SECONDS );
 	}
 
 	/**
@@ -490,39 +483,7 @@ class CheckoutService {
 	 * @return array<string, array{label: string, value: string}>|WP_Error
 	 */
 	private function collect_fields( Button $button, array $input ) {
-		$labels   = self::field_labels( $button );
-		$keys     = array(
-			'name'  => 'customer_name',
-			'email' => 'customer_email',
-			'phone' => 'phone',
-			'nif'   => 'nif',
-			'note'  => 'note',
-		);
 		$snapshot = array();
-
-		foreach ( $button->visible_fields() as $field => $required ) {
-			$raw   = is_scalar( $input[ $field ] ?? null ) ? (string) $input[ $field ] : '';
-			$value = self::clean_field( $field, $raw );
-
-			if ( '' === $value && $required ) {
-				return new WP_Error( 'iftp_btn_required', CheckoutTexts::get( 'fill_in', array( 'field' => $labels[ $field ] ) ), array( 'status' => 400 ) );
-			}
-
-			if ( 'email' === $field && '' !== $value && ! is_email( $value ) ) {
-				return new WP_Error( 'iftp_btn_bad_email', CheckoutTexts::get( 'bad_email' ), array( 'status' => 400 ) );
-			}
-
-			if ( 'nif' === $field && '' !== $value && 1 !== preg_match( '/^[A-Z0-9]{5,20}$/', $value ) ) {
-				return new WP_Error( 'iftp_btn_bad_nif', CheckoutTexts::get( 'bad_nif' ), array( 'status' => 400 ) );
-			}
-
-			if ( '' !== $value ) {
-				$snapshot[ $keys[ $field ] ] = array(
-					'label' => $labels[ $field ],
-					'value' => $value,
-				);
-			}
-		}
 
 		// A field its condition hides wasn't asked, so it's neither required nor kept.
 		$shown = FormFields::visibility( $button->config['form'], FormFields::answers( $button->config['form'], $input ) );
@@ -547,8 +508,19 @@ class CheckoutService {
 				return new WP_Error( 'iftp_btn_required', $message, array( 'status' => 400 ) );
 			}
 
+			// The payer's own fields (name, email, phone…) are kept under the keys receipts and the webhook read.
+			$payer = FormFields::payer_key( $item );
+
+			if ( 'nif' === $payer && '' !== $value ) {
+				$value = strtoupper( (string) preg_replace( '/[^A-Za-z0-9]/', '', $value ) );
+
+				if ( 1 !== preg_match( '/^[A-Z0-9]{5,20}$/', $value ) ) {
+					return new WP_Error( 'iftp_btn_bad_nif', CheckoutTexts::get( 'bad_nif' ), array( 'status' => 400 ) );
+				}
+			}
+
 			if ( '' !== $value ) {
-				$snapshot[ FormFields::input_name( $item['id'] ) ] = array(
+				$snapshot[ $payer ?? FormFields::input_name( $item['id'] ) ] = array(
 					'label' => FormFields::plain_label( $item['label'] ),
 					'value' => $value,
 				);
@@ -670,22 +642,6 @@ class CheckoutService {
 	}
 
 	/**
-	 * Each field's label, as the payer sees it.
-	 *
-	 * @param Button $button The button, for its note label.
-	 * @return array<string, string>
-	 */
-	public static function field_labels( Button $button ): array {
-		return array(
-			'name'  => CheckoutTexts::get( 'name' ),
-			'email' => CheckoutTexts::get( 'email' ),
-			'phone' => CheckoutTexts::get( 'phone' ),
-			'nif'   => CheckoutTexts::get( 'nif' ),
-			'note'  => $button->note_label(),
-		);
-	}
-
-	/**
 	 * One field's value, cleaned for its kind.
 	 *
 	 * @param string $field One of Button::FIELDS.
@@ -712,7 +668,6 @@ class CheckoutService {
 	 */
 	private function is_rate_limited(): bool {
 		$minute = (int) floor( time() / MINUTE_IN_SECONDS );
-		$ip     = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 
 		/**
 		 * Filters how many payments the whole site may start per minute, whatever the address.
@@ -723,18 +678,14 @@ class CheckoutService {
 
 		// The address is hashed with a salt, so no IP ends up stored in an option name.
 		$keys = array(
-			'iftp_btn_rl_' . md5( wp_salt() . $ip ) . '_' . $minute => self::PER_IP_PER_MINUTE,
+			RateLimiter::client_key( 'rl' ) . '_' . $minute => self::PER_IP_PER_MINUTE,
 			'iftp_btn_rl_site_' . $minute => $site_limit,
 		);
 
 		foreach ( $keys as $key => $limit ) {
-			$count = (int) get_transient( $key );
-
-			if ( $count >= $limit ) {
+			if ( RateLimiter::exceeded( $key, $limit, 2 * MINUTE_IN_SECONDS ) ) {
 				return true;
 			}
-
-			set_transient( $key, $count + 1, 2 * MINUTE_IN_SECONDS );
 		}
 
 		return false;

@@ -109,21 +109,6 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 	}
-
-	.iftp-btn-fields-list__row,
-	.iftp-btn-fields-list__row:last-child {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 6px;
-		border-bottom: 1px solid var(--iftp-line);
-	}
-
-	.iftp-btn-fields-list__name {
-		padding-right: 0;
-	}
-
-	.iftp-btn-fields-list__value {
-		text-align: left;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -486,5 +471,25 @@ body.iftp-btn-screen .iftp-btn-tour__title {
 
 	.iftp-btn-bsummary__label {
 		white-space: normal;
+	}
+}
+
+/* On a phone the tab strip scrolls sideways instead of pushing the page wider. */
+@media (width <= 600px) {
+
+	.iftp-btn-tabs {
+		overflow-x: auto;
+		scrollbar-width: none;
+		contain: paint;
+	}
+
+	body.iftp-btn-screen .iftp-btn-tabs__tab {
+		flex: 0 0 auto;
+	}
+
+	.iftp-btn-editor__sticky,
+	.iftp-btn-lookpage__sticky {
+		margin-inline: 0;
+		padding-inline: 0;
 	}
 }

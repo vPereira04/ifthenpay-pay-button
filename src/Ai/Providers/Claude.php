@@ -100,35 +100,36 @@ class Claude extends Provider {
 	 * @return array<string, mixed>|WP_Error
 	 */
 	public function complete( string $key, string $model, string $system, array $messages, array $schema ) {
-		$response = $this->request(
-			'POST',
-			self::BASE . 'messages',
-			$this->headers( $key ),
-			array(
-				'model'       => $model,
-				'max_tokens'  => $this->answer,
-				'temperature' => $this->temperature,
-				'system'      => $system,
-				'messages'    => array_map(
-					static fn( array $turn ): array => array(
-						'role'    => $turn['role'],
-						'content' => $turn['text'],
-					),
-					self::turns( $messages )
+		$body = array(
+			'model'       => $model,
+			'max_tokens'  => $this->answer,
+			'temperature' => $this->temperature,
+			'system'      => $system . "\n\nAlways answer by calling the " . self::TOOL . ' tool, never with plain text.',
+			'messages'    => array_map(
+				static fn( array $turn ): array => array(
+					'role'    => $turn['role'],
+					'content' => $turn['text'],
 				),
-				'tools'       => array(
-					array(
-						'name'         => self::TOOL,
-						'description'  => 'Change the pay button: its checkout, form, spots, button design and checkout design, plus your reply to the merchant. Send only the parts that change, or all of them for a new button.',
-						'input_schema' => $schema,
-					),
+				self::turns( $messages )
+			),
+			'tools'       => array(
+				array(
+					'name'         => self::TOOL,
+					'description'  => 'Change the pay button: its checkout, form, spots, button design and checkout design, plus your reply to the merchant. Send only the parts that change, or all of them for a new button.',
+					'input_schema' => $schema,
 				),
-				'tool_choice' => array(
-					'type' => 'tool',
-					'name' => self::TOOL,
-				),
-			)
+			),
+			// Newer models refuse a forced tool, so I ask for it in the instructions.
+			'tool_choice' => array( 'type' => 'auto' ),
 		);
+
+		$response = $this->request( 'POST', self::BASE . 'messages', $this->headers( $key ), $body );
+
+		// Newer models have dropped temperature, so I send it again without.
+		if ( is_wp_error( $response ) && false !== stripos( $response->get_error_message(), 'temperature' ) ) {
+			unset( $body['temperature'] );
+			$response = $this->request( 'POST', self::BASE . 'messages', $this->headers( $key ), $body );
+		}
 
 		if ( is_wp_error( $response ) ) {
 			return $response;

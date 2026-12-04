@@ -241,7 +241,7 @@ class OutgoingWebhook {
 
 		if ( is_wp_error( $response ) ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- a failed delivery is worth a line in the log for whoever debugs the other side.
-			error_log( 'ifthenpay Pay Button: webhook to ' . $button->config['webhook_url'] . ' failed - ' . $response->get_error_message() );
+			error_log( 'ifthenpay Pay Button: webhook to ' . (string) wp_parse_url( $button->config['webhook_url'], PHP_URL_HOST ) . ' failed - ' . $response->get_error_message() );
 
 			return array(
 				'ok'      => false,

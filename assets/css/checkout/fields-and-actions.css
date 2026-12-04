@@ -1165,7 +1165,6 @@ fieldset .iftp-btn-form__help {
 	filter: var(--iftp-logo-filter, none);
 }
 
-
 /* Picture choices: when an option has a picture, the list turns into a grid of cards. */
 .iftp-btn-form__choices--cards {
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 136px), 1fr));

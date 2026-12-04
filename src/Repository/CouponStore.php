@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Ifthenpay\PayButton\Repository;
 
+use Ifthenpay\PayButton\Checkout\TestMode;
 use WP_Error;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,14 +20,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Reads and writes discount codes and counts their uses. A use counts while its payment is pending or paid, so a
  * payment that fails or expires gives its use back without anything to undo.
  *
- * @phpstan-type Coupon array{id: int, code: string, type: string, value: float, min_amount: float, max_uses: int, button_ids: array<int, int>, starts_at: int, expires_at: int, active: bool, created_at: int}
+ * A code can be limited to some of a button's products: `products` maps a button id to the product keys (see Spots::products())
+ * the code works on; a button without an entry, or with an empty one, takes it on all its products.
+ *
+ * @phpstan-type Coupon array{id: int, code: string, name: string, type: string, value: float, min_amount: float, max_uses: int, button_ids: array<int, int>, products: array<int, array<int, string>>, starts_at: int, expires_at: int, active: bool, created_at: int}
  */
 class CouponStore {
 
 	public const TYPE_PERCENT = 'percent';
 	public const TYPE_FIXED   = 'fixed';
 
-	private const CODE_PATTERN = '/^[A-Z0-9][A-Z0-9_-]{2,39}$/';
+	public const CODE_PATTERN = '/^[A-Z0-9][A-Z0-9_-]{2,39}$/';
 
 	/**
 	 * Which buttons can take a code, per request, so a page of buttons asks once.
@@ -91,7 +95,7 @@ class CouponStore {
 	/**
 	 * Checks and stores a code.
 	 *
-	 * @param array<string, mixed> $data The form: code, type, value, min_amount, max_uses, button_ids, starts_at, expires_at, active.
+	 * @param array<string, mixed> $data The form: code, name, type, value, min_amount, max_uses, button_ids, starts_at, expires_at, active.
 	 * @param int                  $id   The code to change, or 0 to add one.
 	 * @return int|WP_Error The id, or what is wrong with the input.
 	 */
@@ -127,6 +131,7 @@ class CouponStore {
 		$buttons = isset( $data['button_ids'] ) && is_array( $data['button_ids'] ) ? array_values( array_unique( array_filter( array_map( 'intval', $data['button_ids'] ), static fn( int $button ): bool => $button > 0 ) ) ) : array();
 
 		$row = array(
+			'products'   => self::encode_products( $data['products'] ?? array(), $buttons ),
 			'code'       => $code,
 			'type'       => $type,
 			'value'      => $value,
@@ -137,6 +142,11 @@ class CouponStore {
 			'expires_at' => $expires,
 			'active'     => array_key_exists( 'active', $data ) && empty( $data['active'] ) ? 0 : 1,
 		);
+
+		// A caller that doesn't send a name (the CLI) leaves the stored one alone.
+		if ( array_key_exists( 'name', $data ) ) {
+			$row['name'] = mb_substr( trim( is_string( $data['name'] ) ? $data['name'] : '' ), 0, 80 );
+		}
 
 		self::$button_cache = array();
 
@@ -188,7 +198,7 @@ class CouponStore {
 	}
 
 	/**
-	 * How many payments hold a code right now: pending (not yet expired) or paid.
+	 * How many payments hold a code right now: pending (not yet expired) or paid. A test payment (TEST- reference) never counts.
 	 *
 	 * @param int $id The code's id.
 	 */
@@ -214,7 +224,7 @@ class CouponStore {
 
 		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- one %d per id, built above.
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT u.coupon_id AS id, COUNT(*) AS n FROM %i u INNER JOIN %i t ON t.ref = u.ref WHERE t.status IN ('pending', 'paid') AND u.coupon_id IN ({$placeholders}) GROUP BY u.coupon_id", array_merge( array( ExtrasSchema::uses_table(), TransactionStore::table_name() ), $ids ) ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT u.coupon_id AS id, COUNT(*) AS n FROM %i u INNER JOIN %i t ON t.ref = u.ref WHERE t.status IN ('pending', 'paid') AND t.ref NOT LIKE %s AND u.coupon_id IN ({$placeholders}) GROUP BY u.coupon_id", array_merge( array( ExtrasSchema::uses_table(), TransactionStore::table_name(), $wpdb->esc_like( TestMode::PREFIX ) . '%' ), $ids ) ), ARRAY_A );
 
 		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
 			$out[ (int) $row['id'] ] = (int) $row['n'];
@@ -246,7 +256,8 @@ class CouponStore {
 	}
 
 	/**
-	 * Whether a button has at least one code a payer could use, so its checkout shows the code box only then.
+	 * Whether a button has at least one code a payer could use right now, so its checkout shows the code box only then: switched on,
+	 * started, not ended, on this button, and not used up.
 	 *
 	 * @param int $button_id The button's post ID.
 	 */
@@ -255,11 +266,21 @@ class CouponStore {
 			return self::$button_cache[ $button_id ];
 		}
 
-		$offered = false;
-		$now     = time();
+		$now        = time();
+		$candidates = array_filter(
+			$this->all(),
+			static fn( array $coupon ): bool => $coupon['active']
+				&& $coupon['starts_at'] <= $now
+				&& ( 0 === $coupon['expires_at'] || $coupon['expires_at'] >= $now )
+				&& ( array() === $coupon['button_ids'] || in_array( $button_id, $coupon['button_ids'], true ) )
+		);
 
-		foreach ( $this->all() as $coupon ) {
-			if ( $coupon['active'] && ( 0 === $coupon['expires_at'] || $coupon['expires_at'] >= $now ) && ( array() === $coupon['button_ids'] || in_array( $button_id, $coupon['button_ids'], true ) ) ) {
+		// Uses are counted only for the codes that have a limit.
+		$used    = $this->used_many( array_column( array_filter( $candidates, static fn( array $coupon ): bool => $coupon['max_uses'] > 0 ), 'id' ) );
+		$offered = false;
+
+		foreach ( $candidates as $coupon ) {
+			if ( 0 === $coupon['max_uses'] || ( $used[ $coupon['id'] ] ?? 0 ) < $coupon['max_uses'] ) {
 				$offered = true;
 				break;
 			}
@@ -284,15 +305,60 @@ class CouponStore {
 		return array(
 			'id'         => $int( 'id' ),
 			'code'       => is_string( $row['code'] ?? null ) ? $row['code'] : '',
+			'name'       => is_string( $row['name'] ?? null ) ? $row['name'] : '',
 			'type'       => self::TYPE_FIXED === ( $row['type'] ?? '' ) ? self::TYPE_FIXED : self::TYPE_PERCENT,
 			'value'      => $float( 'value' ),
 			'min_amount' => $float( 'min_amount' ),
 			'max_uses'   => $int( 'max_uses' ),
 			'button_ids' => $ids,
+			'products'   => self::decode_products( $row['products'] ?? '' ),
 			'starts_at'  => $int( 'starts_at' ),
 			'expires_at' => $int( 'expires_at' ),
 			'active'     => 1 === $int( 'active' ),
 			'created_at' => $int( 'created_at' ),
 		);
+	}
+
+	/**
+	 * The product choice as stored: JSON, only for the ticked buttons and only where something is chosen.
+	 *
+	 * @param mixed           $raw     Button id => product keys.
+	 * @param array<int, int> $buttons The ticked buttons.
+	 */
+	private static function encode_products( $raw, array $buttons ): string {
+		$out = array();
+
+		foreach ( is_array( $raw ) ? $raw : array() as $button_id => $keys ) {
+			if ( ! in_array( (int) $button_id, $buttons, true ) || ! is_array( $keys ) ) {
+				continue;
+			}
+
+			$keys = array_values( array_unique( array_filter( array_map( static fn( $key ): string => is_scalar( $key ) ? (string) $key : '', $keys ), static fn( string $key ): bool => '' !== $key ) ) );
+
+			if ( array() !== $keys ) {
+				$out[ (int) $button_id ] = $keys;
+			}
+		}
+
+		return array() === $out ? '' : (string) wp_json_encode( $out );
+	}
+
+	/**
+	 * The stored product choice back as a map.
+	 *
+	 * @param mixed $raw The column.
+	 * @return array<int, array<int, string>>
+	 */
+	private static function decode_products( $raw ): array {
+		$data = is_string( $raw ) && '' !== $raw ? json_decode( $raw, true ) : null;
+		$out  = array();
+
+		foreach ( is_array( $data ) ? $data : array() as $button_id => $keys ) {
+			if ( is_array( $keys ) ) {
+				$out[ (int) $button_id ] = array_values( array_map( 'strval', $keys ) );
+			}
+		}
+
+		return $out;
 	}
 }

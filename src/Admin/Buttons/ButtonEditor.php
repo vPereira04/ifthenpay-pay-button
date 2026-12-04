@@ -146,8 +146,7 @@ class ButtonEditor {
 					</div>
 					<div class="iftp-btn-tabpanel" role="tabpanel" id="iftp-btn-panel-form" aria-labelledby="iftp-btn-tab-form" data-iftp-panel="form">
 						<?php
-						$this->render_fields( $config );
-						$this->render_form( $button );
+						$this->render_form( $button, $config );
 						$this->render_spots( $config );
 						?>
 					</div>
@@ -484,104 +483,29 @@ class ButtonEditor {
 	}
 
 	/**
-	 * What the checkout asks for: each field off, optional or required.
+	 * How the icons before the field titles are drawn.
 	 *
 	 * @param array<string, mixed> $config The button's config.
 	 */
-	private function render_fields( array $config ): void {
-		$preview = new Button( 0, '', '', true, $config );
-		$labels  = CheckoutService::field_labels( $preview );
-		$states  = array(
-			Button::FIELD_OFF      => __( 'Off', 'ifthenpay-pay-button' ),
-			Button::FIELD_OPTIONAL => __( 'Optional', 'ifthenpay-pay-button' ),
-			Button::FIELD_REQUIRED => __( 'Required', 'ifthenpay-pay-button' ),
+	private function render_icon_style( array $config ): void {
+		$icon_styles = array(
+			'outline' => __( 'Outline', 'ifthenpay-pay-button' ),
+			'filled'  => __( 'Filled', 'ifthenpay-pay-button' ),
+			'duotone' => __( 'Duotone', 'ifthenpay-pay-button' ),
 		);
-
-		self::open_card( 'iftp-btn-ec-fields', __( 'Payer details', 'ifthenpay-pay-button' ), __( 'Ask only what you need. With an email, the payer gets a receipt.', 'ifthenpay-pay-button' ) );
 		?>
 		<fieldset class="iftp-btn-field">
 			<legend class="iftp-btn-field__label"><?php esc_html_e( 'Icon style', 'ifthenpay-pay-button' ); ?></legend>
 			<span class="iftp-btn-seg">
-				<?php
-				$icon_styles = array(
-					'outline' => __( 'Outline', 'ifthenpay-pay-button' ),
-					'filled'  => __( 'Filled', 'ifthenpay-pay-button' ),
-					'duotone' => __( 'Duotone', 'ifthenpay-pay-button' ),
-				);
-
-				foreach ( $icon_styles as $style => $style_label ) :
-					?>
+				<?php foreach ( $icon_styles as $style => $style_label ) : ?>
 					<label class="iftp-btn-seg__option">
 						<input type="radio" name="config[field_icon_style]" value="<?php echo esc_attr( $style ); ?>" <?php checked( $config['field_icon_style'] ?? 'outline', $style ); ?> data-iftp-preview="field_icon_style" />
 						<span><?php echo esc_html( $style_label ); ?></span>
 					</label>
 				<?php endforeach; ?>
 			</span>
-			<span class="iftp-btn-field__help"><?php esc_html_e( 'How the icons before the field titles are drawn, on this checkout.', 'ifthenpay-pay-button' ); ?></span>
+			<span class="iftp-btn-field__help"><?php esc_html_e( 'How the icons before the field titles are drawn, on this checkout. Pick each field\'s icon when you edit it.', 'ifthenpay-pay-button' ); ?></span>
 		</fieldset>
-
-		<div class="iftp-btn-fields-list">
-			<?php foreach ( Button::FIELDS as $field ) : ?>
-				<div class="iftp-btn-fields-list__row">
-					<div class="iftp-btn-fields-list__name">
-						<?php $this->render_icon_pick( $field, (string) ( $config['field_icons'][ $field ] ?? '' ), $labels[ $field ] ); ?>
-						<?php if ( 'note' === $field ) : ?>
-							<label class="screen-reader-text" for="iftp-btn-note-label"><?php esc_html_e( 'Label for the free-text field', 'ifthenpay-pay-button' ); ?></label>
-							<input type="text" class="iftp-btn-field__control iftp-btn-fields-list__label" id="iftp-btn-note-label" name="config[note_label]" maxlength="60" value="<?php echo esc_attr( $config['note_label'] ); ?>" placeholder="<?php echo esc_attr( CheckoutTexts::get( 'note' ) ); ?>" data-iftp-preview="note_label" />
-						<?php else : ?>
-							<?php echo esc_html( $labels[ $field ] ); ?>
-						<?php endif; ?>
-					</div>
-					<div class="iftp-btn-fields-list__value">
-						<fieldset class="iftp-btn-pills">
-							<legend class="screen-reader-text"><?php echo esc_html( $labels[ $field ] ); ?></legend>
-							<?php foreach ( $states as $state => $state_label ) : ?>
-								<label class="iftp-btn-pills__option">
-									<input type="radio" name="config[fields][<?php echo esc_attr( $field ); ?>]" value="<?php echo esc_attr( $state ); ?>" <?php checked( $config['fields'][ $field ] ?? Button::FIELD_OFF, $state ); ?> data-iftp-preview="field" data-iftp-field="<?php echo esc_attr( $field ); ?>" />
-									<span><?php echo esc_html( $state_label ); ?></span>
-								</label>
-							<?php endforeach; ?>
-						</fieldset>
-					</div>
-				</div>
-			<?php endforeach; ?>
-		</div>
-		<?php
-		self::close_card();
-	}
-
-	/**
-	 * The little picker for the icon before a built-in field's title: the current icon, and a grid of the others.
-	 *
-	 * @param string $field   The field.
-	 * @param string $current The icon picked, or ''.
-	 * @param string $label   The field's title, for the screen reader.
-	 */
-	private function render_icon_pick( string $field, string $current, string $label ): void {
-		$paths = FieldIcons::paths();
-		$svg   = static fn( string $inner ): string => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $inner . '</svg>';
-		?>
-		<details class="iftp-btn-iconpick" data-iftp-iconpick>
-			<summary class="iftp-btn-iconpick__summary" title="<?php esc_attr_e( 'Icon before the title', 'ifthenpay-pay-button' ); ?>">
-				<span class="iftp-btn-iconpick__current" data-iftp-iconpick-current>
-					<?php echo isset( $paths[ $current ] ) ? $svg( $paths[ $current ] ) : '<span class="iftp-btn-fb__icon-none" aria-hidden="true"></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup. ?>
-				</span>
-				<span class="screen-reader-text">
-					<?php
-					/* translators: %s: a field's title, e.g. Email */
-					echo esc_html( sprintf( __( 'Icon before %s', 'ifthenpay-pay-button' ), $label ) );
-					?>
-				</span>
-			</summary>
-			<div class="iftp-btn-iconpick__grid" role="radiogroup">
-				<?php foreach ( array_merge( array( '' ), array_keys( $paths ) ) as $name ) : ?>
-					<label class="iftp-btn-fb__icon" title="<?php echo esc_attr( '' !== $name ? $name : __( 'No icon', 'ifthenpay-pay-button' ) ); ?>">
-						<input type="radio" name="config[field_icons][<?php echo esc_attr( $field ); ?>]" value="<?php echo esc_attr( $name ); ?>" <?php checked( $current, $name ); ?> data-iftp-preview="field_icon" data-iftp-icon-field="<?php echo esc_attr( $field ); ?>" />
-						<span class="iftp-btn-fb__icon-glyph"><?php echo '' !== $name ? $svg( $paths[ $name ] ) : '<span class="iftp-btn-fb__icon-none" aria-hidden="true"></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup. ?></span>
-					</label>
-				<?php endforeach; ?>
-			</div>
-		</details>
 		<?php
 	}
 
@@ -589,13 +513,14 @@ class ButtonEditor {
 	 * The checkout form: the merchant's own fields, text blocks and page breaks, around the amount and the
 	 * payer details. buttons.js draws and edits the list; it's submitted as JSON in one hidden field.
 	 *
-	 * @param Button $button The button.
+	 * @param Button               $button The button.
+	 * @param array<string, mixed> $config The button's config.
 	 */
-	private function render_form( Button $button ): void {
+	private function render_form( Button $button, array $config ): void {
 		$types = FormFields::type_labels();
 		$adds  = array_diff_key( $types, array( FormFields::TYPE_PAGE => true ) );
 
-		self::open_card( 'iftp-btn-ec-form', __( 'Checkout form', 'ifthenpay-pay-button' ), __( 'Ask your own questions and split a long checkout into pages. Amount and Your details move like any other item.', 'ifthenpay-pay-button' ) );
+		self::open_card( 'iftp-btn-ec-form', __( 'Checkout form', 'ifthenpay-pay-button' ), __( 'Ask your own questions and split a long checkout into pages. Name, email and phone are fields like any other: edit, move or remove them.', 'ifthenpay-pay-button' ) );
 		?>
 		<div class="iftp-btn-fb" data-iftp-fb data-types="<?php echo esc_attr( (string) wp_json_encode( $types ) ); ?>">
 			<input type="hidden" name="config[form]" value="<?php echo esc_attr( (string) wp_json_encode( $button->config['form'] ) ); ?>" data-iftp-fb-input />
@@ -605,6 +530,7 @@ class ButtonEditor {
 				<input type="text" class="iftp-btn-field__control" id="iftp-btn-first-step" name="config[first_step]" maxlength="60" value="<?php echo esc_attr( $button->config['first_step'] ); ?>" placeholder="<?php echo esc_attr( CheckoutTexts::get( 'first_step' ) ); ?>" data-iftp-preview="first_step" />
 			</div>
 
+			<?php $this->render_icon_style( $config ); ?>
 			<ol class="iftp-btn-fb__list" data-iftp-fb-list></ol>
 
 			<div class="iftp-btn-fb__add">

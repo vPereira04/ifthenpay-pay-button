@@ -434,7 +434,7 @@ class ButtonRenderer {
 		$signature = sanitize_text_field( wp_unslash( $_GET[ ReturnHandler::RESULT_SIG ] ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
-		if ( ! hash_equals( ReturnHandler::result_signature( $ref ), $signature ) ) {
+		if ( ! ReturnHandler::result_signature_valid( $ref, $signature ) ) {
 			return null;
 		}
 
@@ -749,12 +749,6 @@ class ButtonRenderer {
 			return;
 		}
 
-		if ( FormFields::ANCHOR_DETAILS === $item['type'] ) {
-			$this->print_details( $button, $id, $context['fields'] );
-
-			return;
-		}
-
 		if ( FormFields::TYPE_CONTENT === $item['type'] ) {
 			?>
 			<div class="iftp-btn-form__content"<?php echo $when; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in when_attributes(). ?>>
@@ -972,37 +966,6 @@ class ButtonRenderer {
 	}
 
 	/**
-	 * The built-in payer fields the Payer details card switches on.
-	 *
-	 * @param Button               $button The button.
-	 * @param string               $id     The form's id prefix.
-	 * @param array<string, mixed> $fields Prefilled values.
-	 */
-	private function print_details( Button $button, string $id, array $fields ): void {
-		$labels = CheckoutService::field_labels( $button );
-
-		foreach ( $button->visible_fields() as $field => $required ) :
-			$field_id = $id . '-' . $field;
-			$value    = is_string( $fields[ $field ] ?? null ) ? $fields[ $field ] : '';
-			?>
-			<div class="iftp-btn-form__field">
-				<label class="iftp-btn-form__label" for="<?php echo esc_attr( $field_id ); ?>">
-					<?php echo FieldIcons::svg( $button->config['field_icons'][ $field ] ?? '' ) . esc_html( $labels[ $field ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in svg() and here. ?>
-					<?php if ( ! $required ) : ?>
-						<span class="iftp-btn-form__optional"><?php echo esc_html( CheckoutTexts::get( 'optional' ) ); ?></span>
-					<?php endif; ?>
-				</label>
-				<?php if ( 'note' === $field ) : ?>
-					<textarea class="iftp-btn-form__input" id="<?php echo esc_attr( $field_id ); ?>" name="note" rows="2" maxlength="500"<?php echo $required ? ' required' : ''; ?>><?php echo esc_textarea( $value ); ?></textarea>
-				<?php else : ?>
-					<input class="iftp-btn-form__input" id="<?php echo esc_attr( $field_id ); ?>" name="<?php echo esc_attr( $field ); ?>" value="<?php echo esc_attr( $value ); ?>"<?php echo $required ? ' required' : ''; ?> <?php echo self::input_attributes( $field ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed literal attributes. ?> />
-				<?php endif; ?>
-			</div>
-			<?php
-		endforeach;
-	}
-
-	/**
 	 * One of the merchant's own fields.
 	 *
 	 * @param array<string, mixed>      $item   The field.
@@ -1022,7 +985,9 @@ class ButtonRenderer {
 
 		$name     = FormFields::input_name( $item['id'] );
 		$field_id = $id . '-' . $name;
-		$value    = is_string( $fields[ $name ] ?? null ) ? $fields[ $name ] : '';
+		// A pay link written for the payer's own fields can say name=, email=… as well as f_name=.
+		$alias    = null !== FormFields::payer_key( $item ) ? $fields[ $item['id'] ] ?? null : null;
+		$value    = is_string( $fields[ $name ] ?? null ) ? $fields[ $name ] : ( is_string( $alias ) ? $alias : '' );
 		$required = $item['required'] ? ' required' : '';
 		$help_id  = '' !== $item['help'] ? $field_id . '-help' : '';
 		$describe = '' !== $help_id ? ' aria-describedby="' . esc_attr( $help_id ) . '"' : '';
@@ -1101,7 +1066,7 @@ class ButtonRenderer {
 		$placeholder = '' !== $item['placeholder'] ? ' placeholder="' . esc_attr( $item['placeholder'] ) . '"' : '';
 		$rules       = $item['rules'];
 		$types       = array(
-			'text'   => 'type="text"' . self::length_attributes( $rules, 191 ),
+			'text'   => 'type="text"' . ( 'name' === $item['id'] ? ' autocomplete="name"' : '' ) . self::length_attributes( $rules, 191 ),
 			'email'  => 'type="email" inputmode="email" autocomplete="email" maxlength="191"',
 			'tel'    => 'type="tel" inputmode="tel" autocomplete="tel"' . self::length_attributes( $rules, 30 ),
 			'number' => 'type="text" inputmode="' . ( $rules['whole'] ? 'numeric' : 'decimal' ) . '" maxlength="30" pattern="-?[0-9]+([.,][0-9]+)?"' . self::number_attributes( $item ),
@@ -1350,22 +1315,6 @@ class ButtonRenderer {
 		}
 
 		return $logos;
-	}
-
-	/**
-	 * The input type and autocomplete hints for a field.
-	 *
-	 * @param string $field One of Button::FIELDS but note.
-	 */
-	private static function input_attributes( string $field ): string {
-		$attributes = array(
-			'name'  => 'type="text" autocomplete="name" maxlength="191"',
-			'email' => 'type="email" autocomplete="email" inputmode="email" maxlength="191"',
-			'phone' => 'type="tel" autocomplete="tel" inputmode="tel" maxlength="30"',
-			'nif'   => 'type="text" autocomplete="off" inputmode="numeric" maxlength="20"',
-		);
-
-		return $attributes[ $field ] ?? 'type="text"';
 	}
 
 	/**

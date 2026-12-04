@@ -312,6 +312,20 @@ class Plugin {
 	}
 
 	/**
+	 * Loads the button screens' script, which every screen with a checkout preview or button form needs.
+	 *
+	 * @param string[] $extra_deps Handles this screen adds to the ones every screen needs.
+	 */
+	public static function enqueue_buttons_script( array $extra_deps = array() ): void {
+		self::enqueue_split_script(
+			'iftp-btn-buttons',
+			'assets/js/buttons',
+			self::BUTTONS_SCRIPT_PARTS,
+			array_merge( array( self::UI_SCRIPT_HANDLE, self::METHOD_LOGOS_HANDLE, self::VIDEO_LOOP_HANDLE, self::OPEN_FX_HANDLE ), $extra_deps )
+		);
+	}
+
+	/**
 	 * Registers what the screens share: the dark-background logo swap and the video loop (the checkout uses them
 	 * too), the stylesheets, the dropdowns and the charts.
 	 */

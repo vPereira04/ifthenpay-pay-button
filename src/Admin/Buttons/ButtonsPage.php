@@ -191,7 +191,7 @@ class ButtonsPage {
 		wp_enqueue_media();
 		// MIT-licensed QR encoder, bundled: the code is drawn in the browser, nothing is sent anywhere.
 		wp_enqueue_script( 'iftp-btn-qrcode', IFTP_BTN_URL . 'assets/js/vendor/qrcode.js', array(), '1.4.4', true );
-		Plugin::enqueue_split_script( 'iftp-btn-buttons', 'assets/js/buttons', Plugin::BUTTONS_SCRIPT_PARTS, array( Plugin::UI_SCRIPT_HANDLE, Plugin::METHOD_LOGOS_HANDLE, Plugin::VIDEO_LOOP_HANDLE, Plugin::OPEN_FX_HANDLE, 'iftp-btn-qrcode' ) );
+		Plugin::enqueue_buttons_script( array( 'iftp-btn-qrcode' ) );
 
 		$studio = $this->requested_studio();
 
@@ -345,8 +345,10 @@ class ButtonsPage {
 						'firstStep'       => CheckoutTexts::get( 'first_step' ),
 						'amount'          => __( 'Amount', 'ifthenpay-pay-button' ),
 						'amountHint'      => __( 'Shown when the payer types the amount', 'ifthenpay-pay-button' ),
-						'details'         => __( 'Your details', 'ifthenpay-pay-button' ),
-						'detailsHint'     => __( 'Name, email and the rest, set in Payer details', 'ifthenpay-pay-button' ),
+						'edit'            => __( 'Edit', 'ifthenpay-pay-button' ),
+						'duplicate'       => __( 'Duplicate', 'ifthenpay-pay-button' ),
+						'markRequired'    => __( 'Make required', 'ifthenpay-pay-button' ),
+						'markOptional'    => __( 'Make optional', 'ifthenpay-pay-button' ),
 						'up'              => __( 'Move up', 'ifthenpay-pay-button' ),
 						'down'            => __( 'Move down', 'ifthenpay-pay-button' ),
 						'remove'          => __( 'Remove', 'ifthenpay-pay-button' ),
@@ -372,7 +374,7 @@ class ButtonsPage {
 						'whenType'        => __( 'Type the number to compare with, or this stays shown for everyone.', 'ifthenpay-pay-button' ),
 						'showPage'        => __( 'Show this page', 'ifthenpay-pay-button' ),
 						'pageRules'       => __( 'Show this page only for some answers', 'ifthenpay-pay-button' ),
-						'whenPageAnchors' => __( 'This page holds the amount or the payer details, so it always shows.', 'ifthenpay-pay-button' ),
+						'whenPageAnchors' => __( 'This page holds the amount, so it always shows.', 'ifthenpay-pay-button' ),
 						'whenPageSpots'   => __( 'Spots are split by a field on this page, so the page always shows.', 'ifthenpay-pay-button' ),
 						'rules'           => __( 'Limits', 'ifthenpay-pay-button' ),
 						'noLimit'         => __( 'No limit', 'ifthenpay-pay-button' ),
@@ -532,14 +534,23 @@ class ButtonsPage {
 	}
 
 	/**
-	 * The sidebar-icon button that folds and unfolds WordPress's own left menu. It stays hidden until ui.js finds the menu's
-	 * collapse button to drive, so it never shows where it can't work.
+	 * Whether the user has folded WordPress's left menu, as WordPress itself remembers it. The header draws from this so it
+	 * is right on the first paint, before ui.js has looked at the real menu.
+	 */
+	private static function menu_folded(): bool {
+		return 'f' === get_user_setting( 'mfold', 'o' );
+	}
+
+	/**
+	 * The sidebar-icon button that folds and unfolds WordPress's own left menu. It is drawn from the first paint so the header
+	 * doesn't shift; ui.js hides it again if the menu's collapse button isn't there to drive.
 	 */
 	public static function menu_toggle(): string {
 		$hide = __( 'Hide the WordPress menu', 'ifthenpay-pay-button' );
 		$show = __( 'Show the WordPress menu', 'ifthenpay-pay-button' );
+		$now  = self::menu_folded() ? $show : $hide;
 
-		return '<button type="button" class="iftp-btn-menutoggle" data-iftp-menu-toggle data-hide="' . esc_attr( $hide ) . '" data-show="' . esc_attr( $show ) . '" aria-controls="adminmenuwrap" aria-expanded="true" aria-label="' . esc_attr( $hide ) . '" title="' . esc_attr( $hide ) . '" hidden>'
+		return '<button type="button" class="iftp-btn-menutoggle" data-iftp-menu-toggle data-hide="' . esc_attr( $hide ) . '" data-show="' . esc_attr( $show ) . '" aria-controls="adminmenuwrap" aria-expanded="' . ( self::menu_folded() ? 'false' : 'true' ) . '" aria-label="' . esc_attr( $now ) . '" title="' . esc_attr( $now ) . '">'
 			. '<svg class="iftp-btn-menutoggle__open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16" /><rect x="3" y="4" width="6" height="16" rx="2" fill="currentColor" stroke="none"/></svg>'
 			. '<svg class="iftp-btn-menutoggle__closed" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>'
 			. '</button>';
@@ -566,7 +577,7 @@ class ButtonsPage {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only marks which link is current.
 		$current = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 
-		$html = '<button type="button" class="iftp-btn-navtoggle" data-iftp-nav-toggle popovertarget="iftp-btn-nav" aria-haspopup="true" aria-expanded="false" aria-label="' . esc_attr( $label ) . '" title="' . esc_attr( $label ) . '" hidden>'
+		$html = '<button type="button" class="iftp-btn-navtoggle" data-iftp-nav-toggle popovertarget="iftp-btn-nav" aria-haspopup="true" aria-expanded="false" aria-label="' . esc_attr( $label ) . '" title="' . esc_attr( $label ) . '"' . ( self::menu_folded() ? '' : ' hidden' ) . '>'
 			. '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 			. '</button>'
 			. '<nav id="iftp-btn-nav" class="iftp-btn-navmenu" popover aria-label="' . esc_attr( $label ) . '">';

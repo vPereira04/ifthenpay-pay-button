@@ -108,7 +108,7 @@ class CheckoutSettingsPage {
 		wp_add_inline_style( 'iftp-btn-buttons', ButtonsPage::theme_button_css() . LookControls::swatch_css() );
 		// The pay page's background image and video come from the Media Library.
 		wp_enqueue_media();
-		Plugin::enqueue_split_script( 'iftp-btn-buttons', 'assets/js/buttons', Plugin::BUTTONS_SCRIPT_PARTS, array( Plugin::UI_SCRIPT_HANDLE, Plugin::METHOD_LOGOS_HANDLE, Plugin::VIDEO_LOOP_HANDLE, Plugin::OPEN_FX_HANDLE ) );
+		Plugin::enqueue_buttons_script();
 		wp_localize_script(
 			'iftp-btn-buttons',
 			'iftpBtnButtons',

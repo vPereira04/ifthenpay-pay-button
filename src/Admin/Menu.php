@@ -175,17 +175,17 @@ class Menu {
 	 *
 	 * @param string $text What WordPress would print.
 	 */
-	public function footer_text( $text ) {
-		return $this->is_our_screen() ? '' : $text;
+	public function footer_text( $text ): string {
+		return $this->is_our_screen() ? '' : (string) $text;
 	}
 
 	/**
-	 * Only the Buttons and Payments screens are long enough to want the back-to-top button.
+	 * Only the Buttons, Payments and Discount codes screens are long enough to want the back-to-top button.
 	 */
 	private function wants_back_to_top(): bool {
 		$screen = get_current_screen();
 
-		return null !== $screen && 1 === preg_match( '/page_(' . preg_quote( ButtonsPage::PAGE_SLUG, '/' ) . '|' . preg_quote( EntriesPage::PAGE_SLUG, '/' ) . ')$/', $screen->id );
+		return null !== $screen && 1 === preg_match( '/page_(' . preg_quote( ButtonsPage::PAGE_SLUG, '/' ) . '|' . preg_quote( EntriesPage::PAGE_SLUG, '/' ) . '|' . preg_quote( CouponsPage::PAGE_SLUG, '/' ) . ')$/', $screen->id );
 	}
 
 	/**

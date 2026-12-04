@@ -36,12 +36,13 @@ All settings are made in Pay Button in your WordPress admin and in your ifthenpa
 5. Full design control: match your theme's buttons or design your own (filled, outline, soft, gradient, glass, 3D, neon, brutal or ghost, with your own border, a hover effect such as lift, grow, glow or fill, and an attention effect such as pulse, heartbeat, wiggle or a spark orbiting the edge), plus a site-wide (or per-button) look for the checkout, the pay page and the popups, with a live preview: a glow, gradient, image or looping video background with Crystals, Waves, Bokeh or Grain, a see-through frosted-glass card, and a dark mode that follows the payer's device; the checkout can open over the pay page's background instead of a dimmed page
 6. Every payer-facing word can be rewritten in the Texts tab, in any language
 7. After payment: a popup message, a WordPress page or a custom URL, with merge tags such as {name}, {amount} and {payment_id}
-8. A bridge for any other plugin: a redirect link builder, an AI builder for buttons and the Default Design (with your own Gemini, Claude or ChatGPT key), signed links for developers, and a signed outgoing webhook (Zapier, Make, n8n); plus a direct request to your invoicing app (InvoiceXpress, Moloni, Vendus, TOConline…) the moment a payment is paid, written in that app's own format with merge tags
+8. A bridge for any other plugin: a redirect link builder, an AI builder for buttons, the Default Design and discount codes (with your own Gemini, Claude or ChatGPT key), signed links for developers, and a signed outgoing webhook (Zapier, Make, n8n); plus a direct request to your invoicing app (InvoiceXpress, Moloni, Vendus, TOConline…) the moment a payment is paid, written in that app's own format with merge tags
 9. Support for multiple payment methods (Multibanco, MB WAY, Payshop, Credit Card, Google Pay, Apple Pay, Pix and more — whatever is enabled on your Gateway Key), synced live from your ifthenpay account, with in-admin "Request Activation" for methods not yet enabled
 10. Secure redirect to ifthenpay's hosted payment page, in Portuguese, English, Spanish or French to match your site's language
 11. Revenue, the share of payers who opened the checkout but didn't pay, and how full the spots are, right on the Buttons screen; a Payments screen with charts, totals by status, search, filters, columns, CSV export, manual status changes and payment emails, plus a Dashboard widget and an optional weekly summary email
 12. Receipts for the payer and a notice for you, sent once ifthenpay confirms a payment
 13. Security first: no card data stored, anti-phishing key on every callback, signed return and result links
+14. Discount codes: a percentage or an amount off, with a smallest total, a limit on uses, start and end days, and the buttons or products they work on; payers type them at checkout, and you can build or change them by chatting with your own AI, which sees your buttons' prices and proposes codes you review before saving
 
 == Requirements ==
 
@@ -61,7 +62,7 @@ All settings are made in Pay Button in your WordPress admin and in your ifthenpa
 6. **Step 4 — Your own AI (optional):** In AI assistant, in Configuration › AI, click Connect an AI [1]. Pick Gemini, Claude or ChatGPT [2], paste your own API key, which is encrypted before it's saved and never shown again [3], then click Connect and choose the model [4] (screenshot 4). Connect another AI to add more keys; if the chosen model fails, the AI can try other models on your other keys, and Disconnect deletes a key from your site.
 7. **Step 5 — Create a button:** Open Pay Button › Buttons [1] and click New button, or Build with AI to describe it in a sentence [2]. The tiles show all-time Collected, Conversion, Abandoned checkouts and Average payment, with the last 30 days' trend [3]. Search, filter by type or status, sort, and switch between cards and a list [4]. Each card shows the button, what it collected and its spots, and its switch turns it on or off [5]. Its tools edit it, copy the shortcode or the pay link, open the pay page, duplicate or delete it [6] (screenshot 5).
 8. **Step 6 — Title, pay link and amount:** On the Basics tab, set the Title and Description the payer sees at the top of the checkout [1]. The Pay link is the address of the button's own pay page [2]. Switch on Take payments [3]. Choose the Amount: Fixed, Payer chooses (donations, tips, with suggested amounts) or From the link (another plugin sends the total) [4] (screenshot 6).
-9. **Step 7 — Payer details and checkout form:** Set Name, Email, Phone, Tax number (NIF) and a Note to Off, Optional or Required; with an email, the payer gets a receipt [1]. The Checkout form holds your own questions in the order the payer sees them: move them up or down, delete them, or Add more below [2]. A page break splits a long form into steps, each with its own title [3] (screenshot 7).
+9. **Step 7 — Checkout form:** The Checkout form holds name, email, phone and your own questions as fields like any other, in the order the payer sees them: edit, move or delete them, or Add more below [1]. A page break splits a long form into steps, each with its own title (screenshot 7).
 10. **Step 8 — Edit a question:** Click a question to edit its label, type, options, help text, whether it's required, and full or half width [1]. "Show this" asks it only when an earlier answer is (or isn't) one of the options you tick, e.g. a T-shirt size only for Supporter tickets [2] (screenshot 8).
 11. **Step 9 — Spots (optional):** Choose No limit, Limited spots, or Spots per option, where each option of one choice field gets its own spots and price [1]. Split by picks the Dropdown, Single choice or Multiple choice field whose options have spots [2]; each option gets its own spots and price [3]. Total spots is an optional cap across every option [4] (screenshot 9). "Payer picks how many" lets the payer choose a quantity, and "Say when few are left" shows "Only X left". An unpaid payment keeps its spot until its ifthenpay link expires.
 12. **Step 10 — Place it:** Copy the shortcode and paste it on any page or post [1], or share the pay link, the button's own pay page, for emails, social posts or a QR code [2]. In the block editor, add the "ifthenpay Pay Button" block and pick the button [3] (screenshot 10). The shortcode also takes `label` and `align` (left, center or right).
@@ -79,7 +80,7 @@ Optional extras:
 * **Default design:** Open Pay Button › Default Design [1]. Start from a look (each one sets the pay page background too), then tweak the colours, shape, fonts, pay page background and Custom CSS [2]. Or click Edit with AI and describe the look in a chat: the AI's version opens here as a draft to check and save [3]. The preview follows every change: checkout, pay page and each popup [4]. Click Save Settings [5] (screenshot 15). The Button tab sets the default button design that every button set to Default design wears.
 * **Messages after paying:** In Default Design, open the Messages tab (a button can set its own in its Configuration tab) [1], choose what happens when paid: a popup message, a WordPress page or a custom URL [2]. Write the title and message for each outcome (Paid, Pending, Failed, Cancelled), with tags like {name} or {payment_id} [3].
 * **Texts:** In the Texts tab [1], open a group and rewrite any text the payer reads: buttons, labels, spots, the popup and the error messages, in any language. Blank keeps the original; keep the words in {braces} [1] (screenshot 16).
-* **Links & emails:** In Configuration › Pay links, the Link base is the start of every pay link, e.g. /pay/your-button/; under Advanced there, Make a new secret now cancels the signed links you already shared. In Configuration › Emails, switch on the Receipt to the payer and Tell me about every payment [1], open Receipt look to dress the PDF receipt: its logo, your site's or an image of yours, the business name and details, a title, a message, an optional colour and the barcode [2], and open Payment request email to write the email your customers get from Send payment email, with tags and a live preview [3] (screenshots 17 and 18). Send the weekly summary emails the week's payments every Monday. Click Save Settings to keep them.
+* **Links & emails:** In Configuration › Pay links, the Link base is the start of every pay link, e.g. /pay/your-button/; under Advanced there, Make a new secret now cancels the signed links you already shared. In Configuration › Emails, switch on the Proof of payment to the payer and Tell me about every payment [1], open Proof of payment look to dress the PDF proof of payment: its logo, your site's or an image of yours, the business name and details, a title, a message, an optional colour and the barcode [2], and open Payment request email to write the email your customers get from Send payment email, with tags and a live preview [3] (screenshots 17 and 18). Send the weekly summary emails the week's payments every Monday. Click Save Settings to keep them.
 
 Following your payments: Pay Button › Payments [1] shows Performance over 7 days, 30 days or 12 months and Revenue by method [2], totals by status [3], search, filters, columns and CSV export [4], and New payment to create a payment link for a customer or record one you took another way [5] (screenshot 19). View opens a payment: its amount and status [1], the transaction and the submitted data [2], and actions to change the status, copy the payment link or send the payment email [3] (screenshot 20).
 
@@ -131,6 +132,10 @@ Yes. `iftp_btn_payment_url( $button_id, array( 'amount' => 49.90, 'reference' =>
 
 Yes. Configuration › Texts rewrites every label, button and message of the checkout, in any language. The popups after payment are in Default Design › Messages.
 
+= Can I offer discount codes? =
+
+Yes. In Pay Button › Discount codes, add a code with a percentage or an amount off, and optionally a smallest total, a limit on uses, start and end days, and the buttons (or products) it works on. Payers see "Have a discount code?" under the last step of the checkout once a code can be used on that button. A payment that fails or expires gives its use back, and payments made from a preview are tests and never use a code up. If you have connected your own AI, Build with AI on that screen makes or changes codes from a description, and you review them before they are saved.
+
 = Is there a sandbox? =
 
 ifthenpay may provide test entities; if unavailable, use a low-value live test.
@@ -181,10 +186,11 @@ This plugin integrates with the ifthenpay payment platform to process payments m
 
 **AI assistant: Google Gemini, Anthropic Claude or OpenAI (optional)**
 
-* What it is and what it is used for: If you connect your own API key in Pay Button › Configuration › AI, you can describe a button in a chat (Buttons › Build with AI, or Edit with AI in a button's editor) and the AI you picked builds or changes it. Nothing is sent until an administrator connects a key.
+* What it is and what it is used for: If you connect your own API key in Pay Button › Configuration › AI, you can describe a button in a chat (Buttons › Build with AI, or Edit with AI in a button's editor), or describe discount codes in a chat (Discount codes › Build with AI, or Edit with AI on a code), and the AI you picked builds or changes it. Nothing is sent until an administrator connects a key.
 * What data is sent and when:
     * When you connect: the API key, to check it and list the models it can use. The key is sent only in a request header to its own provider, and is stored on your site encrypted with your wp-config.php secret keys.
     * Each time you send a chat message: your message, the earlier messages of that chat, the button as it is (its title, texts, form questions and options, prices, spots and design), your site's name and language, and the colours of your site's checkout look. No payments, payer details or other site data are ever sent.
+    * Each time you send a message about discount codes: your message, the earlier messages of that chat, today's date, your existing discount codes (code, name, kind and value, smallest total, use limit, dates and the buttons or products it is limited to) and your buttons (title, price, and the name and price of each product). No payments or payer details are sent.
     * Each message is billed to your own account with that provider, under its own terms.
 * Google Gemini: [Gemini API Terms](https://ai.google.dev/gemini-api/terms), [Google Privacy Policy](https://policies.google.com/privacy)
 * Anthropic Claude: [Commercial Terms](https://www.anthropic.com/legal/commercial-terms), [Privacy Policy](https://www.anthropic.com/legal/privacy)
@@ -209,7 +215,7 @@ All network requests are performed server-side over HTTPS, except the logo image
 4. (Admin Only) Step 4: optional — connect your own AI to build buttons from a chat
 5. (Admin Only) Step 5: the Buttons screen — create a button, or build one with AI
 6. (Admin Only) Step 6: the button's checkout — title, pay link and amount
-7. (Admin Only) Step 7: ask for the payer's details and build the checkout form
+7. (Admin Only) Step 7: build the checkout form, the questions your payer answers
 8. (Admin Only) Step 8: add questions, and show them only for some answers
 9. (Admin Only) Step 9: optional — limit the spots, in total or per option
 10. (Admin Only) Step 10: place the button on a page or share its pay link
@@ -219,8 +225,8 @@ All network requests are performed server-side over HTTPS, except the logo image
 14. (Admin Only) Optional: build or edit a button with AI
 15. (Admin Only) Default Design › Checkout & pay page: the look of every checkout, pay page and popup
 16. (Admin Only) Configuration › Texts: every word the payer reads, in your own words or language
-17. (Admin Only) Configuration › Emails: the payer's receipt, its look and the payment request email
-18. (Admin Only) Configuration › Emails › Receipt look: the logo, business details, message, colours and barcode of the PDF receipt
+17. (Admin Only) Configuration › Emails: the payer's proof of payment, its look and the payment request email
+18. (Admin Only) Configuration › Emails › Proof of payment look: the logo, business details, message, colours and barcode of the PDF proof of payment
 19. (Admin Only) Payments: every payment, its status and the totals
 20. (Admin Only) A payment's details
 21. (Customers Experience) Pay buttons on a page, each with its own design
@@ -237,7 +243,7 @@ All network requests are performed server-side over HTTPS, except the logo image
 32. (Design Example) A pixel look with a dark panel: a Minecraft server pass
 33. (Design Example) Gold on black with a soft progress: a cause to support
 34. (Design Example) Bright gradient with dots and a hero to pick: a fan club pass
-35. (Design Example) A city photo behind a single card: a conference
+35. (Design Example) A city video behind a single card: a conference
 36. (Design Example) A video behind the checkout
 37. (Design Example) A running track behind a sign-up form with a t-shirt size: a running team
 
@@ -247,7 +253,7 @@ All network requests are performed server-side over HTTPS, except the logo image
 Releases that fix a security issue say so in their entry, prefixed with **Security:**.
 
 = 1.0.0 =
-* Initial public release: ifthenpay pay buttons (shortcode, block and a pay page per button) with fixed, payer-chosen or link-set amounts, a checkout form builder with multi-step pages and conditional questions, limited spots in total or per option, button and checkout design with a live preview, editable payer texts and messages, a redirect link builder, signed links and a signed outgoing webhook for other plugins, a direct request to your invoicing app when paid, revenue, abandonment and spots stats on the Buttons screen, webhook-confirmed payment status, receipts, the Payments screen with CSV export, a Dashboard widget, a weekly summary email, and automatic expiry of unpaid payments.
+* Initial public release: discount codes you can also build by chatting with your own AI, ifthenpay pay buttons (shortcode, block and a pay page per button) with fixed, payer-chosen or link-set amounts, a checkout form builder with multi-step pages and conditional questions, limited spots in total or per option, button and checkout design with a live preview, editable payer texts and messages, a redirect link builder, signed links and a signed outgoing webhook for other plugins, a direct request to your invoicing app when paid, revenue, abandonment and spots stats on the Buttons screen, webhook-confirmed payment status, receipts, the Payments screen with CSV export, a Dashboard widget, a weekly summary email, and automatic expiry of unpaid payments.
 
 == Upgrade Notice ==
 

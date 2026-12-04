@@ -718,7 +718,14 @@
 
 		function autosize() {
 			input.style.height = 'auto';
-			input.style.height = Math.min( input.scrollHeight, 180 ) + 'px';
+			input.style.height = Math.min( input.scrollHeight, parseFloat( window.getComputedStyle( input ).maxHeight ) || 180 ) + 'px';
+			fades();
+		}
+
+		// Fades the edge that has more text behind it, so a long message never looks cut off.
+		function fades() {
+			input.style.setProperty( '--iftp-fade-top', input.scrollTop > 1 ? '18px' : '0px' );
+			input.style.setProperty( '--iftp-fade-bottom', input.scrollHeight - input.clientHeight - input.scrollTop > 1 ? '18px' : '0px' );
 		}
 
 		form.addEventListener( 'submit', function ( event ) {
@@ -727,6 +734,8 @@
 		} );
 
 		input.addEventListener( 'input', autosize );
+		window.addEventListener( 'resize', autosize );
+		input.addEventListener( 'scroll', fades );
 
 		input.addEventListener( 'keydown', function ( event ) {
 			if ( 'Enter' === event.key && ! event.shiftKey && ! event.isComposing ) {

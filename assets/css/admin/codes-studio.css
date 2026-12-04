@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Discount codes studio: the Buttons studio's chat (ai.css) with the proposed codes where its preview is.
+   ========================================================================== */
+
+body.iftp-btn-screen .iftp-btn-cs__stage {
+	overflow: hidden;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__head {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 10px;
+	padding: 16px 22px;
+	border-bottom: 1px solid var(--iftp-line);
+}
+
+body.iftp-btn-screen .iftp-btn-cs__title {
+	margin: 0;
+	padding: 0;
+	color: var(--iftp-ink);
+	font-size: 15px;
+	font-weight: 750;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__count {
+	padding: 1px 9px;
+	border-radius: var(--iftp-r-pill);
+	background: var(--iftp-brand-tint);
+	color: var(--iftp-brand);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__count[hidden] {
+	display: none;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+	padding: 20px 22px;
+	overflow-y: auto;
+	scrollbar-width: thin;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__empty {
+	display: grid;
+	flex: 1;
+	place-content: center;
+	justify-items: center;
+	gap: 6px;
+	max-width: 360px;
+	margin: 0 auto;
+	padding: 24px 0;
+	text-align: center;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__empty[hidden] {
+	display: none;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__empty-mark {
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	margin-bottom: 6px;
+	border: 1.5px solid transparent;
+	border-radius: 18px;
+	background:
+		linear-gradient(var(--iftp-raised-solid, #fff), var(--iftp-raised-solid, #fff)) padding-box,
+		var(--iftp-ai-grad, linear-gradient(135deg, #7c5cff, #00a7e2)) border-box;
+	color: var(--iftp-ai-to, #7c5cff);
+}
+
+body.iftp-btn-screen .iftp-btn-cs__empty-mark svg {
+	width: 26px;
+	height: 26px;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__empty-title {
+	margin: 0;
+	color: var(--iftp-ink);
+	font-size: 15px;
+	font-weight: 700;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__empty-text {
+	margin: 0;
+	color: var(--iftp-muted);
+	font-size: 13.5px;
+	line-height: 1.5;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__apply {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+	padding: 14px 22px;
+	border-top: 1px solid var(--iftp-line);
+	background: var(--iftp-surface);
+}
+
+body.iftp-btn-screen .iftp-btn-cs__apply[hidden] {
+	display: none;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__note {
+	flex: 1 1 240px;
+	margin: 0;
+	color: var(--iftp-muted);
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__apply-actions {
+	display: flex;
+	gap: 8px;
+}
+
+/* The proposed codes: as many as fit, each a ticket like the cards on the codes page. */
+body.iftp-btn-screen .iftp-btn-cs__items {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A proposed code looks like the cards on the page: the discount on a blue stub, the rest beside it. */
+body.iftp-btn-screen .iftp-btn-cs__item {
+	display: grid;
+	grid-template-columns: 92px minmax(0, 1fr);
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--iftp-line-strong);
+	border-radius: var(--iftp-r-md);
+	background: var(--iftp-inset);
+}
+
+body.iftp-btn-screen .iftp-btn-cs__stub {
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	gap: 1px;
+	padding: 14px 8px;
+	border-right: 2px dashed rgb(255 255 255 / 55%);
+	background: linear-gradient(160deg, var(--iftp-brand), var(--iftp-brand-deep));
+	color: #fff;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__stub strong {
+	font-size: 20px;
+	line-height: 1.1;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__stub em {
+	font-size: 10px;
+	font-style: normal;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	opacity: 0.8;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__main {
+	display: grid;
+	align-content: center;
+	gap: 7px;
+	padding: 12px 14px;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__code {
+	color: var(--iftp-ink);
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 15px;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__badge {
+	padding: 1px 8px;
+	border-radius: var(--iftp-r-pill);
+	background: var(--iftp-paid-bg);
+	color: var(--iftp-paid);
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__badge.is-change {
+	background: var(--iftp-pending-bg);
+	color: var(--iftp-pending);
+}
+
+body.iftp-btn-screen .iftp-btn-cs__name {
+	margin: 0;
+	color: var(--iftp-ink-2);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__facts li {
+	margin: 0;
+	padding: 2px 9px;
+	border-radius: var(--iftp-r-pill);
+	background: var(--iftp-canvas);
+	color: var(--iftp-ink-2);
+	font-size: 12px;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__changes {
+	display: grid;
+	gap: 3px;
+	margin: 0;
+	padding: 8px 10px;
+	border-radius: var(--iftp-r-sm);
+	background: var(--iftp-pending-bg);
+	font-size: 12.5px;
+	list-style: none;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__changes li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px;
+	margin: 0;
+	color: var(--iftp-ink-2);
+}
+
+body.iftp-btn-screen .iftp-btn-cs__label {
+	min-width: 62px;
+	color: var(--iftp-pending);
+	font-weight: 700;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__changes del {
+	color: var(--iftp-muted);
+}
+
+body.iftp-btn-screen .iftp-btn-cs__changes ins {
+	color: var(--iftp-ink);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__changes ins::before {
+	content: "→ ";
+	color: var(--iftp-pending);
+}
+
+body.iftp-btn-screen .iftp-btn-cs__item.has-problem {
+	border-color: var(--iftp-failed-dot);
+}
+
+body.iftp-btn-screen .iftp-btn-cs__item.has-problem .iftp-btn-cs__stub {
+	background: linear-gradient(160deg, #8a93a6, #646d80);
+}
+
+body.iftp-btn-screen .iftp-btn-cs__problem {
+	margin: 0;
+	color: var(--iftp-failed);
+	font-size: 12.5px;
+	font-weight: 600;
+}
+
+
+body.iftp-btn-screen .iftp-btn-cs__items {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	align-content: start;
+	gap: 12px;
+}
+
+body.iftp-btn-screen .iftp-btn-cs__items[hidden] {
+	display: none;
+}
+
+@media (max-width: 782px) {
+
+	body.iftp-btn-screen .iftp-btn-cs__stage {
+		min-height: 420px;
+	}
+}

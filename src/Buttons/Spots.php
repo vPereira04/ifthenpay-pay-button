@@ -32,6 +32,9 @@ class Spots {
 	// Field types whose answer picks options.
 	public const FIELD_TYPES = array( 'select', 'radio', 'checkboxes' );
 
+	// The product key of a button with no options: the button itself.
+	public const BASE_KEY = '@base';
+
 	public const MAX_SPOTS = 100000;
 	public const MAX_EACH  = 50;
 
@@ -266,6 +269,87 @@ class Spots {
 		$option = self::MODE_OPTIONS === $button->config['spots']['mode'] ? self::option( $button, $label ) : null;
 
 		return null !== $option && $option['price'] > 0 ? $option['price'] : $button->config['amount'];
+	}
+
+	/**
+	 * The things a payer can buy on a fixed-amount button, which a discount code can be limited to: each option of the
+	 * spots field, the priced options on the other fields, or the button itself when it has none. Keyed the way a
+	 * payment's price lines are (see lines()).
+	 *
+	 * @param Button $button The button.
+	 * @return array<string, array{label: string, price: float}>
+	 */
+	public static function products( Button $button ): array {
+		if ( Button::MODE_FIXED !== $button->mode() ) {
+			return array();
+		}
+
+		$out = array();
+
+		if ( self::MODE_OPTIONS === $button->config['spots']['mode'] && array() !== $button->config['spots']['options'] ) {
+			foreach ( $button->config['spots']['options'] as $option ) {
+				$out[ $option['label'] ] = array(
+					'label' => $option['label'],
+					'price' => self::unit_price( $button, $option['label'] ),
+				);
+			}
+		} else {
+			$out[ self::BASE_KEY ] = array(
+				'label' => $button->title,
+				'price' => $button->config['amount'],
+			);
+		}
+
+		$main = self::main_field( $button );
+
+		foreach ( $button->config['form'] as $item ) {
+			if ( $item['id'] === $main ) {
+				continue;
+			}
+
+			foreach ( $item['prices'] as $label => $price ) {
+				if ( $price > 0 && in_array( (string) $label, $item['options'], true ) ) {
+					$out[ FormFields::spot_key( $item['id'], (string) $label ) ] = array(
+						'label' => $item['label'] . ': ' . $label,
+						'price' => (float) $price,
+					);
+				}
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * What a payment's total is made of, by product key: the same sum resolve_amount() takes for a fixed amount, one
+	 * line per picked option, each times how many spots.
+	 *
+	 * @param Button               $button  The button.
+	 * @param array<int, string>   $options The picked options of the spots field, or none.
+	 * @param int                  $count   How many spots.
+	 * @param array<string, mixed> $input   The raw input.
+	 * @return array<string, float>
+	 */
+	public static function lines( Button $button, array $options, int $count, array $input ): array {
+		if ( Button::MODE_FIXED !== $button->mode() ) {
+			return array();
+		}
+
+		$lines = array();
+
+		foreach ( array() === $options ? array( '' ) : $options as $label ) {
+			$lines[ '' === $label ? self::BASE_KEY : $label ] = round( self::unit_price( $button, $label ) * $count, 2 );
+		}
+
+		foreach ( FormFields::picks( $button->config['form'], self::main_field( $button ), $input ) as $pick ) {
+			$price = $pick['item']['prices'][ $pick['label'] ] ?? 0.0;
+
+			if ( $price > 0 ) {
+				$lines[ FormFields::spot_key( $pick['item']['id'], $pick['label'] ) ] = round( $price * $count, 2 );
+			}
+		}
+
+		return $lines;
 	}
 
 	/**

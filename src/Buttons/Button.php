@@ -240,7 +240,9 @@ class Button {
 		$config['webhook_secret'] = is_string( $input['webhook_secret'] ?? null ) ? preg_replace( '/[^A-Za-z0-9]/', '', $input['webhook_secret'] ) ?? '' : '';
 		$config['invoice_hook']   = InvoiceHook::sanitize( $input['invoice_hook'] ?? null );
 		$config['design']         = ButtonDesign::sanitize( $input['design'] ?? array() );
-		$config['form']           = FormFields::sanitize( $input['form'] ?? array() );
+		// A button saved before the payer's details were ordinary fields has them as one block; they become fields now, and the old switches go quiet.
+		$config['form']   = FormFields::sanitize( FormFields::expand_details( $input['form'] ?? array(), $config['fields'], $config['field_icons'], $config['note_label'] ) );
+		$config['fields'] = array_fill_keys( self::FIELDS, self::FIELD_OFF );
 		// A button saved before spots existed had a plain "Stop after" cap; it becomes Limited spots.
 		$config['spots']           = Spots::sanitize( $input['spots'] ?? null, $config['form'] );
 		$config['form']            = Spots::require_field( $config['form'], $config['spots'] );
@@ -290,34 +292,6 @@ class Button {
 	 */
 	public function mode(): string {
 		return $this->config['amount_mode'];
-	}
-
-	/**
-	 * Whether a field shows, and whether it must be filled.
-	 *
-	 * @param string $field One of FIELDS.
-	 */
-	public function field_state( string $field ): string {
-		return $this->config['fields'][ $field ] ?? self::FIELD_OFF;
-	}
-
-	/**
-	 * The fields the checkout asks for, keyed by field => required.
-	 *
-	 * @return array<string, bool>
-	 */
-	public function visible_fields(): array {
-		$visible = array();
-
-		foreach ( self::FIELDS as $field ) {
-			$state = $this->field_state( $field );
-
-			if ( self::FIELD_OFF !== $state ) {
-				$visible[ $field ] = self::FIELD_REQUIRED === $state;
-			}
-		}
-
-		return $visible;
 	}
 
 	/**

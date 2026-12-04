@@ -107,9 +107,8 @@
 	inset: 0;
 	border-radius: var(--iftp-pb-inner-radius);
 	background: var(--iftp-pb-fill, color-mix(in srgb, var(--iftp-pb-color) 80%, #000));
-	transform: scaleX(0);
-	transform-origin: left center;
-	transition: transform 360ms var(--iftp-ease);
+	clip-path: inset(0 100% 0 0);
+	transition: clip-path 360ms var(--iftp-ease);
 	pointer-events: none;
 }
 
@@ -128,7 +127,7 @@
 	border-radius: var(--iftp-pb-inner-radius);
 	background: var(--iftp-pb-fill, color-mix(in srgb, var(--iftp-pb-color) 80%, #000));
 	filter: none;
-	transform: scaleX(1);
+	clip-path: inset(0);
 	animation: none;
 	mask: none;
 	z-index: -1;
@@ -505,5 +504,4 @@
 		opacity: 1;
 	}
 }
-
 

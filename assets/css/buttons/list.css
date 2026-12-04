@@ -939,11 +939,6 @@ body.iftp-btn-screen .iftp-btn-bcard__toggle input.iftp-btn-bcard__check:disable
 	cursor: wait;
 }
 
-.iftp-btn-bcard__tools {
-	display: inline-flex;
-	gap: 2px;
-}
-
 body.iftp-btn-screen .iftp-btn-tool {
 	position: relative;
 	display: inline-grid;
@@ -995,21 +990,10 @@ body.iftp-btn-screen .iftp-btn-tool.is-done {
 	pointer-events: none;
 }
 
-.iftp-btn-bcard__tools > [data-iftp-tip]:last-child::after {
-	right: 0;
-	left: auto;
-	transform: translateY(3px);
-}
-
 [data-iftp-tip]:hover::after,
 [data-iftp-tip]:focus-visible::after {
 	opacity: 1;
 	transform: translate(-50%, 0);
-}
-
-.iftp-btn-bcard__tools > [data-iftp-tip]:last-child:hover::after,
-.iftp-btn-bcard__tools > [data-iftp-tip]:last-child:focus-visible::after {
-	transform: none;
 }
 
 body.iftp-btn-screen .iftp-btn-bcard__delete,
@@ -1159,7 +1143,6 @@ body.iftp-btn-screen .iftp-btn-bcard__half:focus-visible {
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
-
 
 /* --------------------------------------------------------------------------
    Select mode: click cards to pick them, then one action for all

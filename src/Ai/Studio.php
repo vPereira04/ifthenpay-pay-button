@@ -12,6 +12,7 @@ namespace Ifthenpay\PayButton\Ai;
 use Ifthenpay\PayButton\Ai\Providers\Provider;
 use Ifthenpay\PayButton\Buttons\Button;
 use Ifthenpay\PayButton\Buttons\ButtonDesign;
+use Ifthenpay\PayButton\Checkout\CustomCode;
 use Ifthenpay\PayButton\Repository\CheckoutSettings;
 use WP_Error;
 
@@ -278,7 +279,7 @@ class Studio {
 		$site = self::is_site( $saved );
 		// Everything about the Default Design is the look.
 		$design = $site || ! $patch || Prompt::wants_design( $message );
-		$result = $this->ask( $provider, $stored, Prompt::instructions( null === $saved, $this->settings['prices'], $patch, $design, $site ), $turns, $job, $patch, $design, $site );
+		$result = $this->ask( $provider, $stored, Prompt::instructions( null === $saved, $this->settings['prices'], $patch, $design, $site, $provider->id() ), $turns, $job, $patch, $design, $site );
 
 		// Deleted while it was thinking: the answer has nowhere to go, and saving would bring the chat back.
 		if ( null === Chats::load( $chat ) ) {
@@ -315,13 +316,16 @@ class Studio {
 		$problem = ButtonSchema::drawn_problem( $answer );
 		// A layout fault is only worth one more try; the drawing is still used if it is not fixed.
 		$layout = null === $problem ? ButtonSchema::layout_problem( $answer ) : null;
-		$fault  = $problem ?? $layout;
+		// A redraw that was asked for but came back empty or the same as before: the reply would claim a change that never happened.
+		$old_css = (string) ( $current['config']['code']['button_css'] ?? '' );
+		$stale   = null === $problem && $patch && ! $site && '' !== $old_css && Prompt::names_drawn_part( $message, $old_css ) && self::drawing_unchanged( $answer, $old_css );
+		$fault   = $problem ?? $layout ?? ( $stale ? 'button.css is empty or identical to the current drawing, so nothing was redrawn.' : null );
 
 		if ( null !== $fault && time() - $began < $this->budget() / 3 ) {
 			$again = $this->ask(
 				$provider,
 				$stored,
-				Prompt::instructions( null === $saved, $this->settings['prices'], $patch, $design, $site ),
+				Prompt::instructions( null === $saved, $this->settings['prices'], $patch, $design, $site, $provider->id() ),
 				array_merge(
 					$turns,
 					array(
@@ -331,7 +335,9 @@ class Studio {
 						),
 						array(
 							'role' => 'user',
-							'text' => ( null !== $problem ? 'Your code was refused: ' : 'Your drawing has a layout fault: ' ) . $fault . ' Send the whole answer again with the code corrected; change nothing else.',
+							'text' => $stale && null === $layout
+								? 'You said you changed the drawing, but ' . $fault . ' The merchant asked for it to change: send the whole answer again with the complete new button.css (set button.source to "code"), really redrawn as asked; keep everything else.'
+								: ( null !== $problem ? 'Your code was refused: ' : 'Your drawing has a layout fault: ' ) . $fault . ' Send the whole answer again with the code corrected; change nothing else.',
 						),
 					)
 				),
@@ -347,6 +353,11 @@ class Studio {
 			}
 
 			$problem = ButtonSchema::drawn_problem( $answer );
+			$stale   = $stale && null === $problem && self::drawing_unchanged( $answer, $old_css );
+		}
+
+		if ( $stale ) {
+			$note = ' ' . __( 'The button\'s drawing came back unchanged, so it is still the previous one. Try saying what to change in other words, or one thing at a time.', 'ifthenpay-pay-button' );
 		}
 
 		if ( null !== $problem ) {
@@ -354,7 +365,12 @@ class Studio {
 		}
 
 		// A change that isn't about the button leaves it alone, whatever the answer sent for it.
-		if ( $patch && ! $site && ! Prompt::touches_button( $message ) ) {
+		if ( $patch && ! $site && ! Prompt::touches_button( $message, (string) ( $current['config']['code']['button_css'] ?? '' ) ) ) {
+			// Say so when a redraw is thrown away, or the reply would claim a change that never happened.
+			if ( is_array( $answer['button'] ?? null ) && ! empty( $answer['button']['css'] ) ) {
+				$note .= ' ' . __( 'I left the button\'s drawing as it was, because the message didn\'t mention it. Say "the button" to change it.', 'ifthenpay-pay-button' );
+			}
+
 			unset( $answer['button'] );
 		}
 
@@ -719,11 +735,23 @@ class Studio {
 	}
 
 	/**
+	 * Whether an answer leaves the drawn button as it was: no css in it, or the same css.
+	 *
+	 * @param array<string, mixed> $answer  The AI's answer.
+	 * @param string               $old_css The button's css now.
+	 */
+	private static function drawing_unchanged( array $answer, string $old_css ): bool {
+		$css = is_array( $answer['button'] ?? null ) && is_string( $answer['button']['css'] ?? null ) ? CustomCode::clean( $answer['button']['css'] ) : '';
+
+		return '' === $css || $css === $old_css;
+	}
+
+	/**
 	 * Lets one call through at a time per admin, within the hourly cap per admin and the daily cap for the site.
 	 *
 	 * @return true|WP_Error
 	 */
-	private function open_gate() {
+	public function open_gate() {
 		$user = get_current_user_id();
 		$busy = 'iftp_btn_ai_busy_' . $user;
 		$rate = 'iftp_btn_ai_rate_' . $user;
