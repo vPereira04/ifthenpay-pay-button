@@ -352,3 +352,17 @@ body.iftp-btn-screen .iftp-btn-codecard__title--empty a {
 		display: none;
 	}
 }
+
+/* Less blue on this page: the tickets are a calm graphite. */
+body.iftp-btn-screen .iftp-btn-codecards .iftp-btn-stub {
+	filter: drop-shadow(0 6px 7px rgb(18 26 44 / 28%));
+}
+
+body.iftp-btn-screen .iftp-btn-codecards .iftp-btn-stub__off,
+body.iftp-btn-screen .iftp-btn-codecards .iftp-btn-stub__code {
+	background: linear-gradient(160deg, #3a4254, #232a39);
+}
+
+body.iftp-btn-screen .iftp-btn-codecards .iftp-btn-bcard--off .iftp-btn-stub {
+	filter: grayscale(1) drop-shadow(0 6px 7px rgb(18 26 44 / 28%));
+}
