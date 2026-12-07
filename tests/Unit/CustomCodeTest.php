@@ -77,4 +77,11 @@ final class CustomCodeTest extends TestCase
             'unbalanced'  => array( '.a{color:red' ),
         );
     }
+
+    public function test_css_escapes_cannot_hide_a_forbidden_word(): void
+    {
+        $this->assertNotNull(CustomCode::css_error('@\\69 mport url(x.css);', true), 'an escaped i in @import');
+        $this->assertNotNull(CustomCode::css_error('@\\0069 mport url(x.css);', true), 'zero-padded');
+        $this->assertNotNull(CustomCode::css_error('@im\\D800 port url(x.css);', true), 'an invalid code point in the middle of the word');
+    }
 }

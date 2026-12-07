@@ -223,7 +223,9 @@ class Prompt {
 		$parts   = array();
 
 		foreach ( $found[1] as $name ) {
-			foreach ( preg_split( '/[-_0-9]+/', strtolower( $name ) ) ?: array() as $part ) {
+			$pieces = preg_split( '/[-_0-9]+/', strtolower( $name ) );
+
+			foreach ( false === $pieces ? array() : $pieces as $part ) {
 				if ( strlen( $part ) >= 4 && ! in_array( $part, $generic, true ) ) {
 					$parts[ $part ] = true;
 				}

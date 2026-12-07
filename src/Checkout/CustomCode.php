@@ -52,7 +52,12 @@ class CustomCode {
 		$plain = preg_replace( '#/\*.*?\*/#s', '', $css );
 		$plain = preg_replace_callback(
 			'/\\\\([0-9a-f]{1,6})\s?/i',
-			static fn( array $found ): string => (string) mb_chr( (int) hexdec( $found[1] ) ),
+			static function ( array $found ): string {
+				$char = html_entity_decode( '&#' . hexdec( $found[1] ) . ';', ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+				// A code point that isn't a character (a surrogate, past U+10FFFF) comes back as its own text; it's nothing.
+				return str_starts_with( $char, '&#' ) ? '' : $char;
+			},
 			(string) $plain
 		);
 		$plain = preg_replace( '/\\\\(.)/s', '$1', (string) $plain );

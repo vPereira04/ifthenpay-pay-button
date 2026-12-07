@@ -356,7 +356,6 @@ legend.iftp-btn-form__label {
 }
 
 .iftp-btn-form .iftp-btn-datepick__toggle:hover,
-.iftp-btn-form .iftp-btn-datepick--open .iftp-btn-datepick__toggle,
 .iftp-btn-form .iftp-btn-dropdown--open .iftp-btn-datepick__toggle {
 	color: var(--iftp-brand);
 	background: var(--iftp-brand-tint);

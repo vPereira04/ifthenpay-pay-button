@@ -32,8 +32,6 @@ class IfthenpayClient {
 	public const GATEWAY_ROWS_TRANSIENT = 'iftp_btn_gateway_rows';
 	private const GATEWAY_ROWS_TTL      = 5 * MINUTE_IN_SECONDS;
 
-	private const STATUS_TTL = 15;
-
 	/**
 	 * The last API/HTTP error message, if any.
 	 *
@@ -165,37 +163,6 @@ class IfthenpayClient {
 		}
 
 		return $body['RedirectUrl'];
-	}
-
-	/**
-	 * GET /gateway/transaction/status/get?transactionId={id}, as a lowercase status (`paid`, `pending`, …) or ''.
-	 * Cached for STATUS_TTL, failures too, so a polling popup can't hammer ifthenpay while it's down.
-	 *
-	 * @param string $transaction_id The ifthenpay transaction id to look up.
-	 */
-	public function get_transaction_status( string $transaction_id ): string {
-		$cache_key = 'iftp_btn_live_' . md5( $transaction_id );
-		$cached    = get_transient( $cache_key );
-
-		if ( is_string( $cached ) ) {
-			return $cached;
-		}
-
-		$response = wp_remote_get(
-			add_query_arg( array( 'transactionId' => $transaction_id ), self::API_BASE . '/gateway/transaction/status/get' ),
-			array( 'timeout' => 10 )
-		);
-
-		$status = '';
-
-		if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
-			$body   = $this->decode_response( $response );
-			$status = is_array( $body ) && is_scalar( $body['Status'] ?? null ) ? strtolower( (string) $body['Status'] ) : '';
-		}
-
-		set_transient( $cache_key, $status, self::STATUS_TTL );
-
-		return $status;
 	}
 
 	/**

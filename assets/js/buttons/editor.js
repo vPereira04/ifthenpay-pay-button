@@ -5,7 +5,7 @@
 ( function ( ns ) {
 	'use strict';
 
-	const { bindDesignControls, bindDirty, bindFormBuilder, bindLook, bindMessages, bindOutcomes, bindReveal, bindSpots, bindTabs, i18n, money, perFrame, post, renderButton, renderMock, shownDesign } = ns;
+	const { bindDesignControls, bindDirty, bindFormBuilder, bindLook, bindMessages, bindOutcomes, bindReveal, bindSpots, bindTabs, i18n, money, perFrame, post, renderButton, shownDesign } = ns;
 
 	/* ---------------------------------------------------------------- Editor */
 
@@ -145,24 +145,6 @@
 		bindLook( editor );
 		bindDirty( editor );
 
-		// The icon pickers beside the payer fields: the summary shows the pick, and a pick (or a click elsewhere) folds the grid.
-		editor.querySelectorAll( '[data-iftp-iconpick]' ).forEach( function ( picker ) {
-			picker.addEventListener( 'change', function ( event ) {
-				const glyph = event.target.closest( 'label' ).querySelector( '.iftp-btn-fb__icon-glyph' );
-
-				picker.querySelector( '[data-iftp-iconpick-current]' ).innerHTML = glyph.innerHTML;
-				picker.open = false;
-			} );
-		} );
-
-		document.addEventListener( 'click', function ( event ) {
-			editor.querySelectorAll( '[data-iftp-iconpick][open]' ).forEach( function ( picker ) {
-				if ( ! picker.contains( event.target ) ) {
-					picker.open = false;
-				}
-			} );
-		} );
-
 		const value = function ( name ) {
 			const input = editor.querySelector( '[data-iftp-preview="' + name + '"]' );
 
@@ -195,66 +177,6 @@
 			}
 
 			renderButton( editor, label );
-			// The old mock preview is gone from the editor, but the Checkout settings screen still draws one.
-			if ( editor.querySelector( '[data-iftp-preview-title]' ) ) {
-				editor.querySelector( '[data-iftp-preview-title]' ).textContent = value( 'title' ) || '…';
-
-				const summary = editor.querySelector( '[data-iftp-preview-summary]' );
-
-				summary.textContent = value( 'summary' );
-				summary.hidden = ! value( 'summary' );
-
-				editor.querySelector( '[data-iftp-preview-amount]' ).textContent = fixed ? money( value( 'amount' ) ) : '';
-
-				renderMock( editor, {
-					mode: current,
-					range: ( i18n.between || '' ).replace( '{min}', money( value( 'min' ) ) ).replace( '{max}', money( value( 'max' ) ) ),
-					presets: String( value( 'presets' ) )
-						.split( ',' )
-						.map( function ( part ) {
-							return part.trim();
-						} )
-						.filter( function ( part ) {
-							return part && isFinite( parseFloat( part ) );
-						} )
-						.slice( 0, 6 )
-						.map( money ),
-				} );
-
-				const methods = editor.querySelector( '[data-iftp-preview-methods]' );
-				const picks = editor.querySelectorAll( '[data-iftp-preview="method"]' );
-				const picked = editor.querySelectorAll( '[data-iftp-preview="method"]:checked' );
-
-				const strip = editor.querySelector( '[data-iftp-preview-logos]' );
-				const list = strip.querySelector( '[data-iftp-preview-logo-list]' );
-				const logosOn = shownDesign( editor ).logos;
-
-				methods.textContent = '';
-				list.textContent = '';
-
-				( picked.length ? picked : picks ).forEach( function ( pick ) {
-					const logo = ( pick.closest( '[data-iftp-method-row]' ) || pick.parentElement ).querySelector( '[data-iftp-method-logo]' );
-
-					if ( logo ) {
-						const item = document.createElement( 'li' );
-						const image = document.createElement( 'img' );
-
-						// The light logo, even if the picker's was already swapped; method-logos.js picks for the preview's own background.
-						image.src = logo.getAttribute( 'data-logo-light' ) || logo.getAttribute( 'src' );
-						image.alt = '';
-
-						if ( logo.hasAttribute( 'data-logo-dark' ) ) {
-							image.setAttribute( 'data-logo-dark', logo.getAttribute( 'data-logo-dark' ) );
-						}
-						item.appendChild( image );
-						methods.appendChild( item );
-						list.appendChild( image.cloneNode() );
-					}
-				} );
-
-				strip.hidden = ! logosOn || ! list.children.length;
-			}
-
 			updateBuilder();
 		};
 

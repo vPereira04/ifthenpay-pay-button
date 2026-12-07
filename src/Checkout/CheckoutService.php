@@ -39,6 +39,9 @@ class CheckoutService {
 	private const PER_SITE_PER_MINUTE   = 60;
 	private const CODE_TRIES_PER_MINUTE = 15;
 
+	// A start holds its spots until its link ends, so a client gets only a few an hour on one button.
+	private const HOLDS_PER_CLIENT_PER_HOUR = 5;
+
 	private const NOTE_MAX_LENGTH  = 500;
 	private const FIELD_MAX_LENGTH = 191;
 
@@ -274,6 +277,11 @@ class CheckoutService {
 		$snapshot = $extra + $snapshot;
 		// A test is never counted, so it needs neither the lock nor the check.
 		$limited = ! $test && Spots::limited( $button );
+
+		// An unpaid start holds its spots until its link ends, so one client can't take a button's spots over and over.
+		if ( $limited && $this->holds_used_up( $button ) ) {
+			return new WP_Error( 'iftp_btn_rate_limited', CheckoutTexts::get( 'rate_limited' ), array( 'status' => 429 ) );
+		}
 
 		// Counting and taking the spot happen under one lock, or two payers could both get the last one.
 		if ( $limited && ! SpotCounter::lock( $button->id ) ) {
@@ -661,6 +669,24 @@ class CheckoutService {
 			default:
 				return mb_substr( trim( sanitize_text_field( $raw ) ), 0, self::FIELD_MAX_LENGTH );
 		}
+	}
+
+	/**
+	 * Counts this start against what one client may start on one limited-spot button in an hour.
+	 *
+	 * @param Button $button The button.
+	 */
+	private function holds_used_up( Button $button ): bool {
+		/**
+		 * Filters how many payments one client may start per hour on a button with limited spots.
+		 *
+		 * @param int $limit Starts per client, per button, per hour.
+		 * @param int $button_id The button's post ID.
+		 */
+		$limit = (int) apply_filters( 'iftp_btn_hold_limit', self::HOLDS_PER_CLIENT_PER_HOUR, $button->id );
+		$hour  = (int) floor( time() / HOUR_IN_SECONDS );
+
+		return $limit > 0 && RateLimiter::exceeded( RateLimiter::client_key( 'hold' ) . '_' . $button->id . '_' . $hour, $limit, 2 * HOUR_IN_SECONDS );
 	}
 
 	/**

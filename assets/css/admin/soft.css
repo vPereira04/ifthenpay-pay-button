@@ -1136,12 +1136,6 @@ body.iftp-btn-screen .iftp-btn-table tbody tr:hover {
 	box-shadow: inset 0 0 0 1px var(--s-line);
 }
 
-/* Meters and trackers: pressed in, with the brand gradient as the level. */
-body.iftp-btn-screen .iftp-btn-meter {
-	background: var(--s-canvas);
-	box-shadow: var(--s-press-sm);
-}
-
 /* The editor's save card */
 body.iftp-btn-screen .iftp-btn-editor__save {
 	border: 1px solid var(--s-line);

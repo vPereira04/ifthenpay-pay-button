@@ -47,6 +47,17 @@ if ( ! function_exists( 'sanitize_text_field' ) ) {
 	}
 }
 
+if ( ! function_exists( 'esc_html' ) ) {
+	/**
+	 * Stand-in for WordPress's esc_html().
+	 *
+	 * @param string $value The value.
+	 */
+	function esc_html( $value ): string {
+		return htmlspecialchars( (string) $value, ENT_QUOTES, 'UTF-8' );
+	}
+}
+
 // A secret of the plugin's own, so the Vault works without WordPress's salts.
 if ( ! defined( 'IFTP_BTN_SECRET' ) ) {
 	define( 'IFTP_BTN_SECRET', str_repeat( 'k', 40 ) );

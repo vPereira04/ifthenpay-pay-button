@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Ifthenpay\PayButton\Admin;
 
-use Ifthenpay\PayButton\Admin\Buttons\AiStudioPage;
 use Ifthenpay\PayButton\Admin\Buttons\ButtonsPage;
 use Ifthenpay\PayButton\Buttons\ButtonRepository;
 use Ifthenpay\PayButton\Buttons\Spots;

@@ -702,7 +702,7 @@ class ButtonDesign {
 		// A picture from the media library, beside the text or filling the button.
 		$design['image']       = is_numeric( $input['image'] ?? null ) && wp_attachment_is_image( (int) $input['image'] ) ? (int) $input['image'] : 0;
 		$design['image_place'] = $choice( 'image_place', self::IMAGE_PLACES, $design['image_place'] );
-		$design['effect']     = $choice( 'effect', self::EFFECTS, $design['effect'] );
+		$design['effect']      = $choice( 'effect', self::EFFECTS, $design['effect'] );
 
 		$design['font']         = $choice( 'font', self::FONTS, $design['font'] );
 		$design['attention']    = $choice( 'attention', self::ATTENTIONS, $design['attention'] );

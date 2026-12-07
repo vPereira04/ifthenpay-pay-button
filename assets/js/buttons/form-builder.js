@@ -9,7 +9,6 @@
 	ns.bindFormBuilder = bindFormBuilder;
 	ns.bindSpots = bindSpots;
 	ns.el = el;
-	ns.visibleItems = visibleItems;
 
 	/* ---------------------------------------------------------------- Checkout form builder */
 
@@ -110,75 +109,6 @@
 				page.when = noCondition();
 			}
 		} );
-	}
-
-	// The same test as FormFields::meets().
-	function meets( when, picked, typed ) {
-		const want = ( when.values || [] )[ 0 ];
-
-		if ( when.op === 'filled' ) {
-			return picked.length > 0;
-		}
-
-		if ( when.op === 'empty' ) {
-			return picked.length === 0;
-		}
-
-		if ( when.op === 'gt' || when.op === 'lt' ) {
-			const have = parseFloat( picked[ 0 ] );
-			const limit = parseFloat( want );
-
-			if ( isNaN( have ) || isNaN( limit ) ) {
-				return false;
-			}
-
-			return when.op === 'gt' ? have > limit : have < limit;
-		}
-
-		if ( when.op === 'contains' ) {
-			return !! want && String( picked[ 0 ] || '' ).toLowerCase().indexOf( String( want ).toLowerCase() ) !== -1;
-		}
-
-		let match = picked.some( function ( value ) {
-			return when.values.indexOf( value ) !== -1;
-		} );
-
-		if ( ! match && typed && picked.length && want !== undefined ) {
-			match = String( picked[ 0 ] ).toLowerCase() === String( want ).toLowerCase();
-		}
-
-		if ( ! match && picked.length && ! isNaN( Number( picked[ 0 ] ) ) ) {
-			match = when.values.some( function ( value ) {
-				return value !== '' && ! isNaN( Number( value ) ) && Number( value ) === Number( picked[ 0 ] );
-			} );
-		}
-
-		return when.op === 'not' ? ! match : match;
-	}
-
-	// Which items show for some answers, like FormFields::visibility(); the editor's mock uses it.
-	function visibleItems( items, answers ) {
-		const shown = {};
-		const types = {};
-		let page = true;
-
-		items.forEach( function ( item ) {
-			const when = item.when || noCondition();
-			const show = ! isActive( when ) || ( !! shown[ when.field ] && meets( when, answers[ when.field ] || [], fbChoices.indexOf( types[ when.field ] ) === -1 && types[ when.field ] !== 'checkbox' ) );
-
-			types[ item.id ] = item.type;
-
-			if ( item.type === 'page' ) {
-				page = show;
-				shown[ item.id ] = show;
-
-				return;
-			}
-
-			shown[ item.id ] = page && show;
-		} );
-
-		return shown;
 	}
 
 	function fbIcon( type ) {

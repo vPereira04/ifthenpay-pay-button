@@ -523,10 +523,6 @@ body.iftp-btn-screen .iftp-btn-dialog::backdrop {
 	backdrop-filter: var(--g-blur-soft);
 }
 
-body.iftp-btn-screen .iftp-btn-dialog--wide {
-	width: min(1180px, calc(100vw - 32px));
-}
-
 .iftp-btn-dialog__title {
 	margin: 0 0 6px;
 	color: var(--iftp-ink);
@@ -555,10 +551,6 @@ body.iftp-btn-screen .iftp-btn-dialog--wide {
 	margin-top: 26px;
 	padding-top: 18px;
 	border-top: 1px solid var(--iftp-line);
-}
-
-.iftp-btn-dialog__actions--split {
-	justify-content: space-between;
 }
 
 .iftp-btn-dialog__actions-end {
