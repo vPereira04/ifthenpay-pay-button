@@ -57,6 +57,7 @@ class Plugin {
 	public const METHOD_LOGOS_HANDLE  = 'iftp-btn-method-logos';
 	public const VIDEO_LOOP_HANDLE    = 'iftp-btn-video-loop';
 	public const OPEN_FX_HANDLE       = 'iftp-btn-open-fx';
+	public const SHADER_HANDLE        = 'iftp-btn-shader-bg';
 	public const ADMIN_STYLE_HANDLE   = 'iftp-btn-admin';
 	public const UI_SCRIPT_HANDLE     = 'iftp-btn-ui';
 	public const SCHEME_HANDLE        = 'iftp-btn-scheme';
@@ -321,7 +322,7 @@ class Plugin {
 			'iftp-btn-buttons',
 			'assets/js/buttons',
 			self::BUTTONS_SCRIPT_PARTS,
-			array_merge( array( self::UI_SCRIPT_HANDLE, self::METHOD_LOGOS_HANDLE, self::VIDEO_LOOP_HANDLE, self::OPEN_FX_HANDLE ), $extra_deps )
+			array_merge( array( self::UI_SCRIPT_HANDLE, self::METHOD_LOGOS_HANDLE, self::VIDEO_LOOP_HANDLE, self::OPEN_FX_HANDLE, self::SHADER_HANDLE ), $extra_deps )
 		);
 	}
 
@@ -333,6 +334,7 @@ class Plugin {
 		$logos_js  = 'assets/js/method-logos.js';
 		$loop_js   = 'assets/js/video-loop.js';
 		$fx_js     = 'assets/js/open-fx.js';
+		$shader_js = 'assets/js/shader-bg.js';
 		$ui_js     = 'assets/js/ui.js';
 		$scheme_js = 'assets/js/scheme.js';
 		$charts_js = 'assets/js/charts.js';
@@ -340,6 +342,7 @@ class Plugin {
 		$logos_js  = self::asset_path( $logos_js );
 		$loop_js   = self::asset_path( $loop_js );
 		$fx_js     = self::asset_path( $fx_js );
+		$shader_js = self::asset_path( $shader_js );
 		$ui_js     = self::asset_path( $ui_js );
 		$scheme_js = self::asset_path( $scheme_js );
 		$charts_js = self::asset_path( $charts_js );
@@ -347,6 +350,7 @@ class Plugin {
 		wp_register_script( self::METHOD_LOGOS_HANDLE, IFTP_BTN_URL . $logos_js, array(), self::asset_version( $logos_js ), true );
 		wp_register_script( self::VIDEO_LOOP_HANDLE, IFTP_BTN_URL . $loop_js, array(), self::asset_version( $loop_js ), true );
 		wp_register_script( self::OPEN_FX_HANDLE, IFTP_BTN_URL . $fx_js, array(), self::asset_version( $fx_js ), true );
+		wp_register_script( self::SHADER_HANDLE, IFTP_BTN_URL . $shader_js, array(), self::asset_version( $shader_js ), true );
 		self::register_split_style(
 			self::ADMIN_STYLE_HANDLE,
 			'assets/css/admin',

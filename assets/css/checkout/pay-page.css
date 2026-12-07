@@ -46,6 +46,31 @@
 		var(--iftp-page-bg, #eef1f6);
 }
 
+/* Shader backgrounds (shader-bg.js draws them in a canvas): the glow shows while it starts, and when there is no WebGL. */
+.iftp-btn-pagebg--shader {
+	background:
+		radial-gradient(46% 56% at 12% 18%, var(--iftp-page-orb, rgb(0 96 156 / 45%)) 0%, transparent 70%),
+		radial-gradient(48% 58% at 88% 30%, var(--iftp-page-orb2, rgb(0 167 226 / 45%)) 0%, transparent 70%),
+		var(--iftp-page-bg, #eef1f6);
+}
+
+.iftp-btn-shader {
+	position: absolute;
+	z-index: -2;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.iftp-btn-shader[hidden] {
+	display: none;
+}
+
+body > .iftp-btn-shader {
+	position: fixed;
+}
+
 /* A video shows the image (if any) while it loads, and to payers who'd rather not have motion. */
 .iftp-btn-pagebg--image,
 .iftp-btn-pagebg--video {

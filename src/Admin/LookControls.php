@@ -258,7 +258,32 @@ class LookControls {
 							$this->print_range( 'card_blur', __( 'Glass blur', 'ifthenpay-pay-button' ), $look['card_blur'], 40 );
 							?>
 						</div>
-						<p class="iftp-btn-field__help"><?php esc_html_e( 'Under 100%, the card turns to frosted glass and the background shows through. Lovely over an image, a video, Aurora or Bokeh.', 'ifthenpay-pay-button' ); ?></p>
+						<?php
+						$this->print_choice(
+							'glass_style',
+							__( 'Glass style', 'ifthenpay-pay-button' ),
+							$look['glass_style'],
+							array(
+								'frost'  => __( 'Frosted', 'ifthenpay-pay-button' ),
+								'liquid' => __( 'Liquid glass', 'ifthenpay-pay-button' ),
+							),
+							true
+						);
+						?>
+						<p class="iftp-btn-field__help"><?php esc_html_e( 'Under 100%, the card turns to frosted glass and the background shows through. Lovely over an image, a video, Aurora or Bokeh. Liquid glass adds a lit edge, a grain and a light that follows the pointer.', 'ifthenpay-pay-button' ); ?></p>
+						<?php
+						$this->print_choice(
+							'form_flow',
+							__( 'Form pages', 'ifthenpay-pay-button' ),
+							$look['form_flow'],
+							array(
+								'fade'  => __( 'Fade', 'ifthenpay-pay-button' ),
+								'slide' => __( 'Slide sideways', 'ifthenpay-pay-button' ),
+							),
+							true
+						);
+						$this->print_toggle( 'form_scroll', __( 'Fields rise as you scroll', 'ifthenpay-pay-button' ), __( 'In a long page of the form, each field eases in as it scrolls into view. Browsers without scroll animations just show the form as it is.', 'ifthenpay-pay-button' ), $look['form_scroll'] );
+						?>
 					</div>
 				</details>
 
@@ -423,6 +448,7 @@ class LookControls {
 							array(
 								'glow'     => __( 'Soft glow', 'ifthenpay-pay-button' ),
 								'gradient' => __( 'Gradient', 'ifthenpay-pay-button' ),
+								'shader'   => __( 'Shader (live, GPU)', 'ifthenpay-pay-button' ),
 								'plain'    => __( 'Plain', 'ifthenpay-pay-button' ),
 								'image'    => __( 'Image', 'ifthenpay-pay-button' ),
 								'video'    => __( 'Video', 'ifthenpay-pay-button' ),
@@ -430,6 +456,23 @@ class LookControls {
 							)
 						);
 						?>
+						<div class="iftp-btn-design__grid" data-iftp-when-bg="shader">
+							<?php
+							$this->print_choice(
+								'pay_shader',
+								__( 'Shader', 'ifthenpay-pay-button' ),
+								$look['pay_shader'],
+								array(
+									'aurora' => __( 'Aurora', 'ifthenpay-pay-button' ),
+									'silk'   => __( 'Silk', 'ifthenpay-pay-button' ),
+									'plasma' => __( 'Plasma', 'ifthenpay-pay-button' ),
+									'nebula' => __( 'Nebula', 'ifthenpay-pay-button' ),
+								),
+								true
+							);
+							?>
+							<p class="iftp-btn-field__help iftp-btn-design__wide"><?php esc_html_e( 'Drawn live by the payer\'s graphics chip in your accent colours, at a low resolution and 30 frames a second. It stops when the page is hidden or scrolled away, stays still for payers who ask for less motion, and falls back to a soft glow without WebGL.', 'ifthenpay-pay-button' ); ?></p>
+						</div>
 						<div class="iftp-btn-design__grid">
 							<div class="iftp-btn-field">
 								<label class="iftp-btn-field__label" for="iftp-btn-look-pay_color"><?php esc_html_e( 'Background colour', 'ifthenpay-pay-button' ); ?></label>
@@ -560,7 +603,7 @@ class LookControls {
 							</div>
 						</div>
 
-						<div class="iftp-btn-design__grid" data-iftp-when-bg="glow gradient plain">
+						<div class="iftp-btn-design__grid" data-iftp-when-bg="glow gradient shader plain">
 							<?php $this->print_fx_styles( $look ); ?>
 							<div data-iftp-when-fx="crystals waves bokeh grain dots grid stripes rings liquid mesh tide gilt rays spotlight starlight satin confetti hexagons diamonds scales chevrons bubbles fireflies sprinkles pizza gingham pitch court track code diner ecg waveform sky">
 								<?php $this->print_range( 'pay_fx_size', __( 'Size', 'ifthenpay-pay-button' ), $look['pay_fx_size'], 400, 'px', 40 ); ?>
@@ -706,7 +749,7 @@ class LookControls {
 			</span>
 			<div class="iftp-btn-look-preview__stage" data-iftp-look-stage data-view="page" style="<?php echo esc_attr( $style ); ?>">
 				<div class="iftp-btn-look-preview__pagebg <?php echo esc_attr( CheckoutLook::page_classes( $look ) ); ?>" data-iftp-look-pagebg aria-hidden="true"></div>
-				<div class="iftp-btn-look iftp-btn-look-preview__frame<?php echo 'theme' === $look['font'] ? ' is-theme-font' : ''; ?>" style="<?php echo esc_attr( $style ); ?>" data-iftp-look-frame inert>
+				<div class="iftp-btn-look iftp-btn-look-preview__frame<?php echo 'theme' === $look['font'] ? ' is-theme-font' : ''; ?><?php echo esc_attr( CheckoutLook::flow_classes( $look ) ); ?>" style="<?php echo esc_attr( $style ); ?>" data-iftp-look-frame inert>
 					<span class="iftp-btn-page__logo" data-iftp-look-chrome="pay_logo" hidden><?php echo PayPage::site_mark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in site_mark(). ?></span>
 					<div class="iftp-btn-look-preview__sheet" data-iftp-look-view="checkout">
 						<div class="iftp-btn-form iftp-btn-form--steps">

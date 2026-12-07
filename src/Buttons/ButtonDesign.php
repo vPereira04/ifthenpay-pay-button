@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The custom look is a few CSS variables plus BEM modifiers, so checkout.css does the drawing and the admin
  * preview uses the exact same rules.
  *
- * @phpstan-type ButtonDesignConfig array{source: string, variant: string, color: string, color2: string, text: string, radius: int, border_width: int, border_style: string, border_color: string, size: string, full: bool, icon: string, icon_style: string, shadow: bool, effect: string, attention: string, upper: bool, logos: bool, still: bool, font: string, stops: array<int, array{color: string, pos: int, spread: int, blur: int}>, stops_shape: string, stops_angle: int, stops_flow: bool, advanced: string, advanced_colors: array<int, string>, advanced_size: int}
+ * @phpstan-type ButtonDesignConfig array{source: string, variant: string, color: string, color2: string, text: string, radius: int, border_width: int, border_style: string, border_color: string, size: string, full: bool, icon: string, icon_style: string, image: int, image_place: string, shadow: bool, effect: string, attention: string, upper: bool, logos: bool, still: bool, font: string, stops: array<int, array{color: string, pos: int, spread: int, blur: int}>, stops_shape: string, stops_angle: int, stops_flow: bool, advanced: string, advanced_colors: array<int, string>, advanced_size: int}
  */
 class ButtonDesign {
 
@@ -117,6 +117,8 @@ class ButtonDesign {
 	// The corners slider tops out here, and the top step means a pill.
 	public const PILL = 32;
 
+	public const IMAGE_PLACES = array( 'left', 'right', 'cover' );
+
 	private const INK   = '#121a2c';
 	private const WHITE = '#ffffff';
 
@@ -140,6 +142,8 @@ class ButtonDesign {
 			'full'            => false,
 			'icon'            => 'none',
 			'icon_style'      => 'outline',
+			'image'           => 0,
+			'image_place'     => 'left',
 			'shadow'          => false,
 			'effect'          => 'none',
 			'attention'       => 'none',
@@ -694,6 +698,10 @@ class ButtonDesign {
 		$design['size']       = $choice( 'size', self::SIZES, $design['size'] );
 		$design['icon']       = $choice( 'icon', self::ICONS, $design['icon'] );
 		$design['icon_style'] = $choice( 'icon_style', self::ICON_STYLES, $design['icon_style'] );
+
+		// A picture from the media library, beside the text or filling the button.
+		$design['image']       = is_numeric( $input['image'] ?? null ) && wp_attachment_is_image( (int) $input['image'] ) ? (int) $input['image'] : 0;
+		$design['image_place'] = $choice( 'image_place', self::IMAGE_PLACES, $design['image_place'] );
 		$design['effect']     = $choice( 'effect', self::EFFECTS, $design['effect'] );
 
 		$design['font']         = $choice( 'font', self::FONTS, $design['font'] );
@@ -945,11 +953,41 @@ class ButtonDesign {
 		$text = '<span class="iftp-btn-pay__label">' . esc_html( $label ) . '</span>';
 
 		if ( '' === $icon ) {
-			return $text;
+			$inner = $text;
+		} else {
+			// The arrow points onwards, so it goes after the text; so does anything in split's end block.
+			$inner = $split || 'arrow' === $design['icon'] ? $text . $icon : $icon . $text;
 		}
 
-		// The arrow points onwards, so it goes after the text; so does anything in split's end block.
-		return $split || 'arrow' === $design['icon'] ? $text . $icon : $icon . $text;
+		$image = self::image_html( $design );
+
+		if ( '' === $image ) {
+			return $inner;
+		}
+
+		return 'right' === $design['image_place'] ? $inner . $image : $image . $inner;
+	}
+
+	/**
+	 * The picture on the button: a small one beside the text, or one that fills the button behind it. '' for none.
+	 *
+	 * @param array<string, mixed> $design A sanitized design.
+	 */
+	public static function image_html( array $design ): string {
+		$id = (int) ( $design['image'] ?? 0 );
+
+		if ( $id <= 0 || self::is_drawn( $design ) ) {
+			return '';
+		}
+
+		$cover = 'cover' === ( $design['image_place'] ?? 'left' );
+		$url   = wp_get_attachment_image_url( $id, $cover ? 'large' : 'thumbnail' );
+
+		if ( ! is_string( $url ) || '' === $url ) {
+			return '';
+		}
+
+		return '<img class="iftp-btn-pay__' . ( $cover ? 'cover' : 'image' ) . '" src="' . esc_url( $url ) . '" alt="" width="48" height="48" loading="lazy" decoding="async" aria-hidden="true">';
 	}
 
 	/**
@@ -1127,7 +1165,13 @@ class ButtonDesign {
 	 * @return array<int, string>
 	 */
 	private static function shared_modifiers( array $design ): array {
-		return $design['full'] ? array( 'iftp-btn-pay__button--full' ) : array();
+		$classes = $design['full'] ? array( 'iftp-btn-pay__button--full' ) : array();
+
+		if ( (int) ( $design['image'] ?? 0 ) > 0 && ! self::is_drawn( $design ) && '' !== self::image_html( $design ) ) {
+			$classes[] = 'iftp-btn-pay__button--image-' . $design['image_place'];
+		}
+
+		return $classes;
 	}
 
 	/**

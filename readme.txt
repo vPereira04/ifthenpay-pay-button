@@ -77,14 +77,15 @@ Optional extras:
 
 * **Connect another plugin:** In the same Connect tab, under Connect another plugin [2], tick the values the other plugin sends and swap each {tag} for that plugin's own merge tag, then copy the Redirect link into its "redirect after submit" setting [2]. Add a Webhook URL to get a signed JSON event when a payment is paid, fails or is cancelled (Zapier, Make, n8n…); Send a test checks it.
 * **Build or edit with AI:** Describe the button, or what to change, in your own words and send; Build with AI on the Buttons screen starts a new one, and Edit with AI in the editor changes this one. Each message is billed to your own AI account [1]. Or start from an idea [2]. The preview is the real pay page, redrawn after every answer, and never takes payments [3]. See it on Desktop or Phone, or at Full page [4] (screenshot 14). A button the AI builds starts switched off, so check its prices, then turn on Take payments.
-* **Default design:** Open Pay Button › Default Design [1]. Start from a look (each one sets the pay page background too), then tweak the colours, shape, fonts, pay page background and Custom CSS [2]. Or click Edit with AI and describe the look in a chat: the AI's version opens here as a draft to check and save [3]. The preview follows every change: checkout, pay page and each popup [4]. Click Save Settings [5] (screenshot 15). The Button tab sets the default button design that every button set to Default design wears.
+* **Discount codes:** Open Pay Button › Discount codes [1]. Click Add a code, or Build with AI to describe the codes you need [2]. Search, filter by kind or status, sort, select several codes, and switch between cards and a list [3]. Each card shows what it takes off and its code: click the code to copy it [4], and use the switch to turn the code on or off [5] (screenshot 15). In Add a code, set a percentage or an amount off, and optionally a smallest total, a limit on uses, a first and last day and the buttons or products it works on; payers type it under the last step of the checkout.
+* **Default design:** Open Pay Button › Default Design [1]. Start from a look (each one sets the pay page background too), then tweak the colours, shape, fonts, pay page background and Custom CSS [2]. Or click Edit with AI and describe the look in a chat: the AI's version opens here as a draft to check and save [3]. The preview follows every change: checkout, pay page and each popup [4]. Click Save Settings [5] (screenshot 16). The Button tab sets the default button design that every button set to Default design wears.
 * **Messages after paying:** In Default Design, open the Messages tab (a button can set its own in its Configuration tab) [1], choose what happens when paid: a popup message, a WordPress page or a custom URL [2]. Write the title and message for each outcome (Paid, Pending, Failed, Cancelled), with tags like {name} or {payment_id} [3].
-* **Texts:** In the Texts tab [1], open a group and rewrite any text the payer reads: buttons, labels, spots, the popup and the error messages, in any language. Blank keeps the original; keep the words in {braces} [1] (screenshot 16).
-* **Links & emails:** In Configuration › Pay links, the Link base is the start of every pay link, e.g. /pay/your-button/; under Advanced there, Make a new secret now cancels the signed links you already shared. In Configuration › Emails, switch on the Proof of payment to the payer and Tell me about every payment [1], open Proof of payment look to dress the PDF proof of payment: its logo, your site's or an image of yours, the business name and details, a title, a message, an optional colour and the barcode [2], and open Payment request email to write the email your customers get from Send payment email, with tags and a live preview [3] (screenshots 17 and 18). Send the weekly summary emails the week's payments every Monday. Click Save Settings to keep them.
+* **Texts:** In the Texts tab [1], open a group and rewrite any text the payer reads: buttons, labels, spots, the popup and the error messages, in any language. Blank keeps the original; keep the words in {braces} [1] (screenshot 17).
+* **Links & emails:** In Configuration › Pay links, the Link base is the start of every pay link, e.g. /pay/your-button/; under Advanced there, Make a new secret now cancels the signed links you already shared. In Configuration › Emails, switch on the Proof of payment to the payer and Tell me about every payment [1], open Proof of payment look to dress the PDF proof of payment: its logo, your site's or an image of yours, the business name and details, a title, a message, an optional colour and the barcode [2], and open Payment request email to write the email your customers get from Send payment email, with tags and a live preview [3] (screenshots 18 and 19). Send the weekly summary emails the week's payments every Monday. Click Save Settings to keep them.
 
-Following your payments: Pay Button › Payments [1] shows Performance over 7 days, 30 days or 12 months and Revenue by method [2], totals by status [3], search, filters, columns and CSV export [4], and New payment to create a payment link for a customer or record one you took another way [5] (screenshot 19). View opens a payment: its amount and status [1], the transaction and the submitted data [2], and actions to change the status, copy the payment link or send the payment email [3] (screenshot 20).
+Following your payments: Pay Button › Payments [1] shows Performance over 7 days, 30 days or 12 months and Revenue by method [2], totals by status [3], search, filters, columns and CSV export [4], and New payment to create a payment link for a customer or record one you took another way [5] (screenshot 20). View opens a payment: its amount and status [1], the transaction and the submitted data [2], and actions to change the status, copy the payment link or send the payment email [3] (screenshot 21).
 
-How a payment works: the payer clicks a pay button on your page (screenshot 21), or opens its pay page, and fills in the checkout (screenshot 22). Continue to payment takes them to ifthenpay's secure page, where they choose a method and pay (screenshot 23). Back on your site, they see the Paid popup, or your page or URL, once ifthenpay confirms the payment (screenshot 24). Screenshot 25 shows it on a phone, and screenshots 26 to 37 show twelve very different looks Checkout design can make.
+How a payment works: the payer clicks a pay button on your page (screenshot 22), or opens its pay page, and fills in the checkout (screenshot 23). With Dark mode on Auto, the checkout turns dark by itself on a dark device (screenshot 24). Continue to payment takes them to ifthenpay's secure page, where they choose a method and pay (screenshot 25). Back on your site, they see the Paid popup, or your page or URL, once ifthenpay confirms the payment (screenshot 26). Screenshot 27 shows it on a phone, light and dark side by side, and screenshots 28 to 39 show twelve very different looks Checkout design can make.
 
 == Frequently Asked Questions ==
 
@@ -223,29 +224,31 @@ All network requests are performed server-side over HTTPS, except the logo image
 12. (Admin Only) Step 13: design the button and save it
 13. (Admin Only) Step 14: what happens after payment
 14. (Admin Only) Optional: build or edit a button with AI
-15. (Admin Only) Default Design › Checkout & pay page: the look of every checkout, pay page and popup
-16. (Admin Only) Configuration › Texts: every word the payer reads, in your own words or language
-17. (Admin Only) Configuration › Emails: the payer's proof of payment, its look and the payment request email
-18. (Admin Only) Configuration › Emails › Proof of payment look: the logo, business details, message, colours and barcode of the PDF proof of payment
-19. (Admin Only) Payments: every payment, its status and the totals
-20. (Admin Only) A payment's details
-21. (Customers Experience) Pay buttons on a page, each with its own design
-22. (Customers Experience) The checkout, here on the button's own pay page
-23. (Customers Experience) ifthenpay's secure payment page
-24. (Customers Experience) The Paid popup back on your site
-25. (Customers Experience) The same checkout on a phone
-26. (Design Example) A football pitch behind the checkout, with suggested amounts
-27. (Design Example) A basketball court behind the checkout: a sports team
-28. (Design Example) Sprinkles on bubblegum pink: a cake shop
-29. (Design Example) Tomatoes, basil and olives with a step badge and priced options: a pizzeria
-30. (Design Example) Soft bubbles and quick amounts: a light-hearted donation page
-31. (Design Example) Picture cards in a sideways row: pick a book cover
-32. (Design Example) A pixel look with a dark panel: a Minecraft server pass
-33. (Design Example) Gold on black with a soft progress: a cause to support
-34. (Design Example) Bright gradient with dots and a hero to pick: a fan club pass
-35. (Design Example) A city video behind a single card: a conference
-36. (Design Example) A video behind the checkout
-37. (Design Example) A running track behind a sign-up form with a t-shirt size: a running team
+15. (Admin Only) Optional: discount codes — a percentage or an amount off, by hand or with AI
+16. (Admin Only) Default Design › Checkout & pay page: the look of every checkout, pay page and popup
+17. (Admin Only) Configuration › Texts: every word the payer reads, in your own words or language
+18. (Admin Only) Configuration › Emails: the payer's proof of payment, its look and the payment request email
+19. (Admin Only) Configuration › Emails › Proof of payment look: the logo, business details, message, colours and barcode of the PDF proof of payment
+20. (Admin Only) Payments: every payment, its status and the totals
+21. (Admin Only) A payment's details
+22. (Customers Experience) Pay buttons on a page, each with its own design
+23. (Customers Experience) The checkout, here on the button's own pay page
+24. (Customers Experience) The same checkout in dark mode, when the payer's device is dark
+25. (Customers Experience) ifthenpay's secure payment page
+26. (Customers Experience) The Paid popup back on your site
+27. (Customers Experience) The same checkout on a phone, light and dark side by side
+28. (Design Example) A football pitch behind the checkout, with suggested amounts
+29. (Design Example) A basketball court behind the checkout: a sports team
+30. (Design Example) Sprinkles on bubblegum pink: a cake shop
+31. (Design Example) Tomatoes, basil and olives with a step badge and priced options: a pizzeria
+32. (Design Example) Soft bubbles and quick amounts: a light-hearted donation page
+33. (Design Example) Picture cards in a sideways row: pick a book cover
+34. (Design Example) A pixel look with a dark panel: a Minecraft server pass
+35. (Design Example) Gold on black with a soft progress: a cause to support
+36. (Design Example) Bright gradient with dots and a hero to pick: a fan club pass
+37. (Design Example) A city video behind a single card: a conference
+38. (Design Example) A video behind the checkout
+39. (Design Example) A running track behind a sign-up form with a t-shirt size: a running team
 
 
 == Changelog ==

@@ -139,7 +139,7 @@ class ButtonRenderer {
 		wp_register_script( self::DROPDOWN_HANDLE, IFTP_BTN_URL . $dropdown_js, array(), Plugin::asset_version( $dropdown_js ), true );
 		$datepicker_js = Plugin::asset_path( 'assets/js/checkout-datepicker.js' );
 		wp_register_script( self::DATEPICKER_HANDLE, IFTP_BTN_URL . $datepicker_js, array(), Plugin::asset_version( $datepicker_js ), true );
-		wp_register_script( self::SCRIPT_HANDLE, IFTP_BTN_URL . $js, array( self::DROPDOWN_HANDLE, self::DATEPICKER_HANDLE, Plugin::METHOD_LOGOS_HANDLE, Plugin::VIDEO_LOOP_HANDLE, Plugin::OPEN_FX_HANDLE ), Plugin::asset_version( $js ), true );
+		wp_register_script( self::SCRIPT_HANDLE, IFTP_BTN_URL . $js, array( self::DROPDOWN_HANDLE, self::DATEPICKER_HANDLE, Plugin::METHOD_LOGOS_HANDLE, Plugin::VIDEO_LOOP_HANDLE, Plugin::OPEN_FX_HANDLE, Plugin::SHADER_HANDLE ), Plugin::asset_version( $js ), true );
 	}
 
 	/**

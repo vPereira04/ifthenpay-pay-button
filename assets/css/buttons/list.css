@@ -1244,3 +1244,23 @@ body.iftp-btn-screen .iftp-btn-bbatch__link {
 	outline: var(--s-focus-w, 2px) solid var(--s-focus-c, var(--iftp-brand));
 	outline-offset: 2px;
 }
+
+/* --------------------------------------------------------------------------
+   Light on the browser: a card that is off screen isn't laid out, painted or animated (each one holds a live
+   button), and it keeps the height it last had so the scrollbar doesn't jump.
+   -------------------------------------------------------------------------- */
+.iftp-btn-bcard {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 380px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	body.iftp-btn-screen *,
+	body.iftp-btn-screen *::before,
+	body.iftp-btn-screen *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

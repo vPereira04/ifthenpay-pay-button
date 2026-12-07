@@ -218,7 +218,7 @@ class ButtonsPage {
 				'lookWidths'   => CheckoutLook::WIDTHS,
 				'lookSkins'    => CheckoutLook::card_skins(),
 				'siteLook'     => self::site_look_for_js(),
-				'siteDesign'   => $this->checkout_settings->get_button_design(),
+				'siteDesign'   => $this->site_design_for_js(),
 				'advanced'     => Advanced::script_data( wp_create_nonce( self::AJAX_NONCE ) ),
 				'sample'       => CheckoutSettingsPage::sample_values(),
 				'i18n'         => array(
@@ -282,6 +282,7 @@ class ButtonsPage {
 					'unsaved'     => __( 'You have unsaved changes. Leave anyway?', 'ifthenpay-pay-button' ),
 					'pickImage'   => __( 'Pay page background', 'ifthenpay-pay-button' ),
 					'useImage'    => __( 'Use this image', 'ifthenpay-pay-button' ),
+					'pickButtonImage' => __( 'Button picture', 'ifthenpay-pay-button' ),
 					'pickVideo'   => __( 'Pay page video', 'ifthenpay-pay-button' ),
 					'useVideo'    => __( 'Use this video', 'ifthenpay-pay-button' ),
 					'fb'          => array(
@@ -1517,5 +1518,17 @@ class ButtonsPage {
 
 		/* translators: 1: smallest amount, 2: largest amount */
 		return sprintf( __( '%1$s – %2$s', 'ifthenpay-pay-button' ), CheckoutService::format_money( $button->config['min'] ), CheckoutService::format_money( $button->config['max'] ) );
+	}
+
+	/**
+	 * The site's default button design for the editor's script, with its picture's address next to the picture's id.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function site_design_for_js(): array {
+		$design = $this->checkout_settings->get_button_design();
+		$url    = $design['image'] > 0 ? wp_get_attachment_image_url( $design['image'], 'large' ) : false;
+
+		return $design + array( 'image_url' => is_string( $url ) ? $url : '' );
 	}
 }

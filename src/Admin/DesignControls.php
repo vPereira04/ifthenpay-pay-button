@@ -461,6 +461,40 @@ class DesignControls {
 					</span>
 				</fieldset>
 
+				<div class="iftp-btn-field iftp-btn-design__wide">
+					<span class="iftp-btn-field__label"><?php esc_html_e( 'Picture', 'ifthenpay-pay-button' ); ?></span>
+					<?php
+					$picture     = $design['image'] > 0 ? wp_get_attachment_image_url( $design['image'], 'thumbnail' ) : false;
+					$picture_big = $design['image'] > 0 ? wp_get_attachment_image_url( $design['image'], 'large' ) : false;
+					?>
+					<div class="iftp-btn-imagepick">
+						<span class="iftp-btn-imagepick__thumb" data-iftp-btnimg-thumb<?php echo is_string( $picture ) ? ' style="background-image: url(' . esc_url( $picture ) . ')"' : ''; ?>></span>
+						<button type="button" class="iftp-btn-btn iftp-btn-btn--secondary" data-iftp-btnimg-pick><?php esc_html_e( 'Upload or choose a picture', 'ifthenpay-pay-button' ); ?></button>
+						<button type="button" class="iftp-btn-btn iftp-btn-btn--link" data-iftp-btnimg-clear<?php echo is_string( $picture ) ? '' : ' hidden'; ?>><?php esc_html_e( 'Remove', 'ifthenpay-pay-button' ); ?></button>
+						<input type="hidden" name="<?php echo esc_attr( $this->name( 'image' ) ); ?>" value="<?php echo esc_attr( (string) $design['image'] ); ?>" data-iftp-design="image" data-url="<?php echo esc_attr( is_string( $picture_big ) ? $picture_big : '' ); ?>" />
+					</div>
+					<p class="iftp-btn-field__help"><?php esc_html_e( 'A logo, a product or a face on the button. Not used by the drawn Advanced designs.', 'ifthenpay-pay-button' ); ?></p>
+				</div>
+
+				<fieldset class="iftp-btn-field iftp-btn-design__wide">
+					<legend class="iftp-btn-field__label"><?php esc_html_e( 'Picture goes', 'ifthenpay-pay-button' ); ?></legend>
+					<span class="iftp-btn-seg">
+						<?php
+						$places = array(
+							'left'  => __( 'Before the text', 'ifthenpay-pay-button' ),
+							'right' => __( 'After the text', 'ifthenpay-pay-button' ),
+							'cover' => __( 'Fills the button', 'ifthenpay-pay-button' ),
+						);
+						foreach ( $places as $place => $place_label ) :
+							?>
+							<label class="iftp-btn-seg__option">
+								<input type="radio" name="<?php echo esc_attr( $this->name( 'image_place' ) ); ?>" value="<?php echo esc_attr( $place ); ?>" <?php checked( $design['image_place'], $place ); ?> data-iftp-design="image_place" />
+								<span><?php echo esc_html( $place_label ); ?></span>
+							</label>
+						<?php endforeach; ?>
+					</span>
+				</fieldset>
+
 				<fieldset class="iftp-btn-field iftp-btn-design__wide">
 					<legend class="iftp-btn-field__label"><?php esc_html_e( 'Width', 'ifthenpay-pay-button' ); ?></legend>
 					<span class="iftp-btn-seg">

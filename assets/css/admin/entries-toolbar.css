@@ -526,7 +526,7 @@ body.iftp-btn-screen .iftp-btn-presets__link {
 	font-size: 12px;
 	font-weight: 600;
 	text-decoration: none;
-	transition: all var(--iftp-fast) var(--iftp-ease);
+	transition: color var(--iftp-fast) var(--iftp-ease), background-color var(--iftp-fast) var(--iftp-ease), border-color var(--iftp-fast) var(--iftp-ease), box-shadow var(--iftp-fast) var(--iftp-ease), opacity var(--iftp-fast) var(--iftp-ease), transform var(--iftp-fast) var(--iftp-ease);
 }
 
 body.iftp-btn-screen .iftp-btn-presets__link:hover,

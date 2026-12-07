@@ -354,6 +354,8 @@
 			size: pick( 'size' ) || 'md',
 			icon: pick( 'icon' ) || 'none',
 			iconStyle: pick( 'icon_style' ) || 'outline',
+			imageUrl: parseInt( pick( 'image' ), 10 ) ? ( form.querySelector( '[data-iftp-design="image"]' ).dataset.url || '' ) : '',
+			imagePlace: pick( 'image_place' ) || 'left',
 			full: pick( 'full' ) === '1',
 			shadow: !! pick( 'shadow' ),
 			effect: pick( 'effect' ) || 'none',
@@ -400,6 +402,8 @@
 			size: stored.size,
 			icon: stored.icon,
 			iconStyle: stored.icon_style || 'outline',
+			imageUrl: stored.image_url || '',
+			imagePlace: stored.image_place || 'left',
 			// wp_localize_script() turns false into '' and true into '1'.
 			full: !! stored.full,
 			shadow: !! stored.shadow,
@@ -507,6 +511,17 @@
 			classes.push( 'iftp-btn-pay__button--full' );
 		}
 
+		// Same as ButtonDesign::image_html(): beside the text, or filling the button.
+		const picture = design.imageUrl && design.source !== 'advanced' && design.source !== 'code' ? document.createElement( 'img' ) : null;
+
+		if ( picture ) {
+			classes.push( 'iftp-btn-pay__button--image-' + design.imagePlace );
+			picture.className = design.imagePlace === 'cover' ? 'iftp-btn-pay__cover' : 'iftp-btn-pay__image';
+			picture.src = design.imageUrl;
+			picture.alt = '';
+			picture.setAttribute( 'aria-hidden', 'true' );
+		}
+
 		button.className = classes.join( ' ' );
 		text.className = 'iftp-btn-pay__label';
 		text.textContent = label;
@@ -526,6 +541,14 @@
 				button.appendChild( icon );
 			} else {
 				button.insertBefore( icon, text );
+			}
+		}
+
+		if ( picture ) {
+			if ( design.imagePlace === 'right' ) {
+				button.appendChild( picture );
+			} else {
+				button.insertBefore( picture, button.firstChild );
 			}
 		}
 
@@ -751,6 +774,47 @@
 				borderOut.textContent = ( i18n.px || '%d px' ).replace( '%d', design.borderWidth );
 			}
 		};
+
+		// The picture on the button: the media library, like the checkout's background image.
+		const imagePick = form.querySelector( '[data-iftp-btnimg-pick]' );
+		const imageClear = form.querySelector( '[data-iftp-btnimg-clear]' );
+		const imageThumb = form.querySelector( '[data-iftp-btnimg-thumb]' );
+		const imageField = form.querySelector( '[data-iftp-design="image"]' );
+		let imageFrame = null;
+
+		const setPicture = function ( id, full, small ) {
+			imageField.value = id;
+			imageField.dataset.url = full;
+			imageThumb.style.backgroundImage = small ? 'url("' + small.replace( /["\\]/g, '' ) + '")' : '';
+			imageClear.hidden = ! parseInt( id, 10 );
+			imageField.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+		};
+
+		if ( imagePick && imageField && window.wp && window.wp.media ) {
+			imagePick.addEventListener( 'click', function () {
+				if ( ! imageFrame ) {
+					imageFrame = window.wp.media( {
+						title: i18n.pickButtonImage || 'Button picture',
+						button: { text: i18n.useImage || 'Use this picture' },
+						library: { type: 'image' },
+						multiple: false,
+					} );
+
+					imageFrame.on( 'select', function () {
+						const chosen = imageFrame.state().get( 'selection' ).first().toJSON();
+						const sizes = chosen.sizes || {};
+
+						setPicture( String( chosen.id ), ( sizes.large || chosen ).url, ( sizes.thumbnail || sizes.medium || chosen ).url );
+					} );
+				}
+
+				imageFrame.open();
+			} );
+
+			imageClear.addEventListener( 'click', function () {
+				setPicture( '0', '', '' );
+			} );
+		}
 
 		form.addEventListener( 'input', perFrame( sync ) );
 		form.addEventListener( 'change', sync );

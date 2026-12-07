@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * A handful of base choices (colours, corners, field style, width, backdrop) that become CSS variables over
  * checkout.css's tokens; the shades in between are mixed in CSS from these. Then the merchant's own CSS, last.
  *
- * @phpstan-type Look array{accent: string, accent_text: string, surface: string, ink: string, radius: int, field_radius: int, fields: string, frame: string, card_skin: string, card_skin_strength: int, font: string, width: string, backdrop: string, anim: string, paid: string, pending: string, failed: string, popup_icon: string, popup_align: string, steps: string, logos: bool, secure: bool, pay_bg: string, pay_color: string, pay_image: int, pay_dim: int, pay_logo: bool, pay_mark: string, pay_mark_id: int, pay_mark_place: string, pay_mark_size: int, pay_back: bool, pay_grad: string, pay_color2: string, pay_fx: string, pay_fx_size: int, pay_fx_strength: int, pay_fx_still: bool, pay_blur_type: string, pay_blur: int, pay_video_src: string, pay_video: int, pay_video_url: string, pay_video_blur: int, pay_video_loop: string, pay_video_start: int, pay_video_end: int, card_opacity: int, card_blur: int, dark: string, dark_surface: string, dark_ink: string, dark_accent: string, dark_page: string, scene: bool, css: string}
+ * @phpstan-type Look array{accent: string, accent_text: string, surface: string, ink: string, radius: int, field_radius: int, fields: string, frame: string, card_skin: string, card_skin_strength: int, font: string, width: string, backdrop: string, anim: string, paid: string, pending: string, failed: string, popup_icon: string, popup_align: string, steps: string, logos: bool, secure: bool, pay_bg: string, pay_shader: string, form_flow: string, form_scroll: bool, glass_style: string, pay_color: string, pay_image: int, pay_dim: int, pay_logo: bool, pay_mark: string, pay_mark_id: int, pay_mark_place: string, pay_mark_size: int, pay_back: bool, pay_grad: string, pay_color2: string, pay_fx: string, pay_fx_size: int, pay_fx_strength: int, pay_fx_still: bool, pay_blur_type: string, pay_blur: int, pay_video_src: string, pay_video: int, pay_video_url: string, pay_video_blur: int, pay_video_loop: string, pay_video_start: int, pay_video_end: int, card_opacity: int, card_blur: int, dark: string, dark_surface: string, dark_ink: string, dark_accent: string, dark_page: string, scene: bool, css: string}
  */
 class CheckoutLook {
 
@@ -56,7 +56,10 @@ class CheckoutLook {
 	public const POPUP_ICONS  = array( 'soft', 'solid' );
 	public const POPUP_ALIGNS = array( 'center', 'left' );
 	public const STEP_STYLES  = array( 'bars', 'labels', 'line', 'numbers', 'dots', 'ring', 'text', 'chevrons', 'stairs', 'pills', 'counter', 'gauge', 'pixel', 'pizza' );
-	public const PAY_BGS      = array( 'glow', 'plain', 'gradient', 'image', 'video', 'none' );
+	public const PAY_BGS      = array( 'glow', 'plain', 'gradient', 'shader', 'image', 'video', 'none' );
+	public const SHADERS      = array( 'aurora', 'silk', 'plasma', 'nebula' );
+	public const FORM_FLOWS   = array( 'fade', 'slide' );
+	public const GLASS_STYLES = array( 'frost', 'liquid' );
 	public const PAY_GRADS    = array( 'soft', 'aurora', 'diagonal' );
 	// Effects no longer offered in the picker. They still draw, so a button that already uses one keeps its look.
 	public const RETIRED_FX  = array( 'pizza', 'code', 'diner', 'ecg', 'waveform', 'court', 'track', 'pitch', 'sky', 'gingham' );
@@ -113,6 +116,10 @@ class CheckoutLook {
 			'pay_mark_place'     => 'above',
 			'pay_mark_size'      => 160,
 			'pay_back'           => true,
+			'pay_shader'         => 'aurora',
+			'form_flow'          => 'fade',
+			'form_scroll'        => false,
+			'glass_style'        => 'frost',
 			'pay_grad'           => 'soft',
 			'pay_color2'         => '',
 			'pay_fx'             => 'none',
@@ -786,7 +793,17 @@ class CheckoutLook {
 	 * @phpstan-param Look $look
 	 */
 	public static function anim_class( array $look ): string {
-		return 'iftp-btn-anim--' . $look['anim'];
+		return 'iftp-btn-anim--' . $look['anim'] . self::flow_classes( $look );
+	}
+
+	/**
+	 * The classes that pick how the form's pages move and whether the fields react to scrolling, and the glass.
+	 *
+	 * @param array<string, mixed> $look A sanitized look.
+	 * @phpstan-param Look $look
+	 */
+	public static function flow_classes( array $look ): string {
+		return ' iftp-btn-flow--' . $look['form_flow'] . ( $look['form_scroll'] ? ' iftp-btn-scrollfx' : '' ) . ( 'liquid' === $look['glass_style'] && $look['card_opacity'] < 100 && 'none' === $look['card_skin'] ? ' iftp-btn-card--liquid' : '' );
 	}
 
 	/**
@@ -887,6 +904,9 @@ class CheckoutLook {
 			$look['pay_mark'] = 'site';
 		}
 
+		$look['pay_shader']      = $choice( 'pay_shader', self::SHADERS, $look['pay_shader'] );
+		$look['form_flow']       = $choice( 'form_flow', self::FORM_FLOWS, $look['form_flow'] );
+		$look['glass_style']     = $choice( 'glass_style', self::GLASS_STYLES, $look['glass_style'] );
 		$look['pay_grad']        = $choice( 'pay_grad', self::PAY_GRADS, $look['pay_grad'] );
 		$look['pay_fx']          = $choice( 'pay_fx', self::PAY_FX, $look['pay_fx'] );
 		$look['pay_blur_type']   = $choice( 'pay_blur_type', self::PAY_BLURS, $look['pay_blur_type'] );
@@ -930,7 +950,7 @@ class CheckoutLook {
 			$look['pay_bg'] = 'glow';
 		}
 
-		foreach ( array( 'logos', 'secure', 'pay_logo', 'pay_back', 'pay_fx_still', 'scene' ) as $flag ) {
+		foreach ( array( 'logos', 'secure', 'pay_logo', 'pay_back', 'pay_fx_still', 'scene', 'form_scroll' ) as $flag ) {
 			if ( array_key_exists( $flag, $input ) ) {
 				$look[ $flag ] = ! empty( $input[ $flag ] );
 			}
@@ -1073,7 +1093,7 @@ class CheckoutLook {
 			'--iftp-backdrop-blur'   => $backdrops[ $look['backdrop'] ][1],
 			'--iftp-result-align'    => 'left' === $look['popup_align'] ? 'start' : 'center',
 			// A see-through card: frosted behind, a fine light edge, and no opaque scroll shading inside.
-			'--iftp-card-filter'     => $glass && $look['card_blur'] > 0 ? 'blur(' . $look['card_blur'] . 'px) saturate(1.6)' : 'none',
+			'--iftp-card-filter'     => $glass && $look['card_blur'] > 0 ? 'blur(' . $look['card_blur'] . 'px) ' . ( 'liquid' === $look['glass_style'] ? 'saturate(1.9) brightness(1.06) contrast(1.04)' : 'saturate(1.6)' ) : 'none',
 			'--iftp-card-ring'       => array() !== $ring ? implode( ', ', $ring ) : '0 0 #0000',
 			// The inset part again, drawn over the card's content: the scrolling body would otherwise hide it on both sides.
 			'--iftp-card-ring-in'    => array() !== $inset ? implode( ', ', $inset ) : '0 0 #0000',
@@ -1574,7 +1594,7 @@ class CheckoutLook {
 	 * @phpstan-param Look $look
 	 */
 	public static function page_classes( array $look ): string {
-		return sprintf( 'iftp-btn-pagebg--%1$s iftp-btn-pagegrad--%2$s iftp-btn-pagefx--%3$s iftp-btn-pageblur--%4$s', $look['pay_bg'], $look['pay_grad'], $look['pay_fx'], $look['pay_blur_type'] ) . ( $look['pay_fx_still'] ? ' iftp-btn-pagestill' : '' );
+		return sprintf( 'iftp-btn-pagebg--%1$s iftp-btn-pagegrad--%2$s iftp-btn-pagefx--%3$s iftp-btn-pageblur--%4$s iftp-btn-pageshader--%5$s', $look['pay_bg'], $look['pay_grad'], $look['pay_fx'], $look['pay_blur_type'], $look['pay_shader'] ) . ( $look['pay_fx_still'] ? ' iftp-btn-pagestill' : '' );
 	}
 
 	/**

@@ -366,3 +366,74 @@ body.iftp-btn-screen .iftp-btn-codecards .iftp-btn-stub__code {
 body.iftp-btn-screen .iftp-btn-codecards .iftp-btn-bcard--off .iftp-btn-stub {
 	filter: grayscale(1) drop-shadow(0 6px 7px rgb(18 26 44 / 28%));
 }
+
+/* Grid cards: no ticket shape. The discount is plain big type and the code a dashed coupon chip under it, on a stage
+   with a faint blue glow. The list view keeps the small ticket above. */
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-codestage {
+	background:
+		radial-gradient(120% 90% at 50% 0, rgb(0 99 160 / 10%), transparent 70%),
+		var(--s-canvas, var(--iftp-inset));
+}
+
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-stub {
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	color: var(--iftp-brand);
+	filter: none;
+}
+
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-stub__off,
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-stub__code {
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	-webkit-mask: none;
+	mask: none;
+}
+
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-stub__off {
+	flex-direction: row;
+	align-items: baseline;
+	justify-content: center;
+	gap: 8px;
+	padding: 0;
+}
+
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-stub__off strong {
+	font-size: 38px;
+	line-height: 1;
+}
+
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-stub__off em {
+	margin: 0;
+	font-size: 12px;
+	opacity: 0.7;
+}
+
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-stub__code {
+	max-width: 100%;
+	padding: 7px 14px;
+	border: 1.5px dashed rgb(0 99 160 / 45%);
+	border-radius: 999px;
+	background: rgb(255 255 255 / 55%);
+	color: var(--s-ink, #121a2c);
+	transition: background 0.15s, border-color 0.15s;
+}
+
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-stub__code:hover,
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-stub__code:focus-visible {
+	border-color: var(--iftp-brand);
+	border-style: solid;
+	background: #fff;
+	box-shadow: none;
+}
+
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-stub__text {
+	font-size: 16px;
+}
+
+body.iftp-btn-screen .iftp-btn-codecards:not(.iftp-btn-bcards--list) .iftp-btn-bcard--off .iftp-btn-stub {
+	filter: grayscale(1);
+}

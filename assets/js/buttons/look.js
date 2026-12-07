@@ -1007,7 +1007,7 @@
 				'--iftp-submit-clip': read( 'fields' ) === 'stamp' ? 'padding-box' : 'border-box',
 				'--iftp-sheet-w': ( ( config.lookWidths || {} )[ read( 'width' ) ] || 440 ) + 'px',
 				'--iftp-result-align': read( 'popup_align' ) === 'left' ? 'start' : 'center',
-				'--iftp-card-filter': card < 100 && glassBlur > 0 ? 'blur(' + glassBlur + 'px) saturate(1.6)' : 'none',
+				'--iftp-card-filter': card < 100 && glassBlur > 0 ? 'blur(' + glassBlur + 'px) ' + ( read( 'glass_style' ) === 'liquid' ? 'saturate(1.9) brightness(1.06) contrast(1.04)' : 'saturate(1.6)' ) : 'none',
 				'--iftp-card-ring': cardRing( card ),
 				'--iftp-card-ring-in': joinRing( cardRingParts( card ).filter( function ( shadow ) {
 					return shadow.indexOf( 'inset' ) === 0;
@@ -1105,7 +1105,12 @@
 				pageLayer.style.setProperty( '--iftp-page-crystal', Math.round( crystalSize * zoom ) + 'px' );
 				pageLayer.style.setProperty( '--iftp-page-blur', Math.round( ( parseInt( read( 'pay_blur' ), 10 ) || 0 ) * zoom ) + 'px' );
 				pageLayer.style.setProperty( '--iftp-page-blur-filter', vars[ '--iftp-page-blur-filter' ].replace( /blur\(\d+px\)/, 'blur(' + Math.round( ( parseInt( read( 'pay_blur' ), 10 ) || 0 ) * zoom ) + 'px)' ) );
-				pageLayer.className = 'iftp-btn-look-preview__pagebg iftp-btn-pagebg--' + background + ' iftp-btn-pagegrad--' + ( read( 'pay_grad' ) || 'soft' ) + ' iftp-btn-pagefx--' + ( read( 'pay_fx' ) || 'none' ) + ' iftp-btn-pageblur--' + blurType + ( read( 'pay_fx_still' ) ? ' iftp-btn-pagestill' : '' );
+				pageLayer.className = 'iftp-btn-look-preview__pagebg iftp-btn-pagebg--' + background + ' iftp-btn-pagegrad--' + ( read( 'pay_grad' ) || 'soft' ) + ' iftp-btn-pagefx--' + ( read( 'pay_fx' ) || 'none' ) + ' iftp-btn-pageblur--' + blurType + ' iftp-btn-pageshader--' + ( read( 'pay_shader' ) || 'aurora' ) + ( read( 'pay_fx_still' ) ? ' iftp-btn-pagestill' : '' );
+
+				if ( window.iftpBtnShader ) {
+					window.iftpBtnShader.scan( pageLayer );
+				}
+
 				// Only while the background is on show, so a hidden preview doesn't keep a video playing.
 				showVideo( pageLayer, background === 'video' && ( view === 'page' || read( 'scene' ) ) ? video : null );
 			}
@@ -1200,6 +1205,9 @@
 			stage.style.setProperty( '--iftp-stage-backdrop', backdrop[ 0 ] );
 			stage.style.setProperty( '--iftp-stage-blur', backdrop[ 1 ] );
 			frame.classList.toggle( 'is-theme-font', read( 'font' ) === 'theme' );
+			frame.classList.toggle( 'iftp-btn-flow--slide', read( 'form_flow' ) === 'slide' );
+			frame.classList.toggle( 'iftp-btn-scrollfx', !! read( 'form_scroll' ) );
+			frame.classList.toggle( 'iftp-btn-card--liquid', read( 'glass_style' ) === 'liquid' && card < 100 && read( 'card_skin' ) === 'none' );
 
 			frame.querySelectorAll( '[data-iftp-look-result]' ).forEach( function ( sheet ) {
 				sheet.classList.toggle( 'iftp-btn-result--solid', read( 'popup_icon' ) === 'solid' );

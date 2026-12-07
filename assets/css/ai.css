@@ -1040,10 +1040,15 @@ span.iftp-btn-studio__chat-open {
 	height: 340px;
 	margin: -170px 0 0 -170px;
 	border-radius: 50%;
-	background: conic-gradient(from 0deg, var(--iftp-ai-from), var(--iftp-ai-to), #ff7eb6, #ffc371, var(--iftp-ai-from));
-	filter: blur(70px);
-	opacity: 0.35;
-	animation: iftp-ai-orb 6s linear infinite;
+	/* Soft blobs painted as gradients: a blur() filter on a spinning layer is redrawn every frame, this is only turned. */
+	background:
+		radial-gradient(closest-side at 30% 35%, var(--iftp-ai-from), transparent),
+		radial-gradient(closest-side at 70% 62%, var(--iftp-ai-to), transparent),
+		radial-gradient(closest-side at 58% 18%, #ff7eb6, transparent 80%),
+		radial-gradient(closest-side at 25% 78%, #ffc371, transparent 80%);
+	opacity: 0.4;
+	will-change: transform;
+	animation: iftp-ai-orb 9s linear infinite;
 }
 
 .iftp-btn-studio__ghost {

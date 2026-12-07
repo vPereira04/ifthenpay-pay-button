@@ -748,8 +748,8 @@ fieldset .iftp-btn-form__help {
 	justify-self: start;
 	margin: 8px 0 0;
 	padding: 3px 10px;
-	color: color-mix(in srgb, var(--iftp-pending) 62%, var(--iftp-ink));
-	background: var(--iftp-pending-bg);
+	color: color-mix(in srgb, var(--iftp-brand) 72%, var(--iftp-ink));
+	background: color-mix(in srgb, var(--iftp-brand) 14%, var(--iftp-surface));
 	border-radius: 999px;
 	font-size: 13px;
 	font-weight: 650;

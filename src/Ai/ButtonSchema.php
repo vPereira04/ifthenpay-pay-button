@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class ButtonSchema {
 
 	// Look keys the chat may set; the rest (images, video, CSS, popup colours) stay as they are.
-	private const LOOK_KEYS = array( 'accent', 'surface', 'ink', 'radius', 'field_radius', 'fields', 'font', 'width', 'backdrop', 'steps', 'dark', 'pay_bg', 'pay_color', 'pay_grad', 'pay_color2', 'pay_fx', 'pay_fx_size', 'pay_fx_strength', 'pay_fx_still', 'card_opacity', 'card_blur', 'scene', 'pay_logo', 'dark_surface', 'dark_ink', 'dark_accent', 'card_skin', 'card_skin_strength', 'pay_mark_place', 'pay_mark_size' );
+	private const LOOK_KEYS = array( 'accent', 'surface', 'ink', 'radius', 'field_radius', 'fields', 'font', 'width', 'backdrop', 'steps', 'dark', 'pay_bg', 'pay_shader', 'glass_style', 'form_flow', 'form_scroll', 'pay_color', 'pay_grad', 'pay_color2', 'pay_fx', 'pay_fx_size', 'pay_fx_strength', 'pay_fx_still', 'card_opacity', 'card_blur', 'scene', 'pay_logo', 'dark_surface', 'dark_ink', 'dark_accent', 'card_skin', 'card_skin_strength', 'pay_mark_place', 'pay_mark_size' );
 
 	private const DESIGN_KEYS = array( 'source', 'variant', 'color', 'color2', 'text', 'radius', 'border_width', 'border_style', 'border_color', 'size', 'full', 'icon', 'icon_style', 'shadow', 'effect', 'attention', 'upper', 'logos', 'still', 'font' );
 
@@ -260,7 +260,7 @@ class ButtonSchema {
 						'dark_surface'       => self::text( 'The card\'s background in dark mode as #rrggbb. Default is a navy; set it when the merchant asks for another dark: neutral charcoal or black (#121212, #18181b, #0e0e10) is the safe choice, a warm near-black (#14110f) suits luxury.' ),
 						'dark_ink'           => self::text( 'The text colour in dark mode as #rrggbb, light enough to read on dark_surface (e.g. #f4f1ea).' ),
 						'dark_accent'        => self::text( 'The accent in dark mode as #rrggbb, or "" to keep the accent. Set it when the accent is too dark to show on dark_surface (e.g. gold #d4af37 on black).' ),
-						'pay_bg'             => self::choice( CheckoutLook::PAY_BGS, 'The pay page background: glow (soft accent light), plain (pay_color), gradient (pay_color into pay_color2), none (the checkout opens over the website, which is blurred and darkened; the standalone pay page is plain dark). image and video only when the button already has one; you can\'t add media.' ),
+						'pay_bg'             => self::choice( CheckoutLook::PAY_BGS, 'The pay page background: glow (soft accent light), plain (pay_color), gradient (pay_color into pay_color2), shader (a live GPU background drawn in the accent colours; pick it with pay_shader), none (the checkout opens over the website, which is blurred and darkened; the standalone pay page is plain dark). image and video only when the button already has one; you can\'t add media.' ),
 						'pay_color'          => $maybe,
 						'pay_grad'           => self::choice( CheckoutLook::PAY_GRADS, 'Gradient style: soft, aurora or diagonal.' ),
 						'pay_color2'         => $maybe,
@@ -269,6 +269,10 @@ class ButtonSchema {
 						'pay_fx_strength'    => self::integer( 'Pattern strength, 0 to 100.' ),
 						'pay_fx_still'       => self::flag( 'Hold the pattern still. true keeps it frozen (lighter on older phones); false lets it move (liquid, mesh, tide, rings, bokeh, waves, rays, spotlight, starlight, satin, confetti, hexagons, diamonds, scales, chevrons, bubbles and fireflies come alive). Payers who ask their device for less motion always get it still.' ),
 						'card_opacity'       => self::integer( 'Card opacity, 0 to 100. Below 100 the card turns to frosted glass over the background; 70 to 92 reads best.' ),
+						'pay_shader'         => self::choice( CheckoutLook::SHADERS, 'Which live shader the pay page draws when pay_bg is shader: aurora (swaying ribbons of light), silk (folds of cloth), plasma (melting blobs), nebula (slow clouds of colour).' ),
+						'glass_style'        => self::choice( CheckoutLook::GLASS_STYLES, 'frost is plain frosted glass; liquid adds a lit edge, a fine grain and a light that follows the pointer. Only shows when card_opacity is under 100.' ),
+						'form_flow'          => self::choice( CheckoutLook::FORM_FLOWS, 'How a multi-page form changes page: fade, or slide sideways like a carousel.' ),
+						'form_scroll'        => self::flag( 'Fields ease in as they scroll into view on a long page of the form.' ),
 						'card_blur'          => self::integer( 'How much the glass card blurs what is behind it, 0 to 40 px; 14 to 20 is usual. Only matters below 100 opacity.' ),
 						'scene'              => self::flag( 'Open the checkout full screen on the pay page background, instead of a popup over the page.' ),
 						'pay_logo'           => self::flag( 'Show the site logo, or the merchant\'s own picture, with the card on the pay page.' ),

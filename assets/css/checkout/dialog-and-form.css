@@ -1407,3 +1407,106 @@ html:has(.iftp-btn-sheet[open]) body {
 	font-variant-numeric: tabular-nums;
 }
 
+
+/* --------------------------------------------------------------------------
+   Sideways pages (look: "Pages slide sideways"). checkout.js lays the pages side by side in one grid cell and
+   gives each one --iftp-i, how many pages it is from the current one; the form slides along. A page that has gone
+   away is_away: it takes no room and can't be tabbed into.
+   -------------------------------------------------------------------------- */
+.iftp-btn-flow--slide .iftp-btn-form__body.is-sliding {
+	display: grid;
+	overflow-x: hidden;
+}
+
+.iftp-btn-flow--slide .is-sliding > .iftp-btn-form__step {
+	grid-area: 1 / 1;
+	min-width: 0;
+	transform: translate3d(calc(var(--iftp-i, 0) * 108%), 0, 0);
+	transition: transform 460ms cubic-bezier(0.22, 0.9, 0.25, 1), opacity 320ms ease;
+	will-change: transform;
+}
+
+.iftp-btn-flow--slide .is-sliding > .iftp-btn-form__step:not(.is-here) {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.iftp-btn-flow--slide .is-sliding > .iftp-btn-form__step.is-here {
+	opacity: 1;
+}
+
+.iftp-btn-flow--slide .is-sliding > .iftp-btn-form__step.is-away {
+	height: 0;
+	overflow: hidden;
+	visibility: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll effect (look: "Fields rise as you scroll"): each field eases in as it enters the scrolling form, and the
+   scrolling edges fade. Scroll-driven animations only; a browser without them just shows the form as it is.
+   -------------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+
+	.iftp-btn-scrollfx .iftp-btn-form__body {
+		scroll-padding-block: 12px;
+	}
+
+	.iftp-btn-scrollfx .iftp-btn-form__step > * {
+		animation: iftp-btn-scroll-in linear both;
+		animation-timeline: view(block);
+		animation-range: entry 0% entry 70%;
+	}
+
+	/* The first screenful is already in, so nothing waits for a scroll. */
+	.iftp-btn-scrollfx .iftp-btn-form__step > .iftp-btn-form__summary {
+		animation: none;
+	}
+
+	@keyframes iftp-btn-scroll-in {
+
+		from {
+			opacity: 0;
+			transform: translateY(26px) scale(0.96);
+		}
+
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Liquid glass (look: "Glass: liquid"). On top of the frost and blur: a bright edge that is lit from the top and
+   fades along the sides, a soft body shadow, a fine grain so the blur doesn't look flat, and a light that follows the
+   pointer (shader-bg.js sets --iftp-gx and --iftp-gy). All of it is plain paint, so it costs no more than the blur.
+   -------------------------------------------------------------------------- */
+.iftp-btn-card--liquid.iftp-btn-sheet:not(.iftp-btn-sheet--scene),
+.iftp-btn-card--liquid.iftp-btn-sheet--scene > .iftp-btn-form,
+.iftp-btn-card--liquid.iftp-btn-page-body .iftp-btn-form,
+.iftp-btn-card--liquid > .iftp-btn-look-preview__sheet > .iftp-btn-form {
+	background-image:
+		radial-gradient(120% 80% at var(--iftp-gx, 20%) var(--iftp-gy, -10%), rgb(255 255 255 / 34%), transparent 55%),
+		linear-gradient(140deg, rgb(255 255 255 / 22%), rgb(255 255 255 / 3%) 42%, rgb(255 255 255 / 12%)),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+	box-shadow:
+		var(--iftp-card-ring, 0 0 #0000),
+		inset 0 1.5px 0 rgb(255 255 255 / 70%),
+		inset 0 0 0 1px rgb(255 255 255 / 20%),
+		inset 0 -22px 34px -22px rgb(255 255 255 / 30%),
+		inset 14px 0 28px -22px rgb(255 255 255 / 22%),
+		0 30px 70px -24px rgb(0 0 0 / 38%),
+		0 6px 18px -8px rgb(0 0 0 / 20%);
+	-webkit-backdrop-filter: var(--iftp-card-filter, none);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.iftp-btn-flow--slide .is-sliding > .iftp-btn-form__step {
+		transition: none;
+	}
+
+	.iftp-btn-scrollfx .iftp-btn-form__step > * {
+		animation: none;
+	}
+}

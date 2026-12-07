@@ -219,10 +219,18 @@ A button the AI builds starts switched off, so check its prices, then turn on Ta
 
 #### Optional — Discount codes, by hand or with AI
 
-1. Open **Pay Button › Discount codes** and click **Add a code**. Set a percentage or an amount off, and optionally a smallest total, a limit on uses, a first and last day (the last day counts to its end), and the buttons, or products, it works on.
-2. Payers see **Have a discount code?** under the last step of the checkout once a code can be used on that button: it has started, has not ended, is switched on and is not used up. A payment that fails or expires gives its use back, and payments made from a preview are tests that never take a use.
-3. Select several codes to switch them on or off or delete them; your picks stay when you change page.
-4. With your own AI connected, **Build with AI** (on the header, on the last card, or in a code's menu as **Edit with AI**) opens a chat with your saved chats beside it. Say what you need, review the proposed codes as tickets (for an edit, each change shows as old → new) and click **Apply**. Nothing is saved before that, and the chat is deleted once everything is saved.
+1. Open **Pay Button › Discount codes**.
+2. Click **Add a code**, or **Build with AI** to describe the codes you need.
+3. Search, filter by kind or status, sort, **select** several codes, and switch between **cards** and a **list**.
+4. Each card shows what it takes off and its code. Click the code to **copy** it.
+5. The switch turns the code **on or off**.
+
+(screenshot 15)
+
+- In **Add a code**, set a percentage or an amount off, and optionally a smallest total, a limit on uses, a first and last day (the last day counts to its end), and the buttons, or products, it works on.
+- Payers see **Have a discount code?** under the last step of the checkout once a code can be used on that button: it has started, has not ended, is switched on and is not used up. A payment that fails or expires gives its use back, and payments made from a preview are tests that never take a use.
+- Your picks stay when you change page, so you can switch several codes on or off, or delete them, at once.
+- With your own AI connected, **Build with AI** (on the header, on the last card, or in a code's menu as **Edit with AI**) opens a chat with your saved chats beside it. Say what you need, review the proposed codes as tickets (for an edit, each change shows as old → new) and click **Apply**. Nothing is saved before that, and the chat is deleted once everything is saved.
 
 #### Optional — Design every checkout, pay page, popup and button
 
@@ -232,7 +240,7 @@ A button the AI builds starts switched off, so check its prices, then turn on Ta
 4. The **preview** follows every change: checkout, pay page and each popup.
 5. Click **Save Settings**.
 
-(screenshot 15)
+(screenshot 16)
 
 The **Button** tab sets the default button design: every button set to **Default design** wears it, so many buttons across a site look the same and change together.
 
@@ -250,7 +258,7 @@ A button set to **The site's look** in its **Checkout design** tab uses this one
 1. Open the **Texts** tab.
 2. Open a group (**Checkout form** is open already) and rewrite any text: buttons, labels, spots, the popup and the error messages. Blank keeps the original. Keep the words in `{braces}`.
 
-(screenshot 16)
+(screenshot 17)
 
 #### Optional — Payment emails, the proof of payment and the weekly summary
 
@@ -259,7 +267,7 @@ A button set to **The site's look** in its **Checkout design** tab uses this one
 3. **Proof of payment look**: open it to dress the PDF proof of payment (next step).
 4. **Payment request email**: open it to write the email your customers get from Send payment email, with tags and a live preview. Its own **Save payment email** button keeps just that email; **Save Settings** keeps it too.
 
-(screenshot 17)
+(screenshot 18)
 
 Further down the same tab, **Send the weekly summary** sends an email every Monday with the week's payments. Click **Save Settings** to keep it.
 
@@ -275,7 +283,7 @@ Further down the same tab, **Send the weekly summary** sends an email every Mond
 8. The **barcode** with the payment reference, like a shop receipt.
 9. Click **Save Settings**.
 
-(screenshot 18)
+(screenshot 19)
 
 The start of every pay link, e.g. `/pay/your-button/`, is the **Link base** under **Configuration › Pay links**. Under **Advanced** there, **Make a new secret now** cancels the signed links you already shared.
 
@@ -287,7 +295,7 @@ The start of every pay link, e.g. `/pay/your-button/`, is the **Link base** unde
 4. Search, **Filters**, **Columns** and **Export** to CSV.
 5. **New payment**: create a payment link for a customer, or record one you took another way.
 
-(screenshot 19)
+(screenshot 20)
 
 Click **View** on a payment to open its details:
 
@@ -295,13 +303,13 @@ Click **View** on a payment to open its details:
 2. **Transaction**: reference, ifthenpay request and transaction IDs, the button, and the page it was paid from. **Submitted data** below lists everything the payer filled in.
 3. **Actions**: change the status by hand. A pending payment also gets **Copy payment link** and **Send payment email**.
 
-(screenshot 20)
+(screenshot 21)
 
 #### How a payment works
 
-The payer clicks a pay button on your page (screenshot 21), or opens its pay page, and fills in the checkout (screenshot 22). **Continue to payment** takes them to ifthenpay's secure page, where they choose a method and pay (screenshot 23). Back on your site, they see the Paid popup, or your page or URL, once ifthenpay confirms the payment (screenshot 24).
+The payer clicks a pay button on your page (screenshot 22), or opens its pay page, and fills in the checkout (screenshot 23). With **Dark mode** on **Auto**, the checkout turns dark by itself on a dark device (screenshot 24). **Continue to payment** takes them to ifthenpay's secure page, where they choose a method and pay (screenshot 25). Back on your site, they see the Paid popup, or your page or URL, once ifthenpay confirms the payment (screenshot 26).
 
-The same checkout works on a phone (screenshot 25). Screenshots 26 to 37 show twelve very different looks you can make with **Checkout design**: a football pitch, a basketball court, sprinkles, a pizzeria, soft bubbles, picture cards, a pixel game pass, gold on black, a bright gradient, a city video, a second video with spots left and a running track.
+The same checkout works on a phone, light and dark side by side (screenshot 27). Screenshots 28 to 39 show twelve very different looks you can make with **Checkout design**: a football pitch, a basketball court, sprinkles, a pizzeria, soft bubbles, picture cards, a pixel game pass, gold on black, a bright gradient, a city video, a second video with spots left and a running track.
 
 ### Frequently Asked Questions
 
@@ -462,52 +470,56 @@ Below are screenshots demonstrating key features and interfaces of the plugin:
    ![After payment](.wordpress-org/screenshot-13.png)
 14. **(Admin Only) Optional: build or edit a button with AI**
    ![Build with AI](.wordpress-org/screenshot-14.png)
-15. **(Admin Only) Default Design › Checkout & pay page: the look of every checkout, pay page and popup**
-   ![Default Design](.wordpress-org/screenshot-15.png)
-16. **(Admin Only) Configuration › Texts: every word the payer reads, in your own words or language**
-   ![Checkout texts](.wordpress-org/screenshot-16.png)
-17. **(Admin Only) Configuration › Emails: the payer's proof of payment, its look and the payment request email**
-   ![Payment emails](.wordpress-org/screenshot-17.png)
-18. **(Admin Only) Configuration › Emails › Proof of payment look: the logo, business details, message, colours and barcode of the PDF proof of payment**
-   ![Proof of payment settings](.wordpress-org/screenshot-18.png)
-19. **(Admin Only) Payments: every payment, its status and the totals**
-   ![Payments](.wordpress-org/screenshot-19.png)
-20. **(Admin Only) A payment's details**
-   ![Payment details](.wordpress-org/screenshot-20.png)
-21. **(Customers Experience) Pay buttons on a page, each with its own design**
-   ![Pay buttons on a page](.wordpress-org/screenshot-21.png)
-22. **(Customers Experience) The checkout, here on the button's own pay page**
-   ![Checkout](.wordpress-org/screenshot-22.png)
-23. **(Customers Experience) ifthenpay's secure payment page**
-   ![ifthenpay payment page](.wordpress-org/screenshot-23.png)
-24. **(Customers Experience) The Paid popup back on your site**
-   ![Paid popup](.wordpress-org/screenshot-24.png)
-25. **(Customers Experience) The same checkout on a phone**<div>
-   ![Checkout on a phone](.wordpress-org/screenshot-25.png)
-26. **(Design Example) A football pitch behind the checkout, with suggested amounts**
-   ![Football pitch](.wordpress-org/screenshot-26.png)
-27. **(Design Example) A basketball court behind the checkout: a sports team**
-   ![Basketball court](.wordpress-org/screenshot-27.png)
-28. **(Design Example) Sprinkles on bubblegum pink: a cake shop**
-   ![Sprinkles cake shop](.wordpress-org/screenshot-28.png)
-29. **(Design Example) Tomatoes, basil and olives with a step badge and priced options: a pizzeria**
-   ![Pizzeria](.wordpress-org/screenshot-29.png)
-30. **(Design Example) Soft bubbles and quick amounts: a light-hearted donation page**
-   ![Bubbles donation page](.wordpress-org/screenshot-30.png)
-31. **(Design Example) Picture cards in a sideways row: pick a book cover**
-   ![Picture cards in a row](.wordpress-org/screenshot-31.png)
-32. **(Design Example) A pixel look with a dark panel: a Minecraft server pass**
-   ![Pixel game server pass](.wordpress-org/screenshot-32.png)
-33. **(Design Example) Gold on black with a soft progress: a cause to support**
-   ![Gold on black](.wordpress-org/screenshot-33.png)
-34. **(Design Example) Bright gradient with dots and a hero to pick: a fan club pass**
-   ![Bright gradient fan club](.wordpress-org/screenshot-34.png)
-35. **(Design Example) A city video behind a single card: a conference**
-   ![City video conference](.wordpress-org/screenshot-35.png)
-36. **(Design Example) A video behind the checkout**
-   ![Video background](.wordpress-org/screenshot-36.png)
-37. **(Design Example) A running track behind a sign-up form with a t-shirt size: a running team**
-   ![Running track](.wordpress-org/screenshot-37.png)
+15. **(Admin Only) Optional: discount codes — a percentage or an amount off, by hand or with AI**
+   ![Discount codes](.wordpress-org/screenshot-15.png)
+16. **(Admin Only) Default Design › Checkout & pay page: the look of every checkout, pay page and popup**
+   ![Default Design](.wordpress-org/screenshot-16.png)
+17. **(Admin Only) Configuration › Texts: every word the payer reads, in your own words or language**
+   ![Checkout texts](.wordpress-org/screenshot-17.png)
+18. **(Admin Only) Configuration › Emails: the payer's proof of payment, its look and the payment request email**
+   ![Payment emails](.wordpress-org/screenshot-18.png)
+19. **(Admin Only) Configuration › Emails › Proof of payment look: the logo, business details, message, colours and barcode of the PDF proof of payment**
+   ![Proof of payment settings](.wordpress-org/screenshot-19.png)
+20. **(Admin Only) Payments: every payment, its status and the totals**
+   ![Payments](.wordpress-org/screenshot-20.png)
+21. **(Admin Only) A payment's details**
+   ![Payment details](.wordpress-org/screenshot-21.png)
+22. **(Customers Experience) Pay buttons on a page, each with its own design**
+   ![Pay buttons on a page](.wordpress-org/screenshot-22.png)
+23. **(Customers Experience) The checkout, here on the button's own pay page**
+   ![Checkout](.wordpress-org/screenshot-23.png)
+24. **(Customers Experience) The same checkout in dark mode, when the payer's device is dark**
+   ![Dark mode](.wordpress-org/screenshot-24.png)
+25. **(Customers Experience) ifthenpay's secure payment page**
+   ![ifthenpay payment page](.wordpress-org/screenshot-25.png)
+26. **(Customers Experience) The Paid popup back on your site**
+   ![Paid popup](.wordpress-org/screenshot-26.png)
+27. **(Customers Experience) The same checkout on a phone, light and dark side by side**<div>
+   ![Checkout on a phone](.wordpress-org/screenshot-27.png)
+28. **(Design Example) A football pitch behind the checkout, with suggested amounts**
+   ![Football pitch](.wordpress-org/screenshot-28.png)
+29. **(Design Example) A basketball court behind the checkout: a sports team**
+   ![Basketball court](.wordpress-org/screenshot-29.png)
+30. **(Design Example) Sprinkles on bubblegum pink: a cake shop**
+   ![Sprinkles cake shop](.wordpress-org/screenshot-30.png)
+31. **(Design Example) Tomatoes, basil and olives with a step badge and priced options: a pizzeria**
+   ![Pizzeria](.wordpress-org/screenshot-31.png)
+32. **(Design Example) Soft bubbles and quick amounts: a light-hearted donation page**
+   ![Bubbles donation page](.wordpress-org/screenshot-32.png)
+33. **(Design Example) Picture cards in a sideways row: pick a book cover**
+   ![Picture cards in a row](.wordpress-org/screenshot-33.png)
+34. **(Design Example) A pixel look with a dark panel: a Minecraft server pass**
+   ![Pixel game server pass](.wordpress-org/screenshot-34.png)
+35. **(Design Example) Gold on black with a soft progress: a cause to support**
+   ![Gold on black](.wordpress-org/screenshot-35.png)
+36. **(Design Example) Bright gradient with dots and a hero to pick: a fan club pass**
+   ![Bright gradient fan club](.wordpress-org/screenshot-36.png)
+37. **(Design Example) A city video behind a single card: a conference**
+   ![City video conference](.wordpress-org/screenshot-37.png)
+38. **(Design Example) A video behind the checkout**
+   ![Video background](.wordpress-org/screenshot-38.png)
+39. **(Design Example) A running track behind a sign-up form with a t-shirt size: a running team**
+   ![Running track](.wordpress-org/screenshot-39.png)
 
 ### Support
 

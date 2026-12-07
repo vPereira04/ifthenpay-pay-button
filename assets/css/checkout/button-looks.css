@@ -39,6 +39,65 @@
 	font-size: 13px;
 }
 
+/* A picture on the button: a small round one beside the text, or one that fills the button behind it. */
+.iftp-btn-pay__button:has(.iftp-btn-pay__image) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55em;
+}
+
+.iftp-btn-pay__image {
+	flex: none;
+	width: 1.9em;
+	height: 1.9em;
+	margin-block: -0.4em;
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px rgb(255 255 255 / 55%);
+	object-fit: cover;
+}
+
+.iftp-btn-pay__button--image-right .iftp-btn-pay__image {
+	margin-inline-start: 0.1em;
+}
+
+.iftp-btn-pay__button--image-cover {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.iftp-btn-pay__cover {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	filter: brightness(0.62) saturate(1.1);
+	object-fit: cover;
+	transition: transform 600ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.iftp-btn-pay__button--image-cover:hover .iftp-btn-pay__cover {
+	transform: scale(1.07);
+}
+
+.iftp-btn-pay__button--image-cover .iftp-btn-pay__label,
+.iftp-btn-pay__button--image-cover .iftp-btn-pay__icon,
+.iftp-btn-pay .iftp-btn-pay__button--image-cover .iftp-btn-pay__label,
+.iftp-btn-pay .iftp-btn-pay__button--image-cover .iftp-btn-pay__icon {
+	position: relative;
+	color: #fff;
+	text-shadow: 0 1px 10px rgb(0 0 0 / 55%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.iftp-btn-pay__cover {
+		transition: none;
+	}
+}
+
 /* Icon and text inside any button look, the theme's included. */
 .iftp-btn-pay__button:has(.iftp-btn-pay__icon) {
 	display: inline-flex;

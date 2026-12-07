@@ -148,7 +148,7 @@ class PayPage {
 		// A button set to "My own code" gets none of our checkout styles here, only a tiny base and its own CSS.
 		$code_attr = $this->renderer->register_code( $button );
 		$bare      = Button::LOOK_CODE === $button->config['look_mode'];
-		$classes   = trim( 'iftp-btn-page-body ' . CheckoutLook::page_classes( $look ) . ' ' . CheckoutLook::dark_class( $look ) );
+		$classes   = trim( 'iftp-btn-page-body ' . CheckoutLook::page_classes( $look ) . ' ' . CheckoutLook::dark_class( $look ) . CheckoutLook::flow_classes( $look ) );
 		/* translators: 1: the button's title, 2: the site name */
 		$title = sprintf( __( '%1$s · %2$s', 'ifthenpay-pay-button' ), $button->title, $site );
 		?>

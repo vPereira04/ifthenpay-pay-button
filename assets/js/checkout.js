@@ -967,19 +967,73 @@
 			}
 		};
 
+		// "Pages slide sideways": every page stays in the form, side by side, and the form moves along them. Not with
+		// one page, and not for payers who ask for less motion (they get the plain swap).
+		const sliding = function () {
+			return steps.length > 1 && !! form.closest( '.iftp-btn-flow--slide' ) && ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		};
+
+		let awayTimer = 0;
+
+		const lay = function ( leaving ) {
+			window.clearTimeout( awayTimer );
+			body.classList.add( 'is-sliding' );
+
+			steps.forEach( function ( step, at ) {
+				const here = at === current;
+
+				step.hidden = false;
+				step.style.setProperty( '--iftp-i', String( at - current ) );
+				step.classList.toggle( 'is-here', here );
+				step.classList.toggle( 'is-away', ! here && at !== leaving );
+				step.inert = ! here;
+			} );
+
+			// The page that just left keeps its room until it has slid out.
+			if ( leaving !== undefined && leaving !== current && steps[ leaving ] ) {
+				awayTimer = window.setTimeout( function () {
+					steps[ leaving ].classList.add( 'is-away' );
+				}, 480 );
+			}
+		};
+
+		const unlay = function () {
+			body.classList.remove( 'is-sliding' );
+
+			steps.forEach( function ( step, at ) {
+				step.style.removeProperty( '--iftp-i' );
+				step.classList.remove( 'is-here', 'is-away' );
+				step.inert = false;
+				step.hidden = at !== current;
+			} );
+		};
+
 		const show = function ( index ) {
 			if ( index === current || ! steps[ index ] ) {
 				return;
 			}
 
 			const forward = index > current;
+			const leaving = current;
+			const slide = !! body && sliding();
 
-			steps[ current ].hidden = true;
-			steps[ index ].hidden = false;
-			steps[ index ].classList.remove( 'is-forward', 'is-backward' );
-			// Reading offsetWidth restarts the animation when the same class comes back.
-			void steps[ index ].offsetWidth; // eslint-disable-line no-void
-			steps[ index ].classList.add( forward ? 'is-forward' : 'is-backward' );
+			if ( slide ) {
+				current = index;
+				lay( leaving );
+			} else {
+				if ( body && body.classList.contains( 'is-sliding' ) ) {
+					current = index;
+					unlay();
+				}
+
+				steps[ leaving ].hidden = true;
+				steps[ index ].hidden = false;
+				steps[ index ].classList.remove( 'is-forward', 'is-backward' );
+				// Reading offsetWidth restarts the animation when the same class comes back.
+				void steps[ index ].offsetWidth; // eslint-disable-line no-void
+				steps[ index ].classList.add( forward ? 'is-forward' : 'is-backward' );
+			}
+
 			current = index;
 
 			bars.forEach( function ( bar, at ) {
@@ -1031,6 +1085,41 @@
 				first.focus( { preventScroll: true } );
 			}
 		};
+
+		if ( body && sliding() ) {
+			lay();
+		}
+
+		// A finger drags the pages: left goes on (only if this page is answered), right goes back.
+		if ( body && steps.length > 1 ) {
+			let from = null;
+
+			body.addEventListener( 'touchstart', function ( event ) {
+				from = sliding() && event.touches.length === 1 ? { x: event.touches[ 0 ].clientX, y: event.touches[ 0 ].clientY } : null;
+			}, { passive: true } );
+
+			body.addEventListener( 'touchend', function ( event ) {
+				if ( ! from || ! event.changedTouches.length ) {
+					return;
+				}
+
+				const dx = event.changedTouches[ 0 ].clientX - from.x;
+				const dy = event.changedTouches[ 0 ].clientY - from.y;
+
+				from = null;
+
+				if ( Math.abs( dx ) < 56 || Math.abs( dx ) < Math.abs( dy ) * 1.6 ) {
+					return;
+				}
+
+				if ( dx > 0 && back && ! back.hidden ) {
+					back.click();
+				} else if ( dx < 0 && current < lastStep() ) {
+					// The same click as the Next button, so the page is checked before it goes.
+					submit.click();
+				}
+			}, { passive: true } );
+		}
 
 		// start() calls this when the first problem is on another step.
 		form.iftpGoTo = function ( input ) {
@@ -1299,6 +1388,10 @@
 		const dark = look ? look.dark : config.dark;
 
 		dialog.className = 'iftp-btn-sheet iftp-btn-result ' + state + ( icon === 'solid' ? ' iftp-btn-result--solid' : '' ) + ( look ? ' iftp-btn-font--' + look.font : '' ) + ( scene ? ' ' + scene : '' ) + ( dark ? ' iftp-btn-dark' : '' );
+
+		if ( window.iftpBtnShader ) {
+			window.iftpBtnShader.scan( dialog );
+		}
 
 		if ( look ) {
 			dialog.setAttribute( 'style', look.style );
